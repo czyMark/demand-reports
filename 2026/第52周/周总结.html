@@ -16,8 +16,11 @@
     h2 { margin: 0 0 12px; font-size: 20px; }
     h3 { margin: 16px 0 8px; font-size: 16px; }
     .nums { display: flex; flex-wrap: wrap; gap: 10px; }
-    .num { background: #f4f6f8; border-radius: 10px; padding: 10px 14px; min-width: 120px; }
-    .num b { display: block; font-size: 22px; }
+    button.pick { appearance: none; background: #f4f6f8; border: 1px solid transparent; border-radius: 10px; padding: 10px 14px; min-width: 108px; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+    button.pick b { display: block; font-size: 22px; }
+    button.pick.on, button.pick:hover { border-color: #0b57d0; }
+    button.pick.on { background: #e8f1ff; color: #0b57d0; }
+    .entry[hidden] { display: none; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
     a.card { display: block; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
@@ -41,28 +44,24 @@
     <section>
       <h2>本周结果</h2>
       
-    <div class="nums">
-      <div class="num"><b>106</b>全部</div>
-      <div class="num"><b>42</b>国内</div>
-      <div class="num"><b>64</b>国外</div>
-      <div class="num"><b>102</b>项目需求</div>
-      <div class="num"><b>4</b>招聘合伙与零工</div>
+    <div data-filters>
+      <div class="nums" data-group="scope"><button type="button" class="pick on" data-value="all"><b>104</b>全部</button><button type="button" class="pick" data-value="国内"><b>40</b>国内</button><button type="button" class="pick" data-value="国外"><b>64</b>国外</button><button type="button" class="pick" data-value="项目需求"><b>100</b>项目需求</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>4</b>招聘合伙与零工</button></div>
+      <h3>按分类</h3>
+      <div class="nums" data-group="category"><button type="button" class="pick on" data-value="all"><b>104</b>全部</button><button type="button" class="pick" data-value="软件开发"><b>28</b>软件开发</button><button type="button" class="pick" data-value="建站与电商"><b>18</b>建站与电商</button><button type="button" class="pick" data-value="其他"><b>14</b>其他</button><button type="button" class="pick" data-value="写作翻译与内容"><b>11</b>写作翻译与内容</button><button type="button" class="pick" data-value="短视频与剪辑"><b>10</b>短视频与剪辑</button><button type="button" class="pick" data-value="社媒与运营"><b>8</b>社媒与运营</button><button type="button" class="pick" data-value="AI与自动化"><b>8</b>AI与自动化</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>4</b>招聘合伙与零工</button><button type="button" class="pick" data-value="设计与图纸"><b>3</b>设计与图纸</button></div>
+      <h3>按来源</h3>
+      <div class="nums" data-group="site"><button type="button" class="pick on" data-value="all"><b>104</b>全部</button><button type="button" class="pick" data-value="PeoplePerHour"><b>61</b>PeoplePerHour</button><button type="button" class="pick" data-value="电鸭社区"><b>21</b>电鸭社区</button><button type="button" class="pick" data-value="YesPMP"><b>14</b>YesPMP</button><button type="button" class="pick" data-value="软件项目交易网"><b>3</b>软件项目交易网</button><button type="button" class="pick" data-value="Remote OK"><b>3</b>Remote OK</button><button type="button" class="pick" data-value="V2EX 外包"><b>2</b>V2EX 外包</button></div>
     </div>
-    <h3>按分类</h3>
-    <table><tr><th>分类</th><th>条数</th></tr><tr><td>软件开发</td><td>29</td></tr><tr><td>建站与电商</td><td>18</td></tr><tr><td>其他</td><td>15</td></tr><tr><td>写作翻译与内容</td><td>11</td></tr><tr><td>短视频与剪辑</td><td>10</td></tr><tr><td>社媒与运营</td><td>8</td></tr><tr><td>AI与自动化</td><td>8</td></tr><tr><td>招聘合伙与零工</td><td>4</td></tr><tr><td>设计与图纸</td><td>3</td></tr></table>
-    <h3>按来源</h3>
-    <table><tr><th>来源</th><th>条数</th></tr><tr><td>PeoplePerHour</td><td>61</td></tr><tr><td>电鸭社区</td><td>21</td></tr><tr><td>YesPMP</td><td>16</td></tr><tr><td>软件项目交易网</td><td>3</td></tr><tr><td>Remote OK</td><td>3</td></tr><tr><td>V2EX 外包</td><td>2</td></tr></table>
     
       <p class="note">上周还没有完整存档，本周先记总量和分类，不编造涨跌。</p>
     </section>
     <section>
       <h2>每日条数</h2>
-      <table><tr><th>日期</th><th>条数</th></tr><tr><td>12月21日 星期一</td><td>25</td></tr><tr><td>12月22日 星期二</td><td>17</td></tr><tr><td>12月23日 星期三</td><td>10</td></tr><tr><td>12月24日 星期四</td><td>29</td></tr><tr><td>12月25日 星期五</td><td>18</td></tr><tr><td>12月26日 星期六</td><td>4</td></tr><tr><td>12月27日 星期日</td><td>3</td></tr></table>
+      <table><tr><th>日期</th><th>条数</th></tr><tr><td>12月21日 星期一</td><td>25</td></tr><tr><td>12月22日 星期二</td><td>17</td></tr><tr><td>12月23日 星期三</td><td>10</td></tr><tr><td>12月24日 星期四</td><td>28</td></tr><tr><td>12月25日 星期五</td><td>17</td></tr><tr><td>12月26日 星期六</td><td>4</td></tr><tr><td>12月27日 星期日</td><td>3</td></tr></table>
     </section>
-    <section>
+    <section data-list>
       <h2>本周值得看的项目需求</h2>
       
-    <a class="card" href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区" href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">
       <h3>深圳｜找个人一起做线上店（合作分成）</h3>
       
       <p class="meta">国内　电鸭社区　建站与电商　发布 2026-12-27　预算 未见</p>
@@ -71,7 +70,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区" href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">
       <h3>寻找AI原生全栈开发者</h3>
       
       <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-27　预算 未见</p>
@@ -80,7 +79,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区" href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">
       <h3>增长负责人</h3>
       
       <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-27　预算 未见</p>
@@ -89,7 +88,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.v2ex.com/t/1267870" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="V2EX 外包" href="https://www.v2ex.com/t/1267870" target="_blank" rel="noreferrer">
       <h3>外包：2 万元预算，作品美化 Agent：实现不同主题的高精度交互游玩界面</h3>
       
       <p class="meta">国内　V2EX 外包　AI与自动化　发布 2026-12-26　预算 2 万</p>
@@ -98,7 +97,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/OGfq9k" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区" href="https://eleduck.com/posts/OGfq9k" target="_blank" rel="noreferrer">
       <h3>【志愿者发布】海外社媒创意编导/全球远程/可兼职</h3>
       
       <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-26　预算 未见</p>
@@ -107,7 +106,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/82fA08" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="电鸭社区" href="https://eleduck.com/posts/82fA08" target="_blank" rel="noreferrer">
       <h3>【远程外包】ESP32硬件开发项目外包</h3>
       
       <p class="meta">国内　电鸭社区　软件开发　发布 2026-12-26　预算 未见</p>
@@ -116,7 +115,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/5Bfxlz" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区" href="https://eleduck.com/posts/5Bfxlz" target="_blank" rel="noreferrer">
       <h3>【接受远程】工业自动化控制工程师（上位机 / EtherCAT 方向）</h3>
       
       <p class="meta">国内　电鸭社区　AI与自动化　发布 2026-12-26　预算 未见</p>
@@ -125,7 +124,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.yespmp.com/project/yytg/39077.html" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="YesPMP" href="https://www.yespmp.com/project/yytg/39077.html" target="_blank" rel="noreferrer">
       <h3>品牌视觉/社媒推广</h3>
       
       <p class="meta">国内　YesPMP　社媒与运营　发布 2026-12-25　预算 可议价</p>
@@ -134,7 +133,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.yespmp.com/project/other/39075.html" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP" href="https://www.yespmp.com/project/other/39075.html" target="_blank" rel="noreferrer">
       <h3>ZB雕刻白膜+SP材质贴图</h3>
       
       <p class="meta">国内　YesPMP　其他　发布 2026-12-25　预算 可议价</p>
@@ -143,7 +142,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.yespmp.com/project/other/39074.html" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="设计与图纸" data-site="YesPMP" href="https://www.yespmp.com/project/other/39074.html" target="_blank" rel="noreferrer">
       <h3>某学校幕墙BIM深化项目</h3>
       
       <p class="meta">国内　YesPMP　设计与图纸　发布 2026-12-25　预算 可议价</p>
@@ -152,16 +151,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.yespmp.com/project/dqzc/39078.html" target="_blank" rel="noreferrer">
-      <h3>软件测试重庆驻场</h3>
-      
-      <p class="meta">国内　YesPMP　其他　发布 2026-12-25　预算 可议价</p>
-      <p class="label">项目详情</p>
-      <p>一、项目简介 重庆 · 软件测试人员（驻场） 问界汽车总部（两江） ⏰ 8:30—17:30，基本不加班 项目稳定，时间2-4个月</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card" href="https://www.sxsoft.com/project/show/97731" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="软件项目交易网" href="https://www.sxsoft.com/project/show/97731" target="_blank" rel="noreferrer">
       <h3>数据导入</h3>
       
       <p class="meta">国内　软件项目交易网　其他　发布 2026-12-25　预算 1千~5千</p>
@@ -170,7 +160,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/video-photography/videography/video-production-for-elbwerk-customer-onboarding-4535854" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/video-photography/videography/video-production-for-elbwerk-customer-onboarding-4535854" target="_blank" rel="noreferrer">
       <h3>为Elbwerk客户录制视频</h3>
       <p class="orig">原文标题：Video production for Elbwerk customer onboarding</p>
       <p class="meta">国外　PeoplePerHour　其他　发布 2026-12-25　预算 450 EUR</p>
@@ -179,7 +169,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/smart-ai-solar-cold-storage-to-reduce-food-waste-in-communit-4535857" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/smart-ai-solar-cold-storage-to-reduce-food-waste-in-communit-4535857" target="_blank" rel="noreferrer">
       <h3>智能AI 太阳能冷储存以减少社区食物浪费</h3>
       <p class="orig">原文标题：Smart AI Solar Cold Storage to Reduce Food Waste in Communities</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-25　预算 2656 USD</p>
@@ -188,7 +178,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/full-stack-e-commerce-website-development-4535828" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/full-stack-e-commerce-website-development-4535828" target="_blank" rel="noreferrer">
       <h3>Full-Stack电子商务网站开发</h3>
       <p class="orig">原文标题：Full-Stack E-commerce Website Development</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-25　预算 2000 USD</p>
@@ -197,7 +187,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/software-testing/android-app-tester-needed-no-experience-required-4535871" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/software-testing/android-app-tester-needed-no-experience-required-4535871" target="_blank" rel="noreferrer">
       <h3>Android App Tester 需要 - 不需要经验</h3>
       <p class="orig">原文标题：Android App Tester Needed – No Experience Required</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-25　预算 1000 GBP</p>
@@ -206,7 +196,65 @@
       <span class="go">打开原帖</span>
     </a>
     
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/game-development/level-designer-4535835" target="_blank" rel="noreferrer">
+      <h3>高级设计师</h3>
+      <p class="orig">原文标题：LEVEL DESIGNER</p>
+      <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-25　预算 99 USD</p>
+      <p class="label">项目详情</p>
+      <p>哈罗 我们想在Enord公司雇用一名自由职业者,协助我们开展一个即将开展的VR独立项目。 我们想知道您的可用性,估计报价,以及下列要求的时间表: 项目要求: 使用不真实引擎创建5×5公里环境. 专门为Meta Quest 3 (Standone VR)开发. 水平人口与环境设计. 环境优化,确保Meta Quest 3. 视需要创造新的环境要素和资产。 可选/额外范围:物质创造和应用。 照明设置与优化. 请详细介绍如下: 您可以接手这个项目。 主要工作范围的估计价格。 可选材料和照明工程分别定价. 估计项目完成时间表。 相关的组合实例,特别是非真实引擎环境和VR项目. 1. 我们有5种环境:城市、半城市、沙漠、山区和丛林2。 我们已经有了现有的地图。 3. 总体地图可以同时使用,需要完全人手,但需要互动的地点需要适当人手和设计。 4. 我们拥有所有资产和模式。 我们可以按照要求创造新的。 5. 主要资产 - 除主要资产外,质量高,多元性低. 6. 最低定向FPS:72 7. 非真实发动机:5.5.4 8. 是的,我们可以提供一个现有的非真实引擎项目,用于集成和性能测试 9. 多人(NO),互动(YES),AI(Enemy) 10. 1月5号 我们期待着听到你的声音,希望大家共同努力。 致以最崇高的敬意,Enord Enord私人有限公司</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
     </section>
     </main>
+  <script>
+    (function () {
+      var root = document.querySelector("[data-filters]");
+      if (!root) return;
+      var state = { scope: "all", category: "all", site: "all" };
+      function match(el) {
+        if (state.scope === "国内" && el.dataset.region !== "国内") return false;
+        if (state.scope === "国外" && el.dataset.region !== "国外") return false;
+        if (state.scope === "项目需求" && el.dataset.kind !== "项目需求") return false;
+        if (state.scope === "招聘合伙与零工" && el.dataset.kind !== "招聘合伙与零工") return false;
+        if (state.category !== "all" && el.dataset.category !== state.category) return false;
+        if (state.site !== "all" && el.dataset.site !== state.site) return false;
+        return true;
+      }
+      function apply() {
+        document.querySelectorAll(".entry").forEach(function (el) {
+          el.hidden = !match(el);
+        });
+        document.querySelectorAll("[data-list]").forEach(function (box) {
+          var shown = box.querySelector(".entry:not([hidden])");
+          var note = box.querySelector(".empty-filter");
+          if (!shown && box.querySelector(".entry")) {
+            if (!note) {
+              note = document.createElement("p");
+              note.className = "note empty-filter";
+              note.textContent = "这个条件下没有条目。";
+              box.appendChild(note);
+            }
+            note.hidden = false;
+          } else if (note) {
+            note.hidden = true;
+          }
+        });
+      }
+      root.addEventListener("click", function (event) {
+        var button = event.target.closest("button.pick");
+        if (!button) return;
+        var group = button.closest("[data-group]");
+        var key = group.dataset.group;
+        var value = button.dataset.value;
+        if (state[key] === value && value !== "all") value = "all";
+        state[key] = value;
+        group.querySelectorAll("button.pick").forEach(function (node) {
+          node.classList.toggle("on", node.dataset.value === value);
+        });
+        apply();
+      });
+    })();
+  </script>
 </body>
 </html>

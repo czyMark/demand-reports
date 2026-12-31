@@ -16,8 +16,11 @@
     h2 { margin: 0 0 12px; font-size: 20px; }
     h3 { margin: 16px 0 8px; font-size: 16px; }
     .nums { display: flex; flex-wrap: wrap; gap: 10px; }
-    .num { background: #f4f6f8; border-radius: 10px; padding: 10px 14px; min-width: 120px; }
-    .num b { display: block; font-size: 22px; }
+    button.pick { appearance: none; background: #f4f6f8; border: 1px solid transparent; border-radius: 10px; padding: 10px 14px; min-width: 108px; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+    button.pick b { display: block; font-size: 22px; }
+    button.pick.on, button.pick:hover { border-color: #0b57d0; }
+    button.pick.on { background: #e8f1ff; color: #0b57d0; }
+    .entry[hidden] { display: none; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
     a.card { display: block; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
@@ -41,24 +44,20 @@
     <section>
       <h2>今日结果</h2>
       
-    <div class="nums">
-      <div class="num"><b>10</b>全部</div>
-      <div class="num"><b>6</b>国内</div>
-      <div class="num"><b>4</b>国外</div>
-      <div class="num"><b>8</b>项目需求</div>
-      <div class="num"><b>2</b>招聘合伙与零工</div>
+    <div data-filters>
+      <div class="nums" data-group="scope"><button type="button" class="pick on" data-value="all"><b>10</b>全部</button><button type="button" class="pick" data-value="国内"><b>6</b>国内</button><button type="button" class="pick" data-value="国外"><b>4</b>国外</button><button type="button" class="pick" data-value="项目需求"><b>8</b>项目需求</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>2</b>招聘合伙与零工</button></div>
+      <h3>按分类</h3>
+      <div class="nums" data-group="category"><button type="button" class="pick on" data-value="all"><b>10</b>全部</button><button type="button" class="pick" data-value="软件开发"><b>2</b>软件开发</button><button type="button" class="pick" data-value="AI与自动化"><b>2</b>AI与自动化</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>2</b>招聘合伙与零工</button><button type="button" class="pick" data-value="建站与电商"><b>1</b>建站与电商</button><button type="button" class="pick" data-value="写作翻译与内容"><b>1</b>写作翻译与内容</button><button type="button" class="pick" data-value="短视频与剪辑"><b>1</b>短视频与剪辑</button><button type="button" class="pick" data-value="其他"><b>1</b>其他</button></div>
+      <h3>按来源</h3>
+      <div class="nums" data-group="site"><button type="button" class="pick on" data-value="all"><b>10</b>全部</button><button type="button" class="pick" data-value="PeoplePerHour"><b>4</b>PeoplePerHour</button><button type="button" class="pick" data-value="电鸭社区"><b>4</b>电鸭社区</button><button type="button" class="pick" data-value="YesPMP"><b>2</b>YesPMP</button></div>
     </div>
-    <h3>按分类</h3>
-    <table><tr><th>分类</th><th>条数</th></tr><tr><td>软件开发</td><td>2</td></tr><tr><td>AI与自动化</td><td>2</td></tr><tr><td>招聘合伙与零工</td><td>2</td></tr><tr><td>建站与电商</td><td>1</td></tr><tr><td>写作翻译与内容</td><td>1</td></tr><tr><td>短视频与剪辑</td><td>1</td></tr><tr><td>其他</td><td>1</td></tr></table>
-    <h3>按来源</h3>
-    <table><tr><th>来源</th><th>条数</th></tr><tr><td>PeoplePerHour</td><td>4</td></tr><tr><td>电鸭社区</td><td>4</td></tr><tr><td>YesPMP</td><td>2</td></tr></table>
     
       <p class="note">招聘、找合伙、找投资、零工调查单独计数，不和项目外包混在一起。</p>
     </section>
-    <section>
+    <section data-list>
       <h2>今日值得看的项目需求</h2>
       
-    <a class="card" href="https://www.yespmp.com/project/other/39067.html" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP" href="https://www.yespmp.com/project/other/39067.html" target="_blank" rel="noreferrer">
       <h3>智能手表睡眠算法开发</h3>
       
       <p class="meta">国内　YesPMP　软件开发　发布 2026-12-23　预算 可议价</p>
@@ -67,7 +66,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.yespmp.com/project/appkf/39066.html" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP" href="https://www.yespmp.com/project/appkf/39066.html" target="_blank" rel="noreferrer">
       <h3>语法分析器成品</h3>
       
       <p class="meta">国内　YesPMP　软件开发　发布 2026-12-23　预算 可议价</p>
@@ -76,7 +75,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-design-and-migration-4535700" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-design-and-migration-4535700" target="_blank" rel="noreferrer">
       <h3>网站设计和迁移</h3>
       <p class="orig">原文标题：Website design and migration</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-23　预算 1000 EUR</p>
@@ -85,7 +84,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/design/animation/ai-claymation-animator-required-short-animation-4535642" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/design/animation/ai-claymation-animator-required-short-animation-4535642" target="_blank" rel="noreferrer">
       <h3>AI/Claymation 动画机 必需的短动画</h3>
       <p class="orig">原文标题：AI / Claymation Animator Required – short animation</p>
       <p class="meta">国外　PeoplePerHour　AI与自动化　发布 2026-12-23　预算 50 GBP</p>
@@ -94,7 +93,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/business/consulting/source-us-business-insurance-quotes-for-a-wyoming-saas-llc-4535699" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/business/consulting/source-us-business-insurance-quotes-for-a-wyoming-saas-llc-4535699" target="_blank" rel="noreferrer">
       <h3>怀俄明SaaS有限责任公司美国商业保险报价</h3>
       <p class="orig">原文标题：Source US business insurance quotes for a Wyoming SaaS LLC</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-23　预算 150 USD</p>
@@ -103,7 +102,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/artificial-intelligence/artificial-intelligence-agent-development/ai-virtual-receptionist-4535701" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/artificial-intelligence/artificial-intelligence-agent-development/ai-virtual-receptionist-4535701" target="_blank" rel="noreferrer">
       <h3>Ai 虚拟接待员</h3>
       <p class="orig">原文标题：Ai virtual receptionist </p>
       <p class="meta">国外　PeoplePerHour　AI与自动化　发布 2026-12-23　预算 110 GBP</p>
@@ -112,7 +111,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/OGfqLV" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区" href="https://eleduck.com/posts/OGfqLV" target="_blank" rel="noreferrer">
       <h3>【远程招聘｜视频剪辑师｜长期合作】</h3>
       
       <p class="meta">国内　电鸭社区　短视频与剪辑　发布 2026-12-23　预算 未见</p>
@@ -121,7 +120,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/JpfwG7" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="电鸭社区" href="https://eleduck.com/posts/JpfwG7" target="_blank" rel="noreferrer">
       <h3>寻找常驻中国的采购寻源专员</h3>
       
       <p class="meta">国内　电鸭社区　其他　发布 2026-12-23　预算 未见</p>
@@ -131,10 +130,59 @@
     </a>
     
     </section>
-    <section>
+    <section data-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr><td><a href="https://www.yespmp.com/project/other/39067.html" target="_blank" rel="noreferrer">智能手表睡眠算法开发</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr><td><a href="https://www.yespmp.com/project/appkf/39066.html" target="_blank" rel="noreferrer">语法分析器成品</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-design-and-migration-4535700" target="_blank" rel="noreferrer">网站设计和迁移</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>1000 EUR</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/design/animation/ai-claymation-animator-required-short-animation-4535642" target="_blank" rel="noreferrer">AI/Claymation 动画机 必需的短动画</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>50 GBP</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/business/consulting/source-us-business-insurance-quotes-for-a-wyoming-saas-llc-4535699" target="_blank" rel="noreferrer">怀俄明SaaS有限责任公司美国商业保险报价</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>150 USD</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/artificial-intelligence/artificial-intelligence-agent-development/ai-virtual-receptionist-4535701" target="_blank" rel="noreferrer">Ai 虚拟接待员</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>110 GBP</td></tr><tr><td><a href="https://eleduck.com/posts/VvfkYj" target="_blank" rel="noreferrer">找一位合伙/投资人</a></td><td>国内 电鸭社区</td><td>招聘合伙与零工</td><td>未见</td></tr><tr><td><a href="https://eleduck.com/posts/OGfqLV" target="_blank" rel="noreferrer">【远程招聘｜视频剪辑师｜长期合作】</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr><tr><td><a href="https://eleduck.com/posts/JpfwG7" target="_blank" rel="noreferrer">寻找常驻中国的采购寻源专员</a></td><td>国内 电鸭社区</td><td>其他</td><td>未见</td></tr><tr><td><a href="https://eleduck.com/posts/Gzfqrd" target="_blank" rel="noreferrer">【志愿者发布】海外招聘实习生（sailglobal）｜远程办公（实习）｜120 元/天（线上）</a></td><td>国内 电鸭社区</td><td>招聘合伙与零工</td><td>120 元</td></tr></table>
+      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39067.html" target="_blank" rel="noreferrer">智能手表睡眠算法开发</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/appkf/39066.html" target="_blank" rel="noreferrer">语法分析器成品</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-design-and-migration-4535700" target="_blank" rel="noreferrer">网站设计和迁移</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>1000 EUR</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/animation/ai-claymation-animator-required-short-animation-4535642" target="_blank" rel="noreferrer">AI/Claymation 动画机 必需的短动画</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>50 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/consulting/source-us-business-insurance-quotes-for-a-wyoming-saas-llc-4535699" target="_blank" rel="noreferrer">怀俄明SaaS有限责任公司美国商业保险报价</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>150 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/artificial-intelligence/artificial-intelligence-agent-development/ai-virtual-receptionist-4535701" target="_blank" rel="noreferrer">Ai 虚拟接待员</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>110 GBP</td></tr><tr class="entry" data-region="国内" data-kind="招聘合伙与零工" data-category="招聘合伙与零工" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/VvfkYj" target="_blank" rel="noreferrer">找一位合伙/投资人</a></td><td>国内 电鸭社区</td><td>招聘合伙与零工</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/OGfqLV" target="_blank" rel="noreferrer">【远程招聘｜视频剪辑师｜长期合作】</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/JpfwG7" target="_blank" rel="noreferrer">寻找常驻中国的采购寻源专员</a></td><td>国内 电鸭社区</td><td>其他</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="招聘合伙与零工" data-category="招聘合伙与零工" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/Gzfqrd" target="_blank" rel="noreferrer">【志愿者发布】海外招聘实习生（sailglobal）｜远程办公（实习）｜120 元/天（线上）</a></td><td>国内 电鸭社区</td><td>招聘合伙与零工</td><td>120 元</td></tr></table>
     </section>
     </main>
+  <script>
+    (function () {
+      var root = document.querySelector("[data-filters]");
+      if (!root) return;
+      var state = { scope: "all", category: "all", site: "all" };
+      function match(el) {
+        if (state.scope === "国内" && el.dataset.region !== "国内") return false;
+        if (state.scope === "国外" && el.dataset.region !== "国外") return false;
+        if (state.scope === "项目需求" && el.dataset.kind !== "项目需求") return false;
+        if (state.scope === "招聘合伙与零工" && el.dataset.kind !== "招聘合伙与零工") return false;
+        if (state.category !== "all" && el.dataset.category !== state.category) return false;
+        if (state.site !== "all" && el.dataset.site !== state.site) return false;
+        return true;
+      }
+      function apply() {
+        document.querySelectorAll(".entry").forEach(function (el) {
+          el.hidden = !match(el);
+        });
+        document.querySelectorAll("[data-list]").forEach(function (box) {
+          var shown = box.querySelector(".entry:not([hidden])");
+          var note = box.querySelector(".empty-filter");
+          if (!shown && box.querySelector(".entry")) {
+            if (!note) {
+              note = document.createElement("p");
+              note.className = "note empty-filter";
+              note.textContent = "这个条件下没有条目。";
+              box.appendChild(note);
+            }
+            note.hidden = false;
+          } else if (note) {
+            note.hidden = true;
+          }
+        });
+      }
+      root.addEventListener("click", function (event) {
+        var button = event.target.closest("button.pick");
+        if (!button) return;
+        var group = button.closest("[data-group]");
+        var key = group.dataset.group;
+        var value = button.dataset.value;
+        if (state[key] === value && value !== "all") value = "all";
+        state[key] = value;
+        group.querySelectorAll("button.pick").forEach(function (node) {
+          node.classList.toggle("on", node.dataset.value === value);
+        });
+        apply();
+      });
+    })();
+  </script>
 </body>
 </html>

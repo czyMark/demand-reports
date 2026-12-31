@@ -16,8 +16,11 @@
     h2 { margin: 0 0 12px; font-size: 20px; }
     h3 { margin: 16px 0 8px; font-size: 16px; }
     .nums { display: flex; flex-wrap: wrap; gap: 10px; }
-    .num { background: #f4f6f8; border-radius: 10px; padding: 10px 14px; min-width: 120px; }
-    .num b { display: block; font-size: 22px; }
+    button.pick { appearance: none; background: #f4f6f8; border: 1px solid transparent; border-radius: 10px; padding: 10px 14px; min-width: 108px; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+    button.pick b { display: block; font-size: 22px; }
+    button.pick.on, button.pick:hover { border-color: #0b57d0; }
+    button.pick.on { background: #e8f1ff; color: #0b57d0; }
+    .entry[hidden] { display: none; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
     a.card { display: block; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
@@ -41,24 +44,20 @@
     <section>
       <h2>今日结果</h2>
       
-    <div class="nums">
-      <div class="num"><b>17</b>全部</div>
-      <div class="num"><b>7</b>国内</div>
-      <div class="num"><b>10</b>国外</div>
-      <div class="num"><b>17</b>项目需求</div>
-      <div class="num"><b>0</b>招聘合伙与零工</div>
+    <div data-filters>
+      <div class="nums" data-group="scope"><button type="button" class="pick on" data-value="all"><b>17</b>全部</button><button type="button" class="pick" data-value="国内"><b>7</b>国内</button><button type="button" class="pick" data-value="国外"><b>10</b>国外</button><button type="button" class="pick" data-value="项目需求"><b>17</b>项目需求</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>0</b>招聘合伙与零工</button></div>
+      <h3>按分类</h3>
+      <div class="nums" data-group="category"><button type="button" class="pick on" data-value="all"><b>17</b>全部</button><button type="button" class="pick" data-value="软件开发"><b>5</b>软件开发</button><button type="button" class="pick" data-value="建站与电商"><b>5</b>建站与电商</button><button type="button" class="pick" data-value="写作翻译与内容"><b>2</b>写作翻译与内容</button><button type="button" class="pick" data-value="社媒与运营"><b>2</b>社媒与运营</button><button type="button" class="pick" data-value="其他"><b>1</b>其他</button><button type="button" class="pick" data-value="设计与图纸"><b>1</b>设计与图纸</button><button type="button" class="pick" data-value="短视频与剪辑"><b>1</b>短视频与剪辑</button></div>
+      <h3>按来源</h3>
+      <div class="nums" data-group="site"><button type="button" class="pick on" data-value="all"><b>17</b>全部</button><button type="button" class="pick" data-value="PeoplePerHour"><b>9</b>PeoplePerHour</button><button type="button" class="pick" data-value="YesPMP"><b>3</b>YesPMP</button><button type="button" class="pick" data-value="电鸭社区"><b>3</b>电鸭社区</button><button type="button" class="pick" data-value="V2EX 外包"><b>1</b>V2EX 外包</button><button type="button" class="pick" data-value="Remote OK"><b>1</b>Remote OK</button></div>
     </div>
-    <h3>按分类</h3>
-    <table><tr><th>分类</th><th>条数</th></tr><tr><td>软件开发</td><td>5</td></tr><tr><td>建站与电商</td><td>5</td></tr><tr><td>写作翻译与内容</td><td>2</td></tr><tr><td>社媒与运营</td><td>2</td></tr><tr><td>其他</td><td>1</td></tr><tr><td>设计与图纸</td><td>1</td></tr><tr><td>短视频与剪辑</td><td>1</td></tr></table>
-    <h3>按来源</h3>
-    <table><tr><th>来源</th><th>条数</th></tr><tr><td>PeoplePerHour</td><td>9</td></tr><tr><td>YesPMP</td><td>3</td></tr><tr><td>电鸭社区</td><td>3</td></tr><tr><td>V2EX 外包</td><td>1</td></tr><tr><td>Remote OK</td><td>1</td></tr></table>
     
       <p class="note">招聘、找合伙、找投资、零工调查单独计数，不和项目外包混在一起。</p>
     </section>
-    <section>
+    <section data-list>
       <h2>今日值得看的项目需求</h2>
       
-    <a class="card" href="https://www.yespmp.com/project/xtkf/39065.html" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP" href="https://www.yespmp.com/project/xtkf/39065.html" target="_blank" rel="noreferrer">
       <h3>桩式甲烷监测 + 摄像头一体终端</h3>
       
       <p class="meta">国内　YesPMP　软件开发　发布 2026-12-22　预算 可议价</p>
@@ -67,7 +66,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.yespmp.com/project/other/39064.html" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP" href="https://www.yespmp.com/project/other/39064.html" target="_blank" rel="noreferrer">
       <h3>工务车辆管理调度平台</h3>
       
       <p class="meta">国内　YesPMP　软件开发　发布 2026-12-22　预算 可议价</p>
@@ -76,7 +75,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.yespmp.com/project/other/39063.html" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP" href="https://www.yespmp.com/project/other/39063.html" target="_blank" rel="noreferrer">
       <h3>沉淀强化高熵合金成分测试</h3>
       
       <p class="meta">国内　YesPMP　其他　发布 2026-12-22　预算 可议价</p>
@@ -85,7 +84,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-development-and-social-media-manager-4535600" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-development-and-social-media-manager-4535600" target="_blank" rel="noreferrer">
       <h3>网站开发和社交媒体管理器</h3>
       <p class="orig">原文标题：Website development and social media manager </p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-22　预算 328 EUR</p>
@@ -94,7 +93,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/wordpress-developer-required-for-marathi-travel-stories-webs-4535076" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/wordpress-developer-required-for-marathi-travel-stories-webs-4535076" target="_blank" rel="noreferrer">
       <h3>Marathi 旅行故事网站需要 WordPress 开发者</h3>
       <p class="orig">原文标题：WordPress Developer Required for Marathi Travel Stories Website</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-22　预算 150 USD</p>
@@ -103,7 +102,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/us-canada-b2b-outbound-appointment-setter-central-eastern-h-4535593" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/us-canada-b2b-outbound-appointment-setter-central-eastern-h-4535593" target="_blank" rel="noreferrer">
       <h3>美国/加拿大 B2B 外派任用 -- -- 中小时/东部小时</h3>
       <p class="orig">原文标题：US/Canada B2B Outbound Appointment Setter -Central/Eastern Hours</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-22　预算 20 USD</p>
@@ -112,7 +111,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/b2b-lead-generation-opportunity-uk-market-4535610" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/b2b-lead-generation-opportunity-uk-market-4535610" target="_blank" rel="noreferrer">
       <h3>B2B 铅生成机会 - 联合王国市场</h3>
       <p class="orig">原文标题：B2B Lead Generation Opportunity – UK Market</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-22　预算 400 GBP</p>
@@ -121,7 +120,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/design/web-design/amazon-epert-only-4535605" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/design/web-design/amazon-epert-only-4535605" target="_blank" rel="noreferrer">
       <h3>只有亚马逊州</h3>
       <p class="orig">原文标题：Amazon Epert ONLY </p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-22　预算 250 GBP</p>
@@ -130,7 +129,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/structural-calculations-needed-for-a-new-single-storey-exten-4535640" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/structural-calculations-needed-for-a-new-single-storey-exten-4535640" target="_blank" rel="noreferrer">
       <h3>新的单层扩展所需的结构计算</h3>
       <p class="orig">原文标题：Structural calculations needed for a new single-storey extension</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-22　预算 300 GBP</p>
@@ -139,7 +138,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/design/3d-design/product-designer-4535621" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="设计与图纸" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/design/3d-design/product-designer-4535621" target="_blank" rel="noreferrer">
       <h3>产品设计师</h3>
       <p class="orig">原文标题：Product Designer</p>
       <p class="meta">国外　PeoplePerHour　设计与图纸　发布 2026-12-22　预算 120 GBP</p>
@@ -148,7 +147,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/business/management-development/project-coordinator-remote-projects-team-collaboration-ex-4535613" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/business/management-development/project-coordinator-remote-projects-team-collaboration-ex-4535613" target="_blank" rel="noreferrer">
       <h3>远程项目和团队合作专家项目协调员</h3>
       <p class="orig">原文标题：Project Coordinator, Remote Projects &amp; Team Collaboration Expert</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-22　预算 21 USD</p>
@@ -157,7 +156,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://www.peopleperhour.com/freelance-jobs/business/administration-assistance/virtual-personal-assistant-procurement-accounts-support-4535634" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/business/administration-assistance/virtual-personal-assistant-procurement-accounts-support-4535634" target="_blank" rel="noreferrer">
       <h3>采购和账户支助虚拟/个人助理</h3>
       <p class="orig">原文标题：Virtual/Personal Assistant,Procurement &amp; Accounts Support</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-22　预算 22 USD</p>
@@ -167,10 +166,59 @@
     </a>
     
     </section>
-    <section>
+    <section data-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr><td><a href="https://www.yespmp.com/project/xtkf/39065.html" target="_blank" rel="noreferrer">桩式甲烷监测 + 摄像头一体终端</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr><td><a href="https://www.yespmp.com/project/other/39064.html" target="_blank" rel="noreferrer">工务车辆管理调度平台</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr><td><a href="https://www.yespmp.com/project/other/39063.html" target="_blank" rel="noreferrer">沉淀强化高熵合金成分测试</a></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr><td><a href="https://www.v2ex.com/t/1266674" target="_blank" rel="noreferrer">「项目采购」海外 Lab 急收真实工作场景 Agent Fetching / 搜索轨迹数据（团队及个人均可）</a></td><td>国内 V2EX 外包</td><td>建站与电商</td><td>未见</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-development-and-social-media-manager-4535600" target="_blank" rel="noreferrer">网站开发和社交媒体管理器</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>328 EUR</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/wordpress-developer-required-for-marathi-travel-stories-webs-4535076" target="_blank" rel="noreferrer">Marathi 旅行故事网站需要 WordPress 开发者</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>150 USD</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/us-canada-b2b-outbound-appointment-setter-central-eastern-h-4535593" target="_blank" rel="noreferrer">美国/加拿大 B2B 外派任用 -- -- 中小时/东部小时</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>20 USD</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/b2b-lead-generation-opportunity-uk-market-4535610" target="_blank" rel="noreferrer">B2B 铅生成机会 - 联合王国市场</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>400 GBP</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/amazon-epert-only-4535605" target="_blank" rel="noreferrer">只有亚马逊州</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>250 GBP</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/structural-calculations-needed-for-a-new-single-storey-exten-4535640" target="_blank" rel="noreferrer">新的单层扩展所需的结构计算</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>300 GBP</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/design/3d-design/product-designer-4535621" target="_blank" rel="noreferrer">产品设计师</a></td><td>国外 PeoplePerHour</td><td>设计与图纸</td><td>120 GBP</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/business/management-development/project-coordinator-remote-projects-team-collaboration-ex-4535613" target="_blank" rel="noreferrer">远程项目和团队合作专家项目协调员</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>21 USD</td></tr><tr><td><a href="https://www.peopleperhour.com/freelance-jobs/business/administration-assistance/virtual-personal-assistant-procurement-accounts-support-4535634" target="_blank" rel="noreferrer">采购和账户支助虚拟/个人助理</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>22 USD</td></tr><tr><td><a href="https://remoteOK.com/remote-jobs/remote-talent-acquisition-specialist-fixed-term-contract-12-months-based-in-germany-syneos-health-1139423" target="_blank" rel="noreferrer">人才采购专家(12个月定期合同)----驻德国</a></td><td>国外 Remote OK</td><td>软件开发</td><td>未见</td></tr><tr><td><a href="https://eleduck.com/posts/wwfOVr" target="_blank" rel="noreferrer">【志愿者发布】远程/招AI用户运营经理｜15–25K</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr><td><a href="https://eleduck.com/posts/QZfjrO" target="_blank" rel="noreferrer">【长期合作,不玩虚的】100–400 元 / 条寻找一位有审美、有想法的短视频剪辑师</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>400 元</td></tr><tr><td><a href="https://eleduck.com/posts/1nfAZw" target="_blank" rel="noreferrer">【长期远程兼职】小红书运营｜海外品牌｜居家办公｜激励机会</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
+      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/xtkf/39065.html" target="_blank" rel="noreferrer">桩式甲烷监测 + 摄像头一体终端</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39064.html" target="_blank" rel="noreferrer">工务车辆管理调度平台</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39063.html" target="_blank" rel="noreferrer">沉淀强化高熵合金成分测试</a></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="V2EX 外包"><td><a href="https://www.v2ex.com/t/1266674" target="_blank" rel="noreferrer">「项目采购」海外 Lab 急收真实工作场景 Agent Fetching / 搜索轨迹数据（团队及个人均可）</a></td><td>国内 V2EX 外包</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-development-and-social-media-manager-4535600" target="_blank" rel="noreferrer">网站开发和社交媒体管理器</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>328 EUR</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/wordpress-developer-required-for-marathi-travel-stories-webs-4535076" target="_blank" rel="noreferrer">Marathi 旅行故事网站需要 WordPress 开发者</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>150 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/us-canada-b2b-outbound-appointment-setter-central-eastern-h-4535593" target="_blank" rel="noreferrer">美国/加拿大 B2B 外派任用 -- -- 中小时/东部小时</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>20 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/b2b-lead-generation-opportunity-uk-market-4535610" target="_blank" rel="noreferrer">B2B 铅生成机会 - 联合王国市场</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>400 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/amazon-epert-only-4535605" target="_blank" rel="noreferrer">只有亚马逊州</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>250 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/structural-calculations-needed-for-a-new-single-storey-exten-4535640" target="_blank" rel="noreferrer">新的单层扩展所需的结构计算</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>300 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="设计与图纸" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/3d-design/product-designer-4535621" target="_blank" rel="noreferrer">产品设计师</a></td><td>国外 PeoplePerHour</td><td>设计与图纸</td><td>120 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/management-development/project-coordinator-remote-projects-team-collaboration-ex-4535613" target="_blank" rel="noreferrer">远程项目和团队合作专家项目协调员</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>21 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/administration-assistance/virtual-personal-assistant-procurement-accounts-support-4535634" target="_blank" rel="noreferrer">采购和账户支助虚拟/个人助理</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>22 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="Remote OK"><td><a href="https://remoteOK.com/remote-jobs/remote-talent-acquisition-specialist-fixed-term-contract-12-months-based-in-germany-syneos-health-1139423" target="_blank" rel="noreferrer">人才采购专家(12个月定期合同)----驻德国</a></td><td>国外 Remote OK</td><td>软件开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/wwfOVr" target="_blank" rel="noreferrer">【志愿者发布】远程/招AI用户运营经理｜15–25K</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/QZfjrO" target="_blank" rel="noreferrer">【长期合作,不玩虚的】100–400 元 / 条寻找一位有审美、有想法的短视频剪辑师</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>400 元</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/1nfAZw" target="_blank" rel="noreferrer">【长期远程兼职】小红书运营｜海外品牌｜居家办公｜激励机会</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
     </section>
     </main>
+  <script>
+    (function () {
+      var root = document.querySelector("[data-filters]");
+      if (!root) return;
+      var state = { scope: "all", category: "all", site: "all" };
+      function match(el) {
+        if (state.scope === "国内" && el.dataset.region !== "国内") return false;
+        if (state.scope === "国外" && el.dataset.region !== "国外") return false;
+        if (state.scope === "项目需求" && el.dataset.kind !== "项目需求") return false;
+        if (state.scope === "招聘合伙与零工" && el.dataset.kind !== "招聘合伙与零工") return false;
+        if (state.category !== "all" && el.dataset.category !== state.category) return false;
+        if (state.site !== "all" && el.dataset.site !== state.site) return false;
+        return true;
+      }
+      function apply() {
+        document.querySelectorAll(".entry").forEach(function (el) {
+          el.hidden = !match(el);
+        });
+        document.querySelectorAll("[data-list]").forEach(function (box) {
+          var shown = box.querySelector(".entry:not([hidden])");
+          var note = box.querySelector(".empty-filter");
+          if (!shown && box.querySelector(".entry")) {
+            if (!note) {
+              note = document.createElement("p");
+              note.className = "note empty-filter";
+              note.textContent = "这个条件下没有条目。";
+              box.appendChild(note);
+            }
+            note.hidden = false;
+          } else if (note) {
+            note.hidden = true;
+          }
+        });
+      }
+      root.addEventListener("click", function (event) {
+        var button = event.target.closest("button.pick");
+        if (!button) return;
+        var group = button.closest("[data-group]");
+        var key = group.dataset.group;
+        var value = button.dataset.value;
+        if (state[key] === value && value !== "all") value = "all";
+        state[key] = value;
+        group.querySelectorAll("button.pick").forEach(function (node) {
+          node.classList.toggle("on", node.dataset.value === value);
+        });
+        apply();
+      });
+    })();
+  </script>
 </body>
 </html>

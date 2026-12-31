@@ -16,8 +16,11 @@
     h2 { margin: 0 0 12px; font-size: 20px; }
     h3 { margin: 16px 0 8px; font-size: 16px; }
     .nums { display: flex; flex-wrap: wrap; gap: 10px; }
-    .num { background: #f4f6f8; border-radius: 10px; padding: 10px 14px; min-width: 120px; }
-    .num b { display: block; font-size: 22px; }
+    button.pick { appearance: none; background: #f4f6f8; border: 1px solid transparent; border-radius: 10px; padding: 10px 14px; min-width: 108px; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+    button.pick b { display: block; font-size: 22px; }
+    button.pick.on, button.pick:hover { border-color: #0b57d0; }
+    button.pick.on { background: #e8f1ff; color: #0b57d0; }
+    .entry[hidden] { display: none; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
     a.card { display: block; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
@@ -41,24 +44,20 @@
     <section>
       <h2>今日结果</h2>
       
-    <div class="nums">
-      <div class="num"><b>3</b>全部</div>
-      <div class="num"><b>3</b>国内</div>
-      <div class="num"><b>0</b>国外</div>
-      <div class="num"><b>3</b>项目需求</div>
-      <div class="num"><b>0</b>招聘合伙与零工</div>
+    <div data-filters>
+      <div class="nums" data-group="scope"><button type="button" class="pick on" data-value="all"><b>3</b>全部</button><button type="button" class="pick" data-value="国内"><b>3</b>国内</button><button type="button" class="pick" data-value="国外"><b>0</b>国外</button><button type="button" class="pick" data-value="项目需求"><b>3</b>项目需求</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>0</b>招聘合伙与零工</button></div>
+      <h3>按分类</h3>
+      <div class="nums" data-group="category"><button type="button" class="pick on" data-value="all"><b>3</b>全部</button><button type="button" class="pick" data-value="社媒与运营"><b>2</b>社媒与运营</button><button type="button" class="pick" data-value="建站与电商"><b>1</b>建站与电商</button></div>
+      <h3>按来源</h3>
+      <div class="nums" data-group="site"><button type="button" class="pick on" data-value="all"><b>3</b>全部</button><button type="button" class="pick" data-value="电鸭社区"><b>3</b>电鸭社区</button></div>
     </div>
-    <h3>按分类</h3>
-    <table><tr><th>分类</th><th>条数</th></tr><tr><td>社媒与运营</td><td>2</td></tr><tr><td>建站与电商</td><td>1</td></tr></table>
-    <h3>按来源</h3>
-    <table><tr><th>来源</th><th>条数</th></tr><tr><td>电鸭社区</td><td>3</td></tr></table>
     
       <p class="note">招聘、找合伙、找投资、零工调查单独计数，不和项目外包混在一起。</p>
     </section>
-    <section>
+    <section data-list>
       <h2>今日值得看的项目需求</h2>
       
-    <a class="card" href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区" href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">
       <h3>深圳｜找个人一起做线上店（合作分成）</h3>
       
       <p class="meta">国内　电鸭社区　建站与电商　发布 2026-12-27　预算 未见</p>
@@ -67,7 +66,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区" href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">
       <h3>寻找AI原生全栈开发者</h3>
       
       <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-27　预算 未见</p>
@@ -76,7 +75,7 @@
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card" href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区" href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">
       <h3>增长负责人</h3>
       
       <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-27　预算 未见</p>
@@ -86,10 +85,59 @@
     </a>
     
     </section>
-    <section>
+    <section data-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr><td><a href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">深圳｜找个人一起做线上店（合作分成）</a></td><td>国内 电鸭社区</td><td>建站与电商</td><td>未见</td></tr><tr><td><a href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">寻找AI原生全栈开发者</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr><td><a href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">增长负责人</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
+      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">深圳｜找个人一起做线上店（合作分成）</a></td><td>国内 电鸭社区</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">寻找AI原生全栈开发者</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">增长负责人</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
     </section>
     </main>
+  <script>
+    (function () {
+      var root = document.querySelector("[data-filters]");
+      if (!root) return;
+      var state = { scope: "all", category: "all", site: "all" };
+      function match(el) {
+        if (state.scope === "国内" && el.dataset.region !== "国内") return false;
+        if (state.scope === "国外" && el.dataset.region !== "国外") return false;
+        if (state.scope === "项目需求" && el.dataset.kind !== "项目需求") return false;
+        if (state.scope === "招聘合伙与零工" && el.dataset.kind !== "招聘合伙与零工") return false;
+        if (state.category !== "all" && el.dataset.category !== state.category) return false;
+        if (state.site !== "all" && el.dataset.site !== state.site) return false;
+        return true;
+      }
+      function apply() {
+        document.querySelectorAll(".entry").forEach(function (el) {
+          el.hidden = !match(el);
+        });
+        document.querySelectorAll("[data-list]").forEach(function (box) {
+          var shown = box.querySelector(".entry:not([hidden])");
+          var note = box.querySelector(".empty-filter");
+          if (!shown && box.querySelector(".entry")) {
+            if (!note) {
+              note = document.createElement("p");
+              note.className = "note empty-filter";
+              note.textContent = "这个条件下没有条目。";
+              box.appendChild(note);
+            }
+            note.hidden = false;
+          } else if (note) {
+            note.hidden = true;
+          }
+        });
+      }
+      root.addEventListener("click", function (event) {
+        var button = event.target.closest("button.pick");
+        if (!button) return;
+        var group = button.closest("[data-group]");
+        var key = group.dataset.group;
+        var value = button.dataset.value;
+        if (state[key] === value && value !== "all") value = "all";
+        state[key] = value;
+        group.querySelectorAll("button.pick").forEach(function (node) {
+          node.classList.toggle("on", node.dataset.value === value);
+        });
+        apply();
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
   "year": 2026,
   "week": 53,
   "scanned_at": "2026-12-31 17:45:38",
-  "total": 288,
-  "domestic": 8,
+  "total": 287,
+  "domestic": 7,
   "overseas": 280,
   "categories": {
-    "其他": 49,
+    "其他": 48,
     "软件开发": 50,
     "写作翻译与内容": 49,
     "AI与自动化": 21,
@@ -18,7 +18,7 @@
     "招聘合伙与零工": 4
   },
   "sites": {
-    "YesPMP": 2,
+    "YesPMP": 1,
     "软件项目交易网": 1,
     "PeoplePerHour": 10,
     "Freelancer": 270,

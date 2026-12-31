@@ -3,20 +3,20 @@
   "year": 2026,
   "week": 53,
   "scanned_at": "2026-12-31 17:45:38",
-  "total": 21,
-  "domestic": 7,
+  "total": 19,
+  "domestic": 5,
   "overseas": 14,
   "categories": {
-    "软件开发": 6,
-    "其他": 3,
     "建站与电商": 4,
     "写作翻译与内容": 4,
+    "软件开发": 5,
     "短视频与剪辑": 1,
+    "其他": 2,
     "AI与自动化": 2,
     "社媒与运营": 1
   },
   "sites": {
-    "YesPMP": 3,
+    "YesPMP": 1,
     "PeoplePerHour": 12,
     "Freelancer": 2,
     "电鸭社区": 4
