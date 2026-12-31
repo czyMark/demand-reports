@@ -4,7 +4,7 @@
 
 ## 来源
 
-国内来自 V2EX 外包、电鸭社区、PLC 工控网。国外来自 Freelancer、PeoplePerHour。只收这些站点上公开能打开的新需求，点标题会回到原帖。
+国内来自 V2EX 外包、电鸭社区、PLC 工控网、YesPMP、软件项目交易网。国外来自 Freelancer、PeoplePerHour、Hacker News 每月招聘帖里的自由职业和合同需求，以及 Remote OK 上公开的自由职业和合同岗位。只收这些站点上公开能打开的新需求，点标题会回到原帖。
 
 ## 目的
 
