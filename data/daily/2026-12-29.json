@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-29",
+  "year": 2026,
+  "week": 53,
+  "scanned_at": "2026-12-31 16:30:35",
+  "total": 12,
+  "domestic": 2,
+  "overseas": 10,
+  "categories": {
+    "短视频与剪辑": 2,
+    "建站与电商": 3,
+    "软件开发": 3,
+    "社媒与运营": 3,
+    "其他": 1
+  },
+  "sites": {
+    "PeoplePerHour": 7,
+    "Freelancer": 3,
+    "电鸭社区": 2
+  }
+}
