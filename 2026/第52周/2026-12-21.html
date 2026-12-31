@@ -90,24 +90,23 @@
   <main>
     <section>
       <p class="kicker">2026年第52周 · 12月21日</p>
-      <h2>今日详情</h2>
       
     <div data-filters>
+      <div class="nums"><button type="button" class="pick on" data-kind="all" data-value="all"><b>25</b>全部</button></div>
       <div class="level">
         <h3>按区域</h3>
-        <div class="nums" data-group="region"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="国内"><b>6</b>国内</button><button type="button" class="pick" data-value="国外"><b>19</b>国外</button></div>
+        <div class="nums"><button type="button" class="pick" data-kind="region" data-value="国内"><b>6</b>国内</button><button type="button" class="pick" data-kind="region" data-value="国外"><b>19</b>国外</button></div>
       </div>
       <div class="level">
         <h3>按分类</h3>
-        <div class="nums" data-group="category"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="软件开发"><b>7</b>软件开发</button><button type="button" class="pick" data-value="建站与电商"><b>5</b>建站与电商</button><button type="button" class="pick" data-value="短视频与剪辑"><b>4</b>短视频与剪辑</button><button type="button" class="pick" data-value="AI与自动化"><b>4</b>AI与自动化</button><button type="button" class="pick" data-value="其他"><b>3</b>其他</button><button type="button" class="pick" data-value="写作翻译与内容"><b>1</b>写作翻译与内容</button><button type="button" class="pick" data-value="社媒与运营"><b>1</b>社媒与运营</button></div>
+        <div class="nums"><button type="button" class="pick" data-kind="category" data-value="软件开发"><b>7</b>软件开发</button><button type="button" class="pick" data-kind="category" data-value="建站与电商"><b>5</b>建站与电商</button><button type="button" class="pick" data-kind="category" data-value="短视频与剪辑"><b>4</b>短视频与剪辑</button><button type="button" class="pick" data-kind="category" data-value="AI与自动化"><b>4</b>AI与自动化</button><button type="button" class="pick" data-kind="category" data-value="其他"><b>3</b>其他</button><button type="button" class="pick" data-kind="category" data-value="写作翻译与内容"><b>1</b>写作翻译与内容</button><button type="button" class="pick" data-kind="category" data-value="社媒与运营"><b>1</b>社媒与运营</button></div>
       </div>
       <div class="level">
         <h3>按来源</h3>
-        <div class="nums" data-group="site"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="PeoplePerHour"><b>19</b>PeoplePerHour</button><button type="button" class="pick" data-value="电鸭社区"><b>4</b>电鸭社区</button><button type="button" class="pick" data-value="YesPMP"><b>2</b>YesPMP</button></div>
+        <div class="nums"><button type="button" class="pick" data-kind="site" data-value="PeoplePerHour"><b>19</b>PeoplePerHour</button><button type="button" class="pick" data-kind="site" data-value="电鸭社区"><b>4</b>电鸭社区</button><button type="button" class="pick" data-kind="site" data-value="YesPMP"><b>2</b>YesPMP</button></div>
       </div>
     </div>
     
-      <p class="note">按区域、按分类、按来源都是单选数据标签。</p>
     </section>
     <section data-list>
       <h2>今日值得看的项目需求</h2>
@@ -241,47 +240,22 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var state = { region: "all", category: "all", site: "all" };
-      var countRoot = document.querySelector("[data-count-list]") || document.querySelector("[data-list]");
-      function entries() {
-        return countRoot ? Array.prototype.slice.call(countRoot.querySelectorAll(".entry")) : [];
-      }
-      function match(el, use) {
-        if (use.region === "国内" && el.dataset.region !== "国内") return false;
-        if (use.region === "国外" && el.dataset.region !== "国外") return false;
-        if (use.category !== "all" && el.dataset.category !== use.category) return false;
-        if (use.site !== "all" && el.dataset.site !== use.site) return false;
+      var selected = { kind: "all", value: "all" };
+      function match(el) {
+        if (selected.kind === "all") return true;
+        if (selected.kind === "region") return el.dataset.region === selected.value;
+        if (selected.kind === "category") return el.dataset.category === selected.value;
+        if (selected.kind === "site") return el.dataset.site === selected.value;
         return true;
       }
-      function setCount(button, count) {
-        var mark = button.querySelector("b");
-        if (mark) mark.textContent = String(count);
-      }
-      function refreshCounts() {
-        root.querySelector('[data-group="region"]').querySelectorAll("button.pick").forEach(function (button) {
-          var use = { region: button.dataset.value, category: state.category, site: state.site };
-          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
-        });
-        root.querySelector('[data-group="category"]').querySelectorAll("button.pick").forEach(function (button) {
-          var use = { region: state.region, category: button.dataset.value, site: state.site };
-          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
-        });
-        root.querySelector('[data-group="site"]').querySelectorAll("button.pick").forEach(function (button) {
-          var use = { region: state.region, category: state.category, site: button.dataset.value };
-          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
-        });
-      }
       function paint() {
-        ["region", "category", "site"].forEach(function (key) {
-          root.querySelectorAll('[data-group="' + key + '"] button.pick').forEach(function (node) {
-            node.classList.toggle("on", node.dataset.value === state[key]);
-          });
+        root.querySelectorAll("button.pick").forEach(function (node) {
+          node.classList.toggle("on", node.dataset.kind === selected.kind && node.dataset.value === selected.value);
         });
       }
       function apply() {
-        refreshCounts();
         document.querySelectorAll(".entry").forEach(function (el) {
-          el.hidden = !match(el, state);
+          el.hidden = !match(el);
         });
         document.querySelectorAll("[data-list]").forEach(function (box) {
           var shown = box.querySelector(".entry:not([hidden])");
@@ -303,11 +277,11 @@
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
         if (!button) return;
-        var group = button.closest("[data-group]");
-        var key = group.dataset.group;
-        var value = button.dataset.value;
-        if (state[key] === value && value !== "all") value = "all";
-        state[key] = value;
+        if (button.dataset.kind === selected.kind && button.dataset.value === selected.value && selected.value !== "all") {
+          selected = { kind: "all", value: "all" };
+        } else {
+          selected = { kind: button.dataset.kind, value: button.dataset.value };
+        }
         apply();
       });
       apply();
