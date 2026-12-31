@@ -3,253 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2026年第52周需求总结</title>
+  <title>2026年第52周数据看板</title>
   <style>
-    body { margin: 0; font-family: "Microsoft YaHei", sans-serif; background: #f4f6f8; color: #1f2328; }
-    header { background: #0f3d4c; color: #fff; padding: 24px 28px; }
-    header h1 { margin: 0 0 8px; font-size: 24px; }
-    header p { margin: 0; opacity: .88; line-height: 1.6; }
-    nav { margin-top: 12px; }
-    nav a { color: #d7eef5; margin-right: 14px; }
-    main { max-width: 980px; margin: 0 auto; padding: 20px; }
-    section { background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
-    h2 { margin: 0 0 12px; font-size: 20px; }
-    h3 { margin: 16px 0 8px; font-size: 16px; }
-    .nums { display: flex; flex-wrap: wrap; gap: 10px; }
-    button.pick { appearance: none; background: #f4f6f8; border: 1px solid transparent; border-radius: 10px; padding: 10px 14px; min-width: 108px; text-align: left; cursor: pointer; color: inherit; font: inherit; }
-    button.pick b { display: block; font-size: 22px; }
-    button.pick.on, button.pick:hover { border-color: #0b57d0; }
-    button.pick.on { background: #e8f1ff; color: #0b57d0; }
+    :root { --ink: #1b2430; --muted: #5d6b78; --line: #e4e0d8; --paper: #f6f3ee; --card: #fffdf9; --teal: #143f4c; --teal-2: #1f6a78; --hot: #c45c26; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--paper); color: var(--ink); }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; padding: 22px 28px 18px; border-bottom: 1px solid var(--line); background: rgba(255,253,249,.92); }
+    header h1 { margin: 0; font-size: 28px; letter-spacing: .04em; }
+    header p { margin: 6px 0 0; color: var(--muted); line-height: 1.6; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    nav a, .ghost, .primary { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 999px; text-decoration: none; font: inherit; cursor: pointer; }
+    nav a, .ghost { color: var(--teal); background: #fff; border: 1px solid var(--line); }
+    .primary { color: #fff; background: var(--teal); border: 1px solid var(--teal); }
+    main { max-width: 1120px; margin: 0 auto; padding: 22px 20px 40px; }
+    body.board { min-height: 100vh; }
+    body.board main { max-width: none; min-height: calc(100vh - 92px); padding: 20px 28px 28px; }
+    body.board:fullscreen, body.board:-webkit-full-screen { background: var(--paper); overflow: auto; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 16px; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    h3 { margin: 0 0 10px; font-size: 15px; }
+    .kicker { margin: 0 0 6px; color: var(--teal-2); font-size: 13px; letter-spacing: .08em; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpis div, .rank div { background: #f3efe8; border-radius: 16px; padding: 14px 16px; }
+    .kpis b, .rank b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.03em; }
+    .kpis span, .rank span { color: var(--muted); font-size: 13px; }
+    .board-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .board-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 16px; }
+    .bars { display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 8.5em 1fr 6.5em; gap: 10px; align-items: center; }
+    .bar { background: #ece7df; border-radius: 999px; height: 10px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+    .rank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .rank span { display: block; margin-top: 6px; line-height: 1.45; }
+    .rank div:first-child { background: #143f4c; color: #fff; }
+    .rank div:first-child span { color: #d5e6ea; }
+    .days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .days a, .days span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: inherit; text-decoration: none; background: #fff; font-size: 13px; }
+    .days .pending { color: #8a5a00; }
+    .weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
+    .weeks a:hover { border-color: var(--teal); }
+    .weeks b { display: block; font-size: 28px; margin: 8px 0; }
+    .level { margin-bottom: 14px; }
+    .level h3 { display: flex; align-items: center; gap: 8px; }
+    .level h3 i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+    .nums { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.pick { appearance: none; display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; color: inherit; font: inherit; }
+    button.pick b { font-size: 15px; }
+    button.pick:hover { border-color: var(--teal-2); }
+    button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
-    .bars { display: grid; gap: 8px; margin: 8px 0 4px; }
-    .bar-row { display: grid; grid-template-columns: 8em 1fr 7em; gap: 8px; align-items: center; }
-    .bar { background: #e8eef2; border-radius: 6px; height: 12px; overflow: hidden; }
-    .bar i { display: block; height: 100%; background: #0f3d4c; }
-    .heat { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-    .heat div { background: #f4f6f8; border-radius: 10px; padding: 10px 14px; min-width: 140px; }
-    .heat b { display: block; font-size: 22px; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
-    a.card { display: block; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
-    a.card:hover { border-color: #0b57d0; }
-    a.card h3 { margin: 0 0 6px; color: #0b57d0; text-decoration: underline; }
-    .meta, .orig, .note { color: #5f6b76; font-size: 13px; }
-    .label { color: #0f3d4c; font-size: 13px; font-weight: bold; }
-    section p { margin: 0 0 10px; line-height: 1.8; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
+    a.card:hover { border-color: var(--teal); }
+    a.card h3 { margin: 0 0 6px; color: var(--teal); }
+    .meta, .orig, .note { color: var(--muted); font-size: 13px; }
+    .label { color: var(--teal); font-size: 13px; font-weight: bold; }
+    section p { margin: 0 0 10px; line-height: 1.75; }
     a.card p { margin: 0 0 8px; line-height: 1.7; }
-    .go { color: #0b57d0; font-size: 13px; }
+    .go { color: var(--teal-2); font-size: 13px; }
     .pending { color: #8a5a00; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
+    @media (max-width: 860px) {
+      header { flex-direction: column; align-items: flex-start; padding: 18px 16px; }
+      body.board main, main { padding: 16px; }
+      .kpis, .board-grid, .rank { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 7em 1fr 5.5em; }
+    }
+    @media (max-width: 560px) {
+      .kpis, .board-grid, .rank { grid-template-columns: 1fr; }
+    }
     </style>
 </head>
-<body>
+<body class="board">
   <header>
-    <h1>2026年第52周需求总结</h1>
-    <p>2026-12-21 至 2026-12-27　扫描时间 2026-12-31 17:45:38　这是本周公开发布需求的汇总，不是成交统计。</p>
-    <nav><a href="../../index.html">全部周次</a></nav>
+    <div>
+      <h1>互联网热门需求</h1>
+      <p>2026年第52周　2026-12-21 至 2026-12-27　本周总结　扫描 2026-12-31 17:45:38</p>
+    </div>
+    <nav>
+      <a href="../../index.html">全部周次</a>
+      
+    </nav>
   </header>
   <main>
-    
-    <section>
-      <h2>数据看板</h2>
-      <div class="heat">
-        <div><b>104</b>本周已采集</div>
-        <div><b>40</b>国内</div>
-        <div><b>64</b>国外</div>
-        <div><b>-</b>上周</div>
-      </div>
-      <p>上周还没有完整存档，本周先记已经采到的总量和方向，不编造涨跌。</p>
-      
-      <h3>当前采集到的需求方向</h3>
-      <div class="bars"><div class="bar-row"><span>软件开发</span><div class="bar"><i style="width:100%"></i></div><span>28　26.9%</span></div><div class="bar-row"><span>建站与电商</span><div class="bar"><i style="width:64%"></i></div><span>18　17.3%</span></div><div class="bar-row"><span>其他</span><div class="bar"><i style="width:50%"></i></div><span>14　13.5%</span></div><div class="bar-row"><span>写作翻译与内容</span><div class="bar"><i style="width:39%"></i></div><span>11　10.6%</span></div><div class="bar-row"><span>短视频与剪辑</span><div class="bar"><i style="width:36%"></i></div><span>10　9.6%</span></div><div class="bar-row"><span>社媒与运营</span><div class="bar"><i style="width:29%"></i></div><span>8　7.7%</span></div><div class="bar-row"><span>AI与自动化</span><div class="bar"><i style="width:29%"></i></div><span>8　7.7%</span></div><div class="bar-row"><span>招聘合伙与零工</span><div class="bar"><i style="width:14%"></i></div><span>4　3.8%</span></div><div class="bar-row"><span>设计与图纸</span><div class="bar"><i style="width:11%"></i></div><span>3　2.9%</span></div></div>
-      <h3>热门方向</h3>
-      <div class="heat"><div><b>28</b>第1　软件开发　26.9%</div><div><b>18</b>第2　建站与电商　17.3%</div><div><b>14</b>第3　其他　13.5%</div></div>
-      <h3>是否继续上一周的需求热度</h3>
-      <p>上周还没有完整存档，这里只看已经采到的方向，不判断上周热度是否继续。</p>
-      
-    </section>
-    
-    <section>
-      <h2>本周结果</h2>
-      
-    <div data-filters>
-      <div class="nums" data-group="scope"><button type="button" class="pick on" data-value="all"><b>104</b>全部</button><button type="button" class="pick" data-value="国内"><b>40</b>国内</button><button type="button" class="pick" data-value="国外"><b>64</b>国外</button><button type="button" class="pick" data-value="项目需求"><b>100</b>项目需求</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>4</b>招聘合伙与零工</button></div>
-      <h3>按分类</h3>
-      <div class="nums" data-group="category"><button type="button" class="pick on" data-value="all"><b>104</b>全部</button><button type="button" class="pick" data-value="软件开发"><b>28</b>软件开发</button><button type="button" class="pick" data-value="建站与电商"><b>18</b>建站与电商</button><button type="button" class="pick" data-value="其他"><b>14</b>其他</button><button type="button" class="pick" data-value="写作翻译与内容"><b>11</b>写作翻译与内容</button><button type="button" class="pick" data-value="短视频与剪辑"><b>10</b>短视频与剪辑</button><button type="button" class="pick" data-value="社媒与运营"><b>8</b>社媒与运营</button><button type="button" class="pick" data-value="AI与自动化"><b>8</b>AI与自动化</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>4</b>招聘合伙与零工</button><button type="button" class="pick" data-value="设计与图纸"><b>3</b>设计与图纸</button></div>
-      <h3>按来源</h3>
-      <div class="nums" data-group="site"><button type="button" class="pick on" data-value="all"><b>104</b>全部</button><button type="button" class="pick" data-value="PeoplePerHour"><b>61</b>PeoplePerHour</button><button type="button" class="pick" data-value="电鸭社区"><b>21</b>电鸭社区</button><button type="button" class="pick" data-value="YesPMP"><b>14</b>YesPMP</button><button type="button" class="pick" data-value="软件项目交易网"><b>3</b>软件项目交易网</button><button type="button" class="pick" data-value="Remote OK"><b>3</b>Remote OK</button><button type="button" class="pick" data-value="V2EX 外包"><b>2</b>V2EX 外包</button></div>
+    <p class="kicker">本周总结</p>
+    <div class="board-actions">
+      <a class="primary" href="详情.html">看详情</a>
+      <button type="button" class="ghost" data-fullscreen>全屏看板</button>
     </div>
     
-    </section>
+    <div class="kpis">
+      <div><b>104</b><span>本周已采集</span></div>
+      <div><b>40</b><span>国内</span></div>
+      <div><b>64</b><span>国外</span></div>
+      <div><b>-</b><span>上周</span></div>
+    </div>
+    <p>上周还没有完整存档，本周先记已经采到的总量和方向，不编造涨跌。</p>
+    
+    <div class="board-grid">
+      <section>
+        <h2>当前采集到的需求方向</h2>
+        <div class="bars"><div class="bar-row"><span>软件开发</span><div class="bar"><i style="width:100%"></i></div><span>28　26.9%</span></div><div class="bar-row"><span>建站与电商</span><div class="bar"><i style="width:64%"></i></div><span>18　17.3%</span></div><div class="bar-row"><span>其他</span><div class="bar"><i style="width:50%"></i></div><span>14　13.5%</span></div><div class="bar-row"><span>写作翻译与内容</span><div class="bar"><i style="width:39%"></i></div><span>11　10.6%</span></div><div class="bar-row"><span>短视频与剪辑</span><div class="bar"><i style="width:36%"></i></div><span>10　9.6%</span></div><div class="bar-row"><span>社媒与运营</span><div class="bar"><i style="width:29%"></i></div><span>8　7.7%</span></div><div class="bar-row"><span>AI与自动化</span><div class="bar"><i style="width:29%"></i></div><span>8　7.7%</span></div><div class="bar-row"><span>招聘合伙与零工</span><div class="bar"><i style="width:14%"></i></div><span>4　3.8%</span></div><div class="bar-row"><span>设计与图纸</span><div class="bar"><i style="width:11%"></i></div><span>3　2.9%</span></div></div>
+      </section>
+      <section>
+        <h2>热门方向</h2>
+        <div class="rank"><div><b>28</b><span>第1　软件开发</span><span>26.9%</span></div><div><b>18</b><span>第2　建站与电商</span><span>17.3%</span></div><div><b>14</b><span>第3　其他</span><span>13.5%</span></div></div>
+        <h2>是否继续上一周的需求热度</h2>
+        <p>上周还没有完整存档，这里只看已经采到的方向，不判断上周热度是否继续。</p>
+      </section>
+    </div>
     <section>
-      <h2>每日条数</h2>
-      <table><tr><th>日期</th><th>条数</th></tr><tr><td>12月21日 星期一</td><td>25</td></tr><tr><td>12月22日 星期二</td><td>17</td></tr><tr><td>12月23日 星期三</td><td>10</td></tr><tr><td>12月24日 星期四</td><td>28</td></tr><tr><td>12月25日 星期五</td><td>17</td></tr><tr><td>12月26日 星期六</td><td>4</td></tr><tr><td>12月27日 星期日</td><td>3</td></tr></table>
+      <h2>方向热度对照</h2>
+      <p class="note">上周没有完整存档，暂不对比各方向热度。</p>
     </section>
-    <section data-list>
-      <h2>本周值得看的项目需求</h2>
-      
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区" href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">
-      <h3>深圳｜找个人一起做线上店（合作分成）</h3>
-      
-      <p class="meta">国内　电鸭社区　建站与电商　发布 2026-12-27　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>我在深圳，手上有一家已经开好的海外网店，货源在美国，准备上架。 想找一个做过海外电商运营的人一起干：我出货源和推广预算，你出时间和经验；先做三个月，按结果分成，不用你出钱，也没有固定工资。 深圳本地优先，想聊的站内私信。</p>
-      <span class="go">打开原帖</span>
-    </a>
     
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区" href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">
-      <h3>寻找AI原生全栈开发者</h3>
-      
-      <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-27　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>希望寻找一位擅长AI辅助编程、有独立开发能力、靠谱且愿意长期合作的技术搭档。 一、合作方向 微信小程序、Web应用及管理后台开发。 利用AI快速将商业想法转化为可上线、可运营的产品。 快速开发MVP，验证市场需求，持续优化和迭代。 探索AI自动化及传统行业数字化应用。 二、希望你具备的能力 熟练使用Cursor、Claude Code、Codex等AI编程工具中的一种或多种，并将AI深度融入日常开</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区" href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">
-      <h3>增长负责人</h3>
-      
-      <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-27　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>公司与产品介绍 我们是一家 AI native 公司，目前正在打造视频工作流产品、科研 Agent 等软件产品，下一步也将向硬件产品方向拓展。 现招募一位增长负责人，负责软件产品的用户增长。你需要从策略到落地都自己扛，对拉新、激活、留存和转化的结果负责。 你要做的事 - 定增长目标，拆成可执行的获客、激活和留存动作 - 找到适合这个产品的获客渠道，并持续验证哪条路有效 - 设计增长实验，看数据，留</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="V2EX 外包" href="https://www.v2ex.com/t/1267870" target="_blank" rel="noreferrer">
-      <h3>外包：2 万元预算，作品美化 Agent：实现不同主题的高精度交互游玩界面</h3>
-      
-      <p class="meta">国内　V2EX 外包　AI与自动化　发布 2026-12-26　预算 2 万</p>
-      <p class="label">项目详情</p>
-      <p>这是一个针对类似酒馆 AI 作品的美化 agent 工具 输入 json 作品设定，自动分析作品的世界观，玩法，对应这个玩法拆解合适的游玩界面布局（带各种状态栏，以对话为主要交互方式的类似游戏游玩界面），并针对作品题材设计高精度的界面与交互细节 创作者再通过多轮对话调整布局、修改局部。 我们会提供 3–5 部参考作品的链接，它们是本题的精度标尺。“精度相似”指两点：页面包含的元素种类和数量在同一级别，页面和素材的精细程度在同一级别。 参考作品只用来对齐水准，不是模仿对象。你的 Agent 要根据输入作品的内容做分析，生成全新主题的界面，只是看起来与参考作品同样美观。照搬参考作品的配色、布局或素材不得分。 本题考三件事：你的审美，Ag</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区" href="https://eleduck.com/posts/OGfq9k" target="_blank" rel="noreferrer">
-      <h3>【志愿者发布】海外社媒创意编导/全球远程/可兼职</h3>
-      
-      <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-26　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>⚠️ ⚠️⚠️   此信息是社区志愿者的友情搜集发布，旨在帮助大家看到更多的工作机会。   联系时请如实向招聘方说明是在“电鸭社区”看到的，尊重志愿者为此付出的时间；   互联网信息鱼龙混杂，志愿者已按经验尽力作出筛选；但无法100%保证每个职位信息的真实性、实效性并承担相应责任，需要大家自行识别判断，谢谢理解：）   如果沟通后觉得职位已过期或者有问题，也欢迎点击“举报”；我们核实后会退还并额外</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="电鸭社区" href="https://eleduck.com/posts/82fA08" target="_blank" rel="noreferrer">
-      <h3>【远程外包】ESP32硬件开发项目外包</h3>
-      
-      <p class="meta">国内　电鸭社区　软件开发　发布 2026-12-26　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>各位大佬好，有一个室内飞行气球的项目，急需有经验的 ESP32 硬件开发服务。 【硬件需求】 主控：ESP32-S3 或 ESP32-P4，带Wi-Fi热点 电机： 1 个控制升降，2 个扑翼或2个控制前进后退 陀螺仪IMU：读取姿态 摄像头 其他：气球，桨叶，电池 软件：手机或电脑接入WiFi，控制飞行，实时显示镜头视频 【工作内容】 完成设计。 完成基础固件，调试飞行参数，跑通飞行控制、视频等</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区" href="https://eleduck.com/posts/5Bfxlz" target="_blank" rel="noreferrer">
-      <h3>【接受远程】工业自动化控制工程师（上位机 / EtherCAT 方向）</h3>
-      
-      <p class="meta">国内　电鸭社区　AI与自动化　发布 2026-12-26　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>项目介绍 我们正在开展一项选择性波峰焊设备的控制系统及程序优化项目。设备目前已正常运行，希望通过软件及控制系统优化，进一步提升生产效率、设备稳定性和操作体验。 主要工作 优化上位机程序、多轴运动控制及电机运行参数； 在保证设备安全的前提下，实现整机提速； 优化助焊剂喷涂系统及焊接工艺控制； 改进 HMI 操作界面、调机参数及工艺补偿功能； 参与锡炉、电磁泵等相关设备调试。 技术要求 熟悉工业自动化</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="YesPMP" href="https://www.yespmp.com/project/yytg/39077.html" target="_blank" rel="noreferrer">
-      <h3>品牌视觉/社媒推广</h3>
-      
-      <p class="meta">国内　YesPMP　社媒与运营　发布 2026-12-25　预算 可议价</p>
-      <p class="label">项目详情</p>
-      <p>一、项目简介 寻找品牌视觉/社媒内容合作团队，我司有一款护肤品品牌需要推广，审美好、懂欧洲护肤及生活方式品牌的视觉公司、创意工作室或独立制作团队，安徽安庆市本地的优先考虑。</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP" href="https://www.yespmp.com/project/other/39075.html" target="_blank" rel="noreferrer">
-      <h3>ZB雕刻白膜+SP材质贴图</h3>
-      
-      <p class="meta">国内　YesPMP　其他　发布 2026-12-25　预算 可议价</p>
-      <p class="label">项目详情</p>
-      <p>一、项目简介 ZB雕刻白膜+SP材质贴图，找有相关经验的个人技术合作，工期三天左右。</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="设计与图纸" data-site="YesPMP" href="https://www.yespmp.com/project/other/39074.html" target="_blank" rel="noreferrer">
-      <h3>某学校幕墙BIM深化项目</h3>
-      
-      <p class="meta">国内　YesPMP　设计与图纸　发布 2026-12-25　预算 可议价</p>
-      <p class="label">项目详情</p>
-      <p>一、项目简介 项目类型】：某学校幕墙BIM深化项目 【专业类型】：幕墙 【项目体量】：约5万平左右 【所需软件】：Revit2020 【项目周期】：\ 【项目地址】：天津 【项目预算】：无，自行报价 【任务要求】： 1.根据设计图纸完成幕墙建模，模型精度LOD500 2.模型建模构件包含：预埋件与转接件、立柱横梁龙骨、外挂石材、开启扇、防火封堵、保温岩棉、防水披水、变形缝、擦窗机轨道与维护设施等，模型建模精度均需建到 可算量、可安装” 的深度 3.专业协同碰撞检查：主体各专业与幕墙模型碰撞碰撞检查与净空检查，出碰撞报告并闭环整改；关注埋件位置偏差、龙骨与结构梁冲突等。 4.图模一致，按照最新图纸持续更新维护模型； 5.月底前需要1人</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="软件项目交易网" href="https://www.sxsoft.com/project/show/97731" target="_blank" rel="noreferrer">
-      <h3>数据导入</h3>
-      
-      <p class="meta">国内　软件项目交易网　其他　发布 2026-12-25　预算 1千~5千</p>
-      <p class="label">项目详情</p>
-      <p>项目内容描述 使用**********把一批xml文件中的一部分数据导入到指定的sql数据库表中或者使用**********查询符合条件的节点的其他信息。需要提供完整代码，要求时间在两天之内。</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/video-photography/videography/video-production-for-elbwerk-customer-onboarding-4535854" target="_blank" rel="noreferrer">
-      <h3>为Elbwerk客户录制视频</h3>
-      <p class="orig">原文标题：Video production for Elbwerk customer onboarding</p>
-      <p class="meta">国外　PeoplePerHour　其他　发布 2026-12-25　预算 450 EUR</p>
-      <p class="label">项目详情</p>
-      <p>Elbwerk需要为新的商业客户提供短短的90秒登机视频. 视频应解释我们的客户服务工作流程,显示受欢迎的步骤,并以友好的行动呼吁结束。 我们将提供剧本和品牌颜色。 可交付性:经1次编辑的1080p MP4+标题.</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/smart-ai-solar-cold-storage-to-reduce-food-waste-in-communit-4535857" target="_blank" rel="noreferrer">
-      <h3>智能AI 太阳能冷储存以减少社区食物浪费</h3>
-      <p class="orig">原文标题：Smart AI Solar Cold Storage to Reduce Food Waste in Communities</p>
-      <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-25　预算 2656 USD</p>
-      <p class="label">项目详情</p>
-      <p>我要找一位创新的AI开发者、可再生能源工程师和全存储软件开发者,以帮助创建一个新技术平台,应对两大全球性挑战:浪费的可再生能源和食物腐烂。 ** 项目概念:太阳冷藏情报系统** 目标是建立一个智能系统,利用人工智能、天气预报和可再生能源管理,为小农、渔民、食品供应商和当地企业提供负担得起的、可持续的冷藏服务。 许多小生产者挣扎于昂贵的电力、不可靠的冷却设施以及食品的腐烂。 与此同时,可再生能源生产可全天波动。 我想探索一种把这些问题联系起来的更聪明的方法。 ** 拟议制度应如何运作:** 1. AI太阳能预测:利用天气预报和太阳能发电数据预测可用的太阳能。 2. 智能冷却管理:自动建议太阳能冷藏设施的最佳运行期。 3. 智能食品保护:根据储存产品的数量、储存要求和破坏风险,优先安排储存产品。 4. 共享储存预订:允许农民、渔民和小企业通过移动应用程序或网站保留可用的冷藏空间。 5. 能源优化:在维持安全储存温度的同时,计算何时使用太阳能、储存的能源或电网。 6. 实时监测:显示温度、能源供应、储存能力和系统警报。 7. 大赦国际建议:提供切实可行的建议,减少电力成本、粮食浪费和碳排放。 ** 我需要的:** - 一个专业的网上管理平台</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/full-stack-e-commerce-website-development-4535828" target="_blank" rel="noreferrer">
-      <h3>Full-Stack电子商务网站开发</h3>
-      <p class="orig">原文标题：Full-Stack E-commerce Website Development</p>
-      <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-25　预算 2000 USD</p>
-      <p class="label">项目详情</p>
-      <p>我们寻找一个有经验的全存储开发商,用Next.js,React,TypeScript,Tailwind CSS,PostgreSQL,和Supabase来建设现代化的,响应性的电子商务平台. 网站应当包括产品搜索,购物车,结账,以及安全的客户注册和登录. 创建一个管理产品、订单和用户的管理员仪表板,其中包含基于角色的存取以及每日和每月销售图。 交付完整的源代码,数据库集成,一个经过测试的功能平台,以及部署文件. 请概述相关经验、时间表和定价投标。 长期合作是可能的。</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/software-testing/android-app-tester-needed-no-experience-required-4535871" target="_blank" rel="noreferrer">
-      <h3>Android App Tester 需要 - 不需要经验</h3>
-      <p class="orig">原文标题：Android App Tester Needed – No Experience Required</p>
-      <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-25　预算 1000 GBP</p>
-      <p class="label">项目详情</p>
-      <p>我们正在寻找Android用户测试一个移动应用程序,提供清晰,诚实的反馈. 不需要之前的测试经验;欢迎任何携带Android手机的人. 安装该应用程序,探索其特性,并检查所有东西是否如预期的那样有效. 在简洁的注释中报告任何错误,崩溃,性能问题,或混淆屏幕,在有帮助的地方添加截图. 您的观察将帮助我们提高应用程序的可用性、可靠性和总体用户经验。 请仔细测试应用程序,并描述你遇到的任何问题,包括复制所需的步骤.</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour" href="https://www.peopleperhour.com/freelance-jobs/technology-programming/game-development/level-designer-4535835" target="_blank" rel="noreferrer">
-      <h3>高级设计师</h3>
-      <p class="orig">原文标题：LEVEL DESIGNER</p>
-      <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-25　预算 99 USD</p>
-      <p class="label">项目详情</p>
-      <p>哈罗 我们想在Enord公司雇用一名自由职业者,协助我们开展一个即将开展的VR独立项目。 我们想知道您的可用性,估计报价,以及下列要求的时间表: 项目要求: 使用不真实引擎创建5×5公里环境. 专门为Meta Quest 3 (Standone VR)开发. 水平人口与环境设计. 环境优化,确保Meta Quest 3. 视需要创造新的环境要素和资产。 可选/额外范围:物质创造和应用。 照明设置与优化. 请详细介绍如下: 您可以接手这个项目。 主要工作范围的估计价格。 可选材料和照明工程分别定价. 估计项目完成时间表。 相关的组合实例,特别是非真实引擎环境和VR项目. 1. 我们有5种环境:城市、半城市、沙漠、山区和丛林2。 我们已经有了现有的地图。 3. 总体地图可以同时使用,需要完全人手,但需要互动的地点需要适当人手和设计。 4. 我们拥有所有资产和模式。 我们可以按照要求创造新的。 5. 主要资产 - 除主要资产外,质量高,多元性低. 6. 最低定向FPS:72 7. 非真实发动机:5.5.4 8. 是的,我们可以提供一个现有的非真实引擎项目,用于集成和性能测试 9. 多人(NO),互动(YES),AI(Enemy) 10. 1月5号 我们期待着听到你的声音,希望大家共同努力。 致以最崇高的敬意,Enord Enord私人有限公司</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    </section>
+    <p class="note">这是本周数据看板。点看详情，再按区域、分类、来源筛选条目。</p>
     </main>
   <script>
     (function () {
+      var full = document.querySelector("[data-fullscreen]");
+      if (full) {
+        full.addEventListener("click", function () {
+          var node = document.documentElement;
+          if (!document.fullscreenElement) {
+            if (node.requestFullscreen) node.requestFullscreen();
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        });
+      }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var state = { scope: "all", category: "all", site: "all" };
-      function match(el) {
-        if (state.scope === "国内" && el.dataset.region !== "国内") return false;
-        if (state.scope === "国外" && el.dataset.region !== "国外") return false;
-        if (state.scope === "项目需求" && el.dataset.kind !== "项目需求") return false;
-        if (state.scope === "招聘合伙与零工" && el.dataset.kind !== "招聘合伙与零工") return false;
-        if (state.category !== "all" && el.dataset.category !== state.category) return false;
-        if (state.site !== "all" && el.dataset.site !== state.site) return false;
+      var state = { region: "all", category: "all", site: "all" };
+      var countRoot = document.querySelector("[data-count-list]") || document.querySelector("[data-list]");
+      function entries() {
+        return countRoot ? Array.prototype.slice.call(countRoot.querySelectorAll(".entry")) : [];
+      }
+      function match(el, use) {
+        if (use.region === "国内" && el.dataset.region !== "国内") return false;
+        if (use.region === "国外" && el.dataset.region !== "国外") return false;
+        if (use.category !== "all" && el.dataset.category !== use.category) return false;
+        if (use.site !== "all" && el.dataset.site !== use.site) return false;
         return true;
       }
+      function setCount(button, count) {
+        var mark = button.querySelector("b");
+        if (mark) mark.textContent = String(count);
+      }
+      function refreshCounts() {
+        root.querySelector('[data-group="region"]').querySelectorAll("button.pick").forEach(function (button) {
+          var use = { region: button.dataset.value, category: state.category, site: state.site };
+          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
+        });
+        root.querySelector('[data-group="category"]').querySelectorAll("button.pick").forEach(function (button) {
+          var use = { region: state.region, category: button.dataset.value, site: state.site };
+          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
+        });
+        root.querySelector('[data-group="site"]').querySelectorAll("button.pick").forEach(function (button) {
+          var use = { region: state.region, category: state.category, site: button.dataset.value };
+          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
+        });
+      }
+      function paint() {
+        ["region", "category", "site"].forEach(function (key) {
+          root.querySelectorAll('[data-group="' + key + '"] button.pick').forEach(function (node) {
+            node.classList.toggle("on", node.dataset.value === state[key]);
+          });
+        });
+      }
       function apply() {
+        refreshCounts();
         document.querySelectorAll(".entry").forEach(function (el) {
-          el.hidden = !match(el);
+          el.hidden = !match(el, state);
         });
         document.querySelectorAll("[data-list]").forEach(function (box) {
           var shown = box.querySelector(".entry:not([hidden])");
@@ -266,6 +193,7 @@
             note.hidden = true;
           }
         });
+        paint();
       }
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
@@ -275,11 +203,9 @@
         var value = button.dataset.value;
         if (state[key] === value && value !== "all") value = "all";
         state[key] = value;
-        group.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.value === value);
-        });
         apply();
       });
+      apply();
     })();
   </script>
 </body>

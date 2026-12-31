@@ -5,61 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2026年第52周 · 12月21日需求日报</title>
   <style>
-    body { margin: 0; font-family: "Microsoft YaHei", sans-serif; background: #f4f6f8; color: #1f2328; }
-    header { background: #0f3d4c; color: #fff; padding: 24px 28px; }
-    header h1 { margin: 0 0 8px; font-size: 24px; }
-    header p { margin: 0; opacity: .88; line-height: 1.6; }
-    nav { margin-top: 12px; }
-    nav a { color: #d7eef5; margin-right: 14px; }
-    main { max-width: 980px; margin: 0 auto; padding: 20px; }
-    section { background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
-    h2 { margin: 0 0 12px; font-size: 20px; }
-    h3 { margin: 16px 0 8px; font-size: 16px; }
-    .nums { display: flex; flex-wrap: wrap; gap: 10px; }
-    button.pick { appearance: none; background: #f4f6f8; border: 1px solid transparent; border-radius: 10px; padding: 10px 14px; min-width: 108px; text-align: left; cursor: pointer; color: inherit; font: inherit; }
-    button.pick b { display: block; font-size: 22px; }
-    button.pick.on, button.pick:hover { border-color: #0b57d0; }
-    button.pick.on { background: #e8f1ff; color: #0b57d0; }
+    :root { --ink: #1b2430; --muted: #5d6b78; --line: #e4e0d8; --paper: #f6f3ee; --card: #fffdf9; --teal: #143f4c; --teal-2: #1f6a78; --hot: #c45c26; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--paper); color: var(--ink); }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; padding: 22px 28px 18px; border-bottom: 1px solid var(--line); background: rgba(255,253,249,.92); }
+    header h1 { margin: 0; font-size: 28px; letter-spacing: .04em; }
+    header p { margin: 6px 0 0; color: var(--muted); line-height: 1.6; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    nav a, .ghost, .primary { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 999px; text-decoration: none; font: inherit; cursor: pointer; }
+    nav a, .ghost { color: var(--teal); background: #fff; border: 1px solid var(--line); }
+    .primary { color: #fff; background: var(--teal); border: 1px solid var(--teal); }
+    main { max-width: 1120px; margin: 0 auto; padding: 22px 20px 40px; }
+    body.board { min-height: 100vh; }
+    body.board main { max-width: none; min-height: calc(100vh - 92px); padding: 20px 28px 28px; }
+    body.board:fullscreen, body.board:-webkit-full-screen { background: var(--paper); overflow: auto; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 16px; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    h3 { margin: 0 0 10px; font-size: 15px; }
+    .kicker { margin: 0 0 6px; color: var(--teal-2); font-size: 13px; letter-spacing: .08em; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpis div, .rank div { background: #f3efe8; border-radius: 16px; padding: 14px 16px; }
+    .kpis b, .rank b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.03em; }
+    .kpis span, .rank span { color: var(--muted); font-size: 13px; }
+    .board-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .board-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 16px; }
+    .bars { display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 8.5em 1fr 6.5em; gap: 10px; align-items: center; }
+    .bar { background: #ece7df; border-radius: 999px; height: 10px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+    .rank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .rank span { display: block; margin-top: 6px; line-height: 1.45; }
+    .rank div:first-child { background: #143f4c; color: #fff; }
+    .rank div:first-child span { color: #d5e6ea; }
+    .days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .days a, .days span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: inherit; text-decoration: none; background: #fff; font-size: 13px; }
+    .days .pending { color: #8a5a00; }
+    .weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
+    .weeks a:hover { border-color: var(--teal); }
+    .weeks b { display: block; font-size: 28px; margin: 8px 0; }
+    .level { margin-bottom: 14px; }
+    .level h3 { display: flex; align-items: center; gap: 8px; }
+    .level h3 i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+    .nums { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.pick { appearance: none; display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; color: inherit; font: inherit; }
+    button.pick b { font-size: 15px; }
+    button.pick:hover { border-color: var(--teal-2); }
+    button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
-    .bars { display: grid; gap: 8px; margin: 8px 0 4px; }
-    .bar-row { display: grid; grid-template-columns: 8em 1fr 7em; gap: 8px; align-items: center; }
-    .bar { background: #e8eef2; border-radius: 6px; height: 12px; overflow: hidden; }
-    .bar i { display: block; height: 100%; background: #0f3d4c; }
-    .heat { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-    .heat div { background: #f4f6f8; border-radius: 10px; padding: 10px 14px; min-width: 140px; }
-    .heat b { display: block; font-size: 22px; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
-    a.card { display: block; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
-    a.card:hover { border-color: #0b57d0; }
-    a.card h3 { margin: 0 0 6px; color: #0b57d0; text-decoration: underline; }
-    .meta, .orig, .note { color: #5f6b76; font-size: 13px; }
-    .label { color: #0f3d4c; font-size: 13px; font-weight: bold; }
-    section p { margin: 0 0 10px; line-height: 1.8; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
+    a.card:hover { border-color: var(--teal); }
+    a.card h3 { margin: 0 0 6px; color: var(--teal); }
+    .meta, .orig, .note { color: var(--muted); font-size: 13px; }
+    .label { color: var(--teal); font-size: 13px; font-weight: bold; }
+    section p { margin: 0 0 10px; line-height: 1.75; }
     a.card p { margin: 0 0 8px; line-height: 1.7; }
-    .go { color: #0b57d0; font-size: 13px; }
+    .go { color: var(--teal-2); font-size: 13px; }
     .pending { color: #8a5a00; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
+    @media (max-width: 860px) {
+      header { flex-direction: column; align-items: flex-start; padding: 18px 16px; }
+      body.board main, main { padding: 16px; }
+      .kpis, .board-grid, .rank { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 7em 1fr 5.5em; }
+    }
+    @media (max-width: 560px) {
+      .kpis, .board-grid, .rank { grid-template-columns: 1fr; }
+    }
     </style>
 </head>
-<body>
+<body class="">
   <header>
-    <h1>2026年第52周 · 12月21日需求日报</h1>
-    <p>星期一　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 17:45:38　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
-    <nav><a href="../../index.html">全部周次</a></nav>
+    <div>
+      <h1>互联网热门需求</h1>
+      <p>星期一　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 17:45:38　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
+    </div>
+    <nav>
+      <a href="../../index.html">全部周次</a>
+      <a href="index.html">本周看板</a>
+    </nav>
   </header>
   <main>
     <section>
-      <h2>今日结果</h2>
+      <p class="kicker">2026年第52周 · 12月21日</p>
+      <h2>今日详情</h2>
       
     <div data-filters>
-      <div class="nums" data-group="scope"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="国内"><b>6</b>国内</button><button type="button" class="pick" data-value="国外"><b>19</b>国外</button><button type="button" class="pick" data-value="项目需求"><b>25</b>项目需求</button><button type="button" class="pick" data-value="招聘合伙与零工"><b>0</b>招聘合伙与零工</button></div>
-      <h3>按分类</h3>
-      <div class="nums" data-group="category"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="软件开发"><b>7</b>软件开发</button><button type="button" class="pick" data-value="建站与电商"><b>5</b>建站与电商</button><button type="button" class="pick" data-value="短视频与剪辑"><b>4</b>短视频与剪辑</button><button type="button" class="pick" data-value="AI与自动化"><b>4</b>AI与自动化</button><button type="button" class="pick" data-value="其他"><b>3</b>其他</button><button type="button" class="pick" data-value="写作翻译与内容"><b>1</b>写作翻译与内容</button><button type="button" class="pick" data-value="社媒与运营"><b>1</b>社媒与运营</button></div>
-      <h3>按来源</h3>
-      <div class="nums" data-group="site"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="PeoplePerHour"><b>19</b>PeoplePerHour</button><button type="button" class="pick" data-value="电鸭社区"><b>4</b>电鸭社区</button><button type="button" class="pick" data-value="YesPMP"><b>2</b>YesPMP</button></div>
+      <div class="level">
+        <h3>按区域</h3>
+        <div class="nums" data-group="region"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="国内"><b>6</b>国内</button><button type="button" class="pick" data-value="国外"><b>19</b>国外</button></div>
+      </div>
+      <div class="level">
+        <h3>按分类</h3>
+        <div class="nums" data-group="category"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="软件开发"><b>7</b>软件开发</button><button type="button" class="pick" data-value="建站与电商"><b>5</b>建站与电商</button><button type="button" class="pick" data-value="短视频与剪辑"><b>4</b>短视频与剪辑</button><button type="button" class="pick" data-value="AI与自动化"><b>4</b>AI与自动化</button><button type="button" class="pick" data-value="其他"><b>3</b>其他</button><button type="button" class="pick" data-value="写作翻译与内容"><b>1</b>写作翻译与内容</button><button type="button" class="pick" data-value="社媒与运营"><b>1</b>社媒与运营</button></div>
+      </div>
+      <div class="level">
+        <h3>按来源</h3>
+        <div class="nums" data-group="site"><button type="button" class="pick on" data-value="all"><b>25</b>全部</button><button type="button" class="pick" data-value="PeoplePerHour"><b>19</b>PeoplePerHour</button><button type="button" class="pick" data-value="电鸭社区"><b>4</b>电鸭社区</button><button type="button" class="pick" data-value="YesPMP"><b>2</b>YesPMP</button></div>
+      </div>
     </div>
     
-      <p class="note">招聘、找合伙、找投资、零工调查单独计数，不和项目外包混在一起。</p>
+      <p class="note">按区域、按分类、按来源都是单选数据标签。</p>
     </section>
     <section data-list>
       <h2>今日值得看的项目需求</h2>
@@ -173,28 +221,67 @@
     </a>
     
     </section>
-    <section data-list>
+    <section data-list data-count-list>
       <h2>今日全部条目</h2>
       <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39060.html" target="_blank" rel="noreferrer">英伟达h200服务器租赁</a></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39058.html" target="_blank" rel="noreferrer">汇付一级代理商申请</a></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/writing-translation/proofreaders/technical-beta-reader-needed-for-video-streaming-engineering-4535536" target="_blank" rel="noreferrer">视频流工程 Bo 所需的技术 Beta 阅读器</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>10 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/writing-translation/ghost-writers/clinician-to-write-a-5-000-word-book-on-aesthetic-medicine-4535469" target="_blank" rel="noreferrer">临床医生写一本五千字的美学医学书</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>250 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/video-photography/filmmaking/video-editor-for-youtube-channels-police-body-cam-niche-4535448" target="_blank" rel="noreferrer">YouTube频道(警察机构)视频编辑</a></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>30 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/programming-coding/systems-engineer-critical-infrastructure-secure-system-4535302" target="_blank" rel="noreferrer">系统工程师-关键基础设施和安全系统</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>25 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/social-media/linkedin-marketing/senior-linkedin-ads-specialist-for-b2b-saas-demand-generatio-4535465" target="_blank" rel="noreferrer">B2B SaaS需求生成高级连线专家</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>177 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/uk-freelance-telephone-sales-ai-masterclass-launch-4535451" target="_blank" rel="noreferrer">UK Freelance 电话销售:AI Masterclass Launch</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>25 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/part-time-construction-recruiter-uk-housebuilders-remot-4535498" target="_blank" rel="noreferrer">兼职建筑招募者 - 联合王国房屋建造者(远程)</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>11 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/new-customer-conversion-phone-sales-direct-person-only-4535290" target="_blank" rel="noreferrer">&quot;新客户&quot;转换电话销售 - 仅直接人物</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>15 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/english-speaking-interview-specialist-remote-4535495" target="_blank" rel="noreferrer">英语访谈专家(远程)</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>40 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/seo/url-content-removal-4535539" target="_blank" rel="noreferrer">乌尔尔内容删除</a></td><td>国外 PeoplePerHour</td><td>其他</td><td>134 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/seo/experienced-seo-expert-with-proven-track-record-4535550" target="_blank" rel="noreferrer">经验丰富的有良好记录的高级管理办公室专家</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>38 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/influence-marketers/influencer-marketing-partnerships-specialist-part-time-4535529" target="_blank" rel="noreferrer">影响营销和伙伴关系专家-兼职</a></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>20 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/create-a-well-designed-wordpress-page-using-highlight-editor-4535521" target="_blank" rel="noreferrer">使用高亮编辑器创建设计良好的Wordpress页面</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>70 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/acuity-landing-page-4535452" target="_blank" rel="noreferrer">精度登陆页面</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>80 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/logo-design/illustrator-for-an-original-globe-icon-in-a-charity-logo-4535483" target="_blank" rel="noreferrer">慈善标志中原创地球图标的图示</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>300 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/fashion-clothing/experienced-sample-machinist-technical-prototypes-uk-4535512" target="_blank" rel="noreferrer">经验丰富的样板马基尼(联合王国)</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>350 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/technical-drawings-and-3d-visualization-4535475" target="_blank" rel="noreferrer">技术图纸和三维可视化</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>20 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/legal-services/company-registration-work-in-uk-4535552" target="_blank" rel="noreferrer">在联合王国的公司登记工作</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>100 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/finance-accounting/ct600-charity-accounts-small-charity-4535501" target="_blank" rel="noreferrer">CT600 慈善账户,小型慈善</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>104 GBP</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/v5fXlW" target="_blank" rel="noreferrer">TikTok星探</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/VvfkAV" target="_blank" rel="noreferrer">南京本地｜AI实战陪练（Dify私有化+RAG调优）长期兼职</a></td><td>国内 电鸭社区</td><td>AI与自动化</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/OGfqwG" target="_blank" rel="noreferrer">TikTok 星探（兼职）</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/1nfA9w" target="_blank" rel="noreferrer">【志愿者发布】远程工作/ AI内容社媒运营 / 海外社媒运营</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
     </section>
     </main>
   <script>
     (function () {
+      var full = document.querySelector("[data-fullscreen]");
+      if (full) {
+        full.addEventListener("click", function () {
+          var node = document.documentElement;
+          if (!document.fullscreenElement) {
+            if (node.requestFullscreen) node.requestFullscreen();
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        });
+      }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var state = { scope: "all", category: "all", site: "all" };
-      function match(el) {
-        if (state.scope === "国内" && el.dataset.region !== "国内") return false;
-        if (state.scope === "国外" && el.dataset.region !== "国外") return false;
-        if (state.scope === "项目需求" && el.dataset.kind !== "项目需求") return false;
-        if (state.scope === "招聘合伙与零工" && el.dataset.kind !== "招聘合伙与零工") return false;
-        if (state.category !== "all" && el.dataset.category !== state.category) return false;
-        if (state.site !== "all" && el.dataset.site !== state.site) return false;
+      var state = { region: "all", category: "all", site: "all" };
+      var countRoot = document.querySelector("[data-count-list]") || document.querySelector("[data-list]");
+      function entries() {
+        return countRoot ? Array.prototype.slice.call(countRoot.querySelectorAll(".entry")) : [];
+      }
+      function match(el, use) {
+        if (use.region === "国内" && el.dataset.region !== "国内") return false;
+        if (use.region === "国外" && el.dataset.region !== "国外") return false;
+        if (use.category !== "all" && el.dataset.category !== use.category) return false;
+        if (use.site !== "all" && el.dataset.site !== use.site) return false;
         return true;
       }
+      function setCount(button, count) {
+        var mark = button.querySelector("b");
+        if (mark) mark.textContent = String(count);
+      }
+      function refreshCounts() {
+        root.querySelector('[data-group="region"]').querySelectorAll("button.pick").forEach(function (button) {
+          var use = { region: button.dataset.value, category: state.category, site: state.site };
+          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
+        });
+        root.querySelector('[data-group="category"]').querySelectorAll("button.pick").forEach(function (button) {
+          var use = { region: state.region, category: button.dataset.value, site: state.site };
+          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
+        });
+        root.querySelector('[data-group="site"]').querySelectorAll("button.pick").forEach(function (button) {
+          var use = { region: state.region, category: state.category, site: button.dataset.value };
+          setCount(button, entries().filter(function (el) { return match(el, use); }).length);
+        });
+      }
+      function paint() {
+        ["region", "category", "site"].forEach(function (key) {
+          root.querySelectorAll('[data-group="' + key + '"] button.pick').forEach(function (node) {
+            node.classList.toggle("on", node.dataset.value === state[key]);
+          });
+        });
+      }
       function apply() {
+        refreshCounts();
         document.querySelectorAll(".entry").forEach(function (el) {
-          el.hidden = !match(el);
+          el.hidden = !match(el, state);
         });
         document.querySelectorAll("[data-list]").forEach(function (box) {
           var shown = box.querySelector(".entry:not([hidden])");
@@ -211,6 +298,7 @@
             note.hidden = true;
           }
         });
+        paint();
       }
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
@@ -220,11 +308,9 @@
         var value = button.dataset.value;
         if (state[key] === value && value !== "all") value = "all";
         state[key] = value;
-        group.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.value === value);
-        });
         apply();
       });
+      apply();
     })();
   </script>
 </body>
