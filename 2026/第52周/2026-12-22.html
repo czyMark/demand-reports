@@ -44,17 +44,25 @@
     .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
-    .level { margin-bottom: 14px; }
-    .level h3 { display: flex; align-items: center; gap: 8px; }
-    .level h3 i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
-    .nums { display: flex; flex-wrap: wrap; gap: 8px; }
-    button.pick { appearance: none; display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; color: inherit; font: inherit; }
-    button.pick b { font-size: 15px; }
+    .region-tags { display: grid; gap: 12px; }
+    .region-tags .all-tag { display: grid; }
+    .region-tags .sub-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    button.pick { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; cursor: pointer; color: inherit; font: inherit; font-size: 24px; }
+    button.pick b { font-size: 32px; line-height: 1; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+    th:nth-child(1), td:nth-child(1) { width: 58%; }
+    th:nth-child(2), td:nth-child(2) { width: 16%; }
+    th:nth-child(3), td:nth-child(3) { width: 14%; }
+    th:nth-child(4), td:nth-child(4) { width: 12%; }
+    table.history th:nth-child(1), table.history td:nth-child(1) { width: 24%; }
+    table.history th:nth-child(2), table.history td:nth-child(2) { width: 36%; }
+    table.history th:nth-child(3), table.history td:nth-child(3) { width: 16%; }
+    table.history th:nth-child(4), table.history td:nth-child(4) { width: 24%; }
+    table.history a { color: var(--teal); }
     a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
     a.card:hover { border-color: var(--teal); }
     a.card h3 { margin: 0 0 6px; color: var(--teal); }
@@ -62,6 +70,7 @@
     .label { color: var(--teal); font-size: 13px; font-weight: bold; }
     section p { margin: 0 0 10px; line-height: 1.75; }
     a.card p { margin: 0 0 8px; line-height: 1.7; }
+    td .work, .work { margin: 8px 0 0; line-height: 1.75; color: var(--ink); }
     .go { color: var(--teal-2); font-size: 13px; }
     .pending { color: #8a5a00; }
     .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
@@ -80,7 +89,7 @@
   <header>
     <div>
       <h1>互联网热门需求</h1>
-      <p>星期二　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 17:45:38　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
+      <p>星期二　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 18:21:18　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
     </div>
     <nav>
       <a href="../../index.html">全部周次</a>
@@ -91,19 +100,11 @@
     <section>
       <p class="kicker">2026年第52周 · 12月22日</p>
       
-    <div data-filters>
-      <div class="nums"><button type="button" class="pick on" data-kind="all" data-value="all"><b>17</b>全部</button></div>
-      <div class="level">
-        <h3>按区域</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="region" data-value="国内"><b>7</b>国内</button><button type="button" class="pick" data-kind="region" data-value="国外"><b>10</b>国外</button></div>
-      </div>
-      <div class="level">
-        <h3>按分类</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="category" data-value="软件开发"><b>5</b>软件开发</button><button type="button" class="pick" data-kind="category" data-value="建站与电商"><b>5</b>建站与电商</button><button type="button" class="pick" data-kind="category" data-value="写作翻译与内容"><b>2</b>写作翻译与内容</button><button type="button" class="pick" data-kind="category" data-value="社媒与运营"><b>2</b>社媒与运营</button><button type="button" class="pick" data-kind="category" data-value="其他"><b>1</b>其他</button><button type="button" class="pick" data-kind="category" data-value="设计与图纸"><b>1</b>设计与图纸</button><button type="button" class="pick" data-kind="category" data-value="短视频与剪辑"><b>1</b>短视频与剪辑</button></div>
-      </div>
-      <div class="level">
-        <h3>按来源</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="site" data-value="PeoplePerHour"><b>9</b>PeoplePerHour</button><button type="button" class="pick" data-kind="site" data-value="YesPMP"><b>3</b>YesPMP</button><button type="button" class="pick" data-kind="site" data-value="电鸭社区"><b>3</b>电鸭社区</button><button type="button" class="pick" data-kind="site" data-value="V2EX 外包"><b>1</b>V2EX 外包</button><button type="button" class="pick" data-kind="site" data-value="Remote OK"><b>1</b>Remote OK</button></div>
+    <div class="region-tags" data-filters>
+      <div class="all-tag"><button type="button" class="pick on" data-value="all"><b>17</b><span>全部</span></button></div>
+      <div class="sub-tags">
+        <button type="button" class="pick" data-value="国内"><b>7</b><span>国内</span></button>
+        <button type="button" class="pick" data-value="国外"><b>10</b><span>国外</span></button>
       </div>
     </div>
     
@@ -115,8 +116,8 @@
       <h3>桩式甲烷监测 + 摄像头一体终端</h3>
       
       <p class="meta">国内　YesPMP　软件开发　发布 2026-12-22　预算 可议价</p>
-      <p class="label">项目详情</p>
-      <p>一、项目简介 项目内容描述 【项目背景】 我方主营城市生命线/燃气管网安全监测设备， 产品含甲烷泄漏监测仪、远程阀控终端等， 现开发一款桩式甲烷监测 + 摄像头一体终端，寻找长期硬件外包合作伙伴。 【关键指标（初版，可讨论）】 · 供电：锂电池组 + 太阳能补充，标准模式续航 ≥ 2 年 · 通信：4G 或 NB-IoT，MQTT 上报，支持远程配置与 OTA · 影像：≥200 万像素，定时抓拍 + 事件抓拍 · 温度：-40℃ ~ +70℃；本地存储 ≥16GB，断网续传 【希望承接方交付】 方案评估与选型建议（主控、摄像头模组、电源、防爆结构） 原理图、PCB、结构设计、BOM 及成本分析 【对合作方要求】 · 有防爆类或户外</p>
+      <p class="label">工作内容</p>
+      <p>一、项目简介 项目内容描述 【项目背景】 我方主营城市生命线/燃气管网安全监测设备， 产品含甲烷泄漏监测仪、远程阀控终端等， 现开发一款桩式甲烷监测 + 摄像头一体终端，寻找长期硬件外包合作伙伴。 【关键指标（初版，可讨论）】 · 供电：锂电池组 + 太阳能补充，标准模式续航 ≥ 2 年 · 通信：4G 或 NB-IoT，MQTT 上报，支持远程配置与 OTA · 影像：≥200 万像素，定时抓拍 + 事件抓拍 · 温度：-40℃ ~ +70℃；本地存储 ≥16GB，断网续传 【希望承接方交付】 方案评估与选型建议（主控、摄像头模组、电源、防爆结构） 原理图、PCB、结构设计、BOM 及成本分析 【对合作方要求】 · 有防爆类或户外低功耗影像终端的量产案例，请附 1~2 个可公开案例 · 具备结构 + 硬件 + 嵌入式一体能力，或能主导整合 · 接受分阶段验收；安徽合肥及周边地区（非硬性）</p>
       <span class="go">打开原帖</span>
     </a>
     
@@ -124,7 +125,7 @@
       <h3>工务车辆管理调度平台</h3>
       
       <p class="meta">国内　YesPMP　软件开发　发布 2026-12-22　预算 可议价</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>一、项目简介 一、项目背景 计划开发一款小程序/APP+Ai的管理平台，司机可以通过小程序或是APP填报数据，管理人员可以分权限填报数据及常见问题，风险点等，通过AI抓取数据，管理人员可以通过后端AI，把需要出的管理报表或是日报，周报，月报，年报生成。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -133,7 +134,7 @@
       <h3>沉淀强化高熵合金成分测试</h3>
       
       <p class="meta">国内　YesPMP　其他　发布 2026-12-22　预算 可议价</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>一、项目简介 基于扩散多元节技术的沉淀强化高熵合金成分测试，找有相关项目经验的合作。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -142,7 +143,7 @@
       <h3>网站开发和社交媒体管理器</h3>
       <p class="orig">原文标题：Website development and social media manager </p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-22　预算 328 EUR</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>寻找一个将建立网站并照顾社交媒体的个人</p>
       <span class="go">打开原帖</span>
     </a>
@@ -151,7 +152,7 @@
       <h3>Marathi 旅行故事网站需要 WordPress 开发者</h3>
       <p class="orig">原文标题：WordPress Developer Required for Marathi Travel Stories Website</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-22　预算 150 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我寻找一位经验丰富的WordPress开发者, (我待会再告诉你名字) 该平台将以章节格式发布国别马拉地旅行故事. 读者可免费访问每个国家的前两章,购买完整的国家系列,一次性支付INR XYZ金额*. 我们已经有一个WordPress安装,初始插件开发以及16个概念网站屏幕设计. 我们还需要增加其他服务(Navigation Link with dropp down links),如旅行智能套件,目的地指南,音频故事,完整旅行包(任何人都可以以特定价格购买)等等. . 载有所有16个屏幕的详细技术开发者简介,将与入围名单的候选人分享。 检查所附的截图以获取主要要求。 申请人必须掌握马拉地语</p>
       <span class="go">打开原帖</span>
     </a>
@@ -160,7 +161,7 @@
       <h3>美国/加拿大 B2B 外派任用 -- -- 中小时/东部小时</h3>
       <p class="orig">原文标题：US/Canada B2B Outbound Appointment Setter -Central/Eastern Hours</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-22　预算 20 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>先锋IT正在发起一个针对本地的CPA公司和小企业的外出运动,我们正在寻找一个尖锐的,自然的,1099个B2B代理商,总部位于美国或加拿大. 在美国中部和东部的营业时间, - 从一份有经过证明的文字和反对处理指南的干净、目标明确的牵头名单中开展工作。 报酬:16美元 -- -- 19美元基数+业绩奖金(每合格会议50美元+每封交易200美元)。 需要应用(同步语音试播集——不需要现场采访):没有语音链接的建议不会被审查. 请快速录制60秒的音频片段(通过Vocaroo.com或类似链接)在下面传送开机钩并回答反对意见: 开机钩:&quot;Hi Mark,这是[你的名字]用前卫IT呼叫. 我将简短地说——我知道税收季节就在拐角处, 我要给堪萨斯城的几家本地的会计师事务所打电话, 说在申报季节开始前, 你有30秒吗?&quot; 反对:&quot;我们已经有一个IT的家伙。&quot; (在1–2句中以1–2句为主,为15分钟的内语录制. ) 准备在即将到来的发射前迅速雇佣!</p>
       <span class="go">打开原帖</span>
     </a>
@@ -169,7 +170,7 @@
       <h3>B2B 铅生成机会 - 联合王国市场</h3>
       <p class="orig">原文标题：B2B Lead Generation Opportunity – UK Market</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-22　预算 400 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>关于机会公司(Wealth催化剂),帮助小企业和个人通过专业网站、在线投资组合和电子商务解决方案建立在线存在。 我们正在寻找热心于寻找 与英国企业和可能 需要这些服务的个人联系的人。 你会怎么做1。 寻找可能需要网站或电子商务商店的小企业或个人. 2. 通过Whatsapp、电子邮件或其他适当渠道联系潜在的客户。 3. 介绍感兴趣的客户加入我们的团队。 谁能申请? 1. 目前在B2B公司担任牵头生成、销售或任命角色。 熟悉英国市场。 3. 强有力的沟通和探矿技能。 有兴趣吗? 只要给我们一个简短的自我介绍。 我们期待着与你联系! 团队财富催化剂</p>
       <span class="go">打开原帖</span>
     </a>
@@ -178,7 +179,7 @@
       <h3>只有亚马逊州</h3>
       <p class="orig">原文标题：Amazon Epert ONLY </p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-22　预算 250 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>该项目旨在复制我们在Amazon UK的Shoppify商店,包括符合条件的产品范围。 这不仅仅是对现有亚马逊网页的重新设计。 在申请前,请审查商店和具体产品名称。 告诉我们哪些人需要一个新的亚马逊名单 而哪些人已经有可以更新或展示的名单 无处不在。 我们不会回应那些只提供页面,横幅或版面更新,或者无法识别我们商店特定产品的建议. 请在PeoplePerHour上保持关于这个项目的所有沟通. 我们的网站是用来审查我们的目录的 请不要用上面列出的联系方式 给我们打电话或给我们留言 那些渠道是给我们的客户的 我们正在寻找一位有经验的亚马逊英国品牌商店专家,从第一天起领导这个项目. 我们需要有人审查我们现有的商店,就改进和进行商定的重新设计提出咨询意见。 请为整个项目引述一项固定价格。 申请前审查两家商店: Charles Medical Shopify 商店 Charles Medical Amazon UK Brand Store 我们希望我们的亚马逊商店 能够感受到查尔斯医疗公司 让顾客更容易找到合适的产品 我们愿意接受你的建议 如何在亚马逊模式下实现这一点 我们的亚马逊商业以前是作为MedicalStuff交易的,所以请标注任何仍然可见的旧品牌. 商定的存储计划。 一份简短的审查报告,说明保留或更改哪些内容,并附上一份拟议的网页清单、导航和产品。 无所不在。 标出任何其他需要Amazon UK批准或证明文件的产品,然后才列入。 补丁</p>
       <span class="go">打开原帖</span>
     </a>
@@ -187,7 +188,7 @@
       <h3>新的单层扩展所需的结构计算</h3>
       <p class="orig">原文标题：Structural calculations needed for a new single-storey extension</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-22　预算 300 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们是一家位于林肯郡的住宅改良和扩建承包商,寻求一个具有适当资格的结构工程师,为林肯郡纳文比拟议的单层住宅扩建提供结构计算. 扩建工程大约为4.5m平方形,位于一个现有单层改型谷仓的院子里,为两座垂直高地上的现有地产提供补充。 主要考虑因素是,在剩下的两个高地上,由于大面积的玻璃开口,薄层泥浆回流和角码头的结构是否足够和横向稳定性。 我们已经开发了施工细节,并从我们的专家供应商Lincframe有限公司获得了木材屋顶布局。 我们主要要求为拟议的建筑和任何必要的补充结构设计提出结构理由。 拟议的建筑——600毫米宽的传统混凝土条状基. - 隔热地面含混凝土地板板。 - 面对砖砌,100毫米隔热腔和3.6N Celcon内叶. - 连接新的和现有的砖瓦的专用墙启动系统。 - 无负载铝窗和门。 - 冷甲板的木头 与GRP完成。 - 140x270x4595毫米主腺光束(规格待确认)。 - 47x197毫米TR26木材焦耳,在600毫米中心长4200毫米。 - 乔斯特吊架和修剪灯笼的开口。 - 22毫米长舌和长舌的OSB结构屋顶甲板,并有裂缝。 - 1500×1500毫米铝玻璃屋顶灯笼。 - 150毫米隔热器和悬浮石膏板天花板 工作范围 -- -- 在垂直和横向装载下评估泥浆的返回和角码头,包括细小、偏心、翻转和防风。 - 评估OV</p>
       <span class="go">打开原帖</span>
     </a>
@@ -196,7 +197,7 @@
       <h3>产品设计师</h3>
       <p class="orig">原文标题：Product Designer</p>
       <p class="meta">国外　PeoplePerHour　设计与图纸　发布 2026-12-22　预算 120 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我需要找到一个有经验的产品设计师, 在NDA下可以设计出我所想的产品,但不知道如何让产品复活。 它是一种电气产品,需要重新充电/充电。 寻找符合简报的工厂的经验也是理想的。 这不是一个CAD的设计工作 我希望有人能体验到 如何在现实中作为实际产品运作 所以我有一个能指导工厂对话的设计 我是一个自由职业者, 我们还需要做一个NDA。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -205,7 +206,7 @@
       <h3>远程项目和团队合作专家项目协调员</h3>
       <p class="orig">原文标题：Project Coordinator, Remote Projects &amp; Team Collaboration Expert</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-22　预算 21 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们是Teamfied.net的幕后团队,这是一个现代的工作和项目管理平台,旨在为自由职业者、机构、创业者和成长的企业提供更简单的合作。 产品:团队化.net-https://www.teamified.net/ 我们正在寻找一个有组织、积极主动的项目协调员,协助开发特色、跟踪程序员的日常活动并确保交付。 该作用包括与远程团队成员合作,并规划我们门户的特性开发和部署 -- -- https://www.teamified.net。 这对于有技能的专业人员、具有信息技术项目管理经验、享受协调人员的专业人员来说是一个机会。 所需技能和经验 -- -- 以前在信息技术项目协调、项目管理或团队管理方面的经验。 - 充分了解任务管理和项目工作流程。 - 熟悉远程团队合作 - 良好的书面和口头交流技巧。 - 组织多种任务和管理优先事项的能力。 - 与数字工具和网络应用程序合作的舒适性。 以下任何工具的经验都将是一个优势:Trello, Asana, Monday.com, ClickUp, Jira, Notion, Basecamp 请在应用时附上您的简历(经验目录+学术细节简况).</p>
       <span class="go">打开原帖</span>
     </a>
@@ -214,7 +215,7 @@
       <h3>采购和账户支助虚拟/个人助理</h3>
       <p class="orig">原文标题：Virtual/Personal Assistant,Procurement &amp; Accounts Support</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-22　预算 22 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我要找一个可靠,有组织,经验丰富的虚拟助理,为我的个人和商务提供持续的行政支助. 职责包括:一般行政、电子邮件和通信。 数据条目和文件管理. 采购、供应商采购和取得报价。 采购订单和订单跟踪。 发票处理和账务管理. 账务协助和支出记录。 组织文书、账单和预约。 维持电子表格和电子归档系统 了解簿记和帐务。 采购和采购经验。 良好的Excel和微软Office技能. Xero或MYOB的经验更喜欢。 良好的沟通和组织技能。 工作安排:远程/在线。 兼职,持续支持. 灵活时间 我要找一个值得信赖的,主动的,面向细节的,易于沟通的人. 理想的是,我想建立可靠,长期的工作关系. 请提供简介、相关经验、可用性和小时费率。 虚拟个人助理-行政、采购和账户支助</p>
       <span class="go">打开原帖</span>
     </a>
@@ -222,7 +223,7 @@
     </section>
     <section data-list data-count-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/xtkf/39065.html" target="_blank" rel="noreferrer">桩式甲烷监测 + 摄像头一体终端</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39064.html" target="_blank" rel="noreferrer">工务车辆管理调度平台</a></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39063.html" target="_blank" rel="noreferrer">沉淀强化高熵合金成分测试</a></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="V2EX 外包"><td><a href="https://www.v2ex.com/t/1266674" target="_blank" rel="noreferrer">「项目采购」海外 Lab 急收真实工作场景 Agent Fetching / 搜索轨迹数据（团队及个人均可）</a></td><td>国内 V2EX 外包</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-development-and-social-media-manager-4535600" target="_blank" rel="noreferrer">网站开发和社交媒体管理器</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>328 EUR</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/wordpress-developer-required-for-marathi-travel-stories-webs-4535076" target="_blank" rel="noreferrer">Marathi 旅行故事网站需要 WordPress 开发者</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>150 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/us-canada-b2b-outbound-appointment-setter-central-eastern-h-4535593" target="_blank" rel="noreferrer">美国/加拿大 B2B 外派任用 -- -- 中小时/东部小时</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>20 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/b2b-lead-generation-opportunity-uk-market-4535610" target="_blank" rel="noreferrer">B2B 铅生成机会 - 联合王国市场</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>400 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/amazon-epert-only-4535605" target="_blank" rel="noreferrer">只有亚马逊州</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>250 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/structural-calculations-needed-for-a-new-single-storey-exten-4535640" target="_blank" rel="noreferrer">新的单层扩展所需的结构计算</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>300 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="设计与图纸" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/3d-design/product-designer-4535621" target="_blank" rel="noreferrer">产品设计师</a></td><td>国外 PeoplePerHour</td><td>设计与图纸</td><td>120 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/management-development/project-coordinator-remote-projects-team-collaboration-ex-4535613" target="_blank" rel="noreferrer">远程项目和团队合作专家项目协调员</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>21 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/administration-assistance/virtual-personal-assistant-procurement-accounts-support-4535634" target="_blank" rel="noreferrer">采购和账户支助虚拟/个人助理</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>22 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="Remote OK"><td><a href="https://remoteOK.com/remote-jobs/remote-talent-acquisition-specialist-fixed-term-contract-12-months-based-in-germany-syneos-health-1139423" target="_blank" rel="noreferrer">人才采购专家(12个月定期合同)----驻德国</a></td><td>国外 Remote OK</td><td>软件开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/wwfOVr" target="_blank" rel="noreferrer">【志愿者发布】远程/招AI用户运营经理｜15–25K</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/QZfjrO" target="_blank" rel="noreferrer">【长期合作,不玩虚的】100–400 元 / 条寻找一位有审美、有想法的短视频剪辑师</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>400 元</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/1nfAZw" target="_blank" rel="noreferrer">【长期远程兼职】小红书运营｜海外品牌｜居家办公｜激励机会</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
+      <table><tr><th>标题与工作内容</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/xtkf/39065.html" target="_blank" rel="noreferrer">桩式甲烷监测 + 摄像头一体终端</a><p class="work">一、项目简介 项目内容描述 【项目背景】 我方主营城市生命线/燃气管网安全监测设备， 产品含甲烷泄漏监测仪、远程阀控终端等， 现开发一款桩式甲烷监测 + 摄像头一体终端，寻找长期硬件外包合作伙伴。 【关键指标（初版，可讨论）】 · 供电：锂电池组 + 太阳能补充，标准模式续航 ≥ 2 年 · 通信：4G 或 NB-IoT，MQTT 上报，支持远程配置与 OTA · 影像：≥200 万像素，定时抓拍 + 事件抓拍 · 温度：-40℃ ~ +70℃；本地存储 ≥16GB，断网续传 【希望承接方交付】 方案评估与选型建议（主控、摄像头模组、电源、防爆结构） 原理图、PCB、结构设计、BOM 及成本分析 【对合作方要求】 · 有防爆类或户外低功耗影像终端的量产案例，请附 1~2 个可公开案例 · 具备结构 + 硬件 + 嵌入式一体能力，或能主导整合 · 接受分阶段验收；安徽合肥及周边地区（非硬性）</p></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39064.html" target="_blank" rel="noreferrer">工务车辆管理调度平台</a><p class="work">一、项目简介 一、项目背景 计划开发一款小程序/APP+Ai的管理平台，司机可以通过小程序或是APP填报数据，管理人员可以分权限填报数据及常见问题，风险点等，通过AI抓取数据，管理人员可以通过后端AI，把需要出的管理报表或是日报，周报，月报，年报生成。</p></td><td>国内 YesPMP</td><td>软件开发</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39063.html" target="_blank" rel="noreferrer">沉淀强化高熵合金成分测试</a><p class="work">一、项目简介 基于扩散多元节技术的沉淀强化高熵合金成分测试，找有相关项目经验的合作。</p></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="V2EX 外包"><td><a href="https://www.v2ex.com/t/1266674" target="_blank" rel="noreferrer">「项目采购」海外 Lab 急收真实工作场景 Agent Fetching / 搜索轨迹数据（团队及个人均可）</a><p class="work">Brix 正在承接海外前沿 Lab 的 Agent 数据新需求，现面向数据团队、工程/外包工作室及独立开发者采购 真实工作场景中的搜索与 Fetching（抓取/读取）轨迹数据 。 项目重点保留真实任务下的实际抓取内容、工具调用过程与最终结果；下方标准按 Basic（基础要求） 与 Preferred（优先方向） 分层采买。 数据要求（Basic / Preferred） 数据源数量 ：Basic 至少 1 个独立数据源；Preferred 3–5 个独立数据源（按独立网站或工作平台计数，同一平台多页不重复计数） 工作场景 ：Basic 真实工作任务，可使用公开网页；Preferred 跨 Jira 、 Lark 、CRM、邮件等工作软件检索并整合信息 人机对话 ：Basic 同一任务至少 3 轮；Preferred 同一任务至少 10 轮，含追问或中间修正（ 1 轮 = 用户一次实质输入 + Agent 回应；工具调用不计对话轮数） Fetching 量 ：Basic 建议 10–30 份有效材料（约 20–150 KB 文本/任务）；Preferred 建议 30–100 份有效材料（约 60–500 KB 文本/任务） 完整记录 ：Basic 需保留任务说明、Agent 配置、完整对话、工具输入/返回、最终产出及状态/原因；Preferred 优先保留来源与结论的对应关系、用户反馈和中间修正记录 任务示例与建议抓取量 采购比价 比较 3 家供应商，抓取价格、服务范围、规格与条款。建议 10–30 份（约 20–150 KB ）。 市场与竞品 对比 5 家竞品，抓取产品页、文档、定价和更新记录。建议 20–50 份（约 40–250 KB ）。 客户调研 会前读取客户官网、CRM 和往来邮件，整理背景与历史沟通。建议 10–30 份（约 20–150 KB ）。 项目与历史问题 读取 Jira、Lark 和项目文档，查明延期原因与历史处理方案。建议 20–60 份（约 40–300 KB ）。 商务出行 读取航司规则、行程邮件和差旅制度，核查转机与退改条件。建议 10–20 份（约 20–100 KB ）。 资料核验 核对报告中 5–10 条结论，抓取原始出处及相关 PDF 章节。建议 10–30 份（约 20–150 KB ）。 Coding 定位 API 报错，读取官方文档、相关代码、相似 Issue 和修复记录。建议 15–40 份（约 30–200 KB ）。 注：不限于上述 7 类，如有其他真实高频工作场景的数据供给或定制能力，欢迎在邮件中一并说明。 交付规范与验收门槛 计数与体积口径 ： 1 份 = 1 个成功读取的网页、文档、工单、代码文件或对话线程，内容去重后计数；体积按每份 2–5 KB 有效文本估算，原始 PDF、图片另计；数量与体积为建议范围，实际据实统计 交付格式 ：标准 JSON / JSONL 并完成脱敏；需 保留失败记录 ，明确标注 成功 / 部分成功 / 失败 及具体原因 合规边界 ：仅收脱敏后且本人/团队有权处置的合规数据（公开网页、自有项目或合法授权的工作流数据），不收涉密或未经授权的雇主/客户隐私数据 先看样例 ：请提供 1–3 条脱敏后的完整 JSON / JSONL 样例（仅作格式校验、质量评估与难度校准，不商用） 对接方式 邮箱 ： grace@joinbrix.com 、 gloria.chang.el@gmail.com （请同时发送或抄送以上两个邮箱，标题注明 Fetching 数据合作 - V2EX ） 邮件请附 ： 团队/个人简介及擅长的工作场景与工具栈（如公开网页检索、Coding、跨软件工作流等） 可供档位（ Basic / Preferred ）、覆盖 Topic、现货数量与周产能 单价与计价单位、任务语言（中/英） 脱敏后的 JSON / JSONL 样例（含 Agent 配置、完整对话、工具输入/返回、实际抓取内容及状态标注）</p></td><td>国内 V2EX 外包</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-development-and-social-media-manager-4535600" target="_blank" rel="noreferrer">网站开发和社交媒体管理器</a><p class="work">寻找一个将建立网站并照顾社交媒体的个人</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>328 EUR</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/wordpress-developer-required-for-marathi-travel-stories-webs-4535076" target="_blank" rel="noreferrer">Marathi 旅行故事网站需要 WordPress 开发者</a><p class="work">我寻找一位经验丰富的WordPress开发者, (我待会再告诉你名字) 该平台将以章节格式发布国别马拉地旅行故事. 读者可免费访问每个国家的前两章,购买完整的国家系列,一次性支付INR XYZ金额*. 我们已经有一个WordPress安装,初始插件开发以及16个概念网站屏幕设计. 我们还需要增加其他服务(Navigation Link with dropp down links),如旅行智能套件,目的地指南,音频故事,完整旅行包(任何人都可以以特定价格购买)等等. . 载有所有16个屏幕的详细技术开发者简介,将与入围名单的候选人分享。 检查所附的截图以获取主要要求。 申请人必须掌握马拉地语</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>150 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/us-canada-b2b-outbound-appointment-setter-central-eastern-h-4535593" target="_blank" rel="noreferrer">美国/加拿大 B2B 外派任用 -- -- 中小时/东部小时</a><p class="work">先锋IT正在发起一个针对本地的CPA公司和小企业的外出运动,我们正在寻找一个尖锐的,自然的,1099个B2B代理商,总部位于美国或加拿大. 在美国中部和东部的营业时间, - 从一份有经过证明的文字和反对处理指南的干净、目标明确的牵头名单中开展工作。 报酬:16美元 -- -- 19美元基数+业绩奖金(每合格会议50美元+每封交易200美元)。 需要应用(同步语音试播集——不需要现场采访):没有语音链接的建议不会被审查. 请快速录制60秒的音频片段(通过Vocaroo.com或类似链接)在下面传送开机钩并回答反对意见: 开机钩:&quot;Hi Mark,这是[你的名字]用前卫IT呼叫. 我将简短地说——我知道税收季节就在拐角处, 我要给堪萨斯城的几家本地的会计师事务所打电话, 说在申报季节开始前, 你有30秒吗?&quot; 反对:&quot;我们已经有一个IT的家伙。&quot; (在1–2句中以1–2句为主,为15分钟的内语录制. ) 准备在即将到来的发射前迅速雇佣!</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>20 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/b2b-lead-generation-opportunity-uk-market-4535610" target="_blank" rel="noreferrer">B2B 铅生成机会 - 联合王国市场</a><p class="work">关于机会公司(Wealth催化剂),帮助小企业和个人通过专业网站、在线投资组合和电子商务解决方案建立在线存在。 我们正在寻找热心于寻找 与英国企业和可能 需要这些服务的个人联系的人。 你会怎么做1。 寻找可能需要网站或电子商务商店的小企业或个人. 2. 通过Whatsapp、电子邮件或其他适当渠道联系潜在的客户。 3. 介绍感兴趣的客户加入我们的团队。 谁能申请? 1. 目前在B2B公司担任牵头生成、销售或任命角色。 熟悉英国市场。 3. 强有力的沟通和探矿技能。 有兴趣吗? 只要给我们一个简短的自我介绍。 我们期待着与你联系! 团队财富催化剂</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>400 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/amazon-epert-only-4535605" target="_blank" rel="noreferrer">只有亚马逊州</a><p class="work">该项目旨在复制我们在Amazon UK的Shoppify商店,包括符合条件的产品范围。 这不仅仅是对现有亚马逊网页的重新设计。 在申请前,请审查商店和具体产品名称。 告诉我们哪些人需要一个新的亚马逊名单 而哪些人已经有可以更新或展示的名单 无处不在。 我们不会回应那些只提供页面,横幅或版面更新,或者无法识别我们商店特定产品的建议. 请在PeoplePerHour上保持关于这个项目的所有沟通. 我们的网站是用来审查我们的目录的 请不要用上面列出的联系方式 给我们打电话或给我们留言 那些渠道是给我们的客户的 我们正在寻找一位有经验的亚马逊英国品牌商店专家,从第一天起领导这个项目. 我们需要有人审查我们现有的商店,就改进和进行商定的重新设计提出咨询意见。 请为整个项目引述一项固定价格。 申请前审查两家商店: Charles Medical Shopify 商店 Charles Medical Amazon UK Brand Store 我们希望我们的亚马逊商店 能够感受到查尔斯医疗公司 让顾客更容易找到合适的产品 我们愿意接受你的建议 如何在亚马逊模式下实现这一点 我们的亚马逊商业以前是作为MedicalStuff交易的,所以请标注任何仍然可见的旧品牌. 商定的存储计划。 一份简短的审查报告,说明保留或更改哪些内容,并附上一份拟议的网页清单、导航和产品。 无所不在。 标出任何其他需要Amazon UK批准或证明文件的产品,然后才列入。 补丁</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>250 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/structural-calculations-needed-for-a-new-single-storey-exten-4535640" target="_blank" rel="noreferrer">新的单层扩展所需的结构计算</a><p class="work">我们是一家位于林肯郡的住宅改良和扩建承包商,寻求一个具有适当资格的结构工程师,为林肯郡纳文比拟议的单层住宅扩建提供结构计算. 扩建工程大约为4.5m平方形,位于一个现有单层改型谷仓的院子里,为两座垂直高地上的现有地产提供补充。 主要考虑因素是,在剩下的两个高地上,由于大面积的玻璃开口,薄层泥浆回流和角码头的结构是否足够和横向稳定性。 我们已经开发了施工细节,并从我们的专家供应商Lincframe有限公司获得了木材屋顶布局。 我们主要要求为拟议的建筑和任何必要的补充结构设计提出结构理由。 拟议的建筑——600毫米宽的传统混凝土条状基. - 隔热地面含混凝土地板板。 - 面对砖砌,100毫米隔热腔和3.6N Celcon内叶. - 连接新的和现有的砖瓦的专用墙启动系统。 - 无负载铝窗和门。 - 冷甲板的木头 与GRP完成。 - 140x270x4595毫米主腺光束(规格待确认)。 - 47x197毫米TR26木材焦耳,在600毫米中心长4200毫米。 - 乔斯特吊架和修剪灯笼的开口。 - 22毫米长舌和长舌的OSB结构屋顶甲板,并有裂缝。 - 1500×1500毫米铝玻璃屋顶灯笼。 - 150毫米隔热器和悬浮石膏板天花板 工作范围 -- -- 在垂直和横向装载下评估泥浆的返回和角码头,包括细小、偏心、翻转和防风。 - 评估OV</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>300 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="设计与图纸" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/3d-design/product-designer-4535621" target="_blank" rel="noreferrer">产品设计师</a><p class="work">我需要找到一个有经验的产品设计师, 在NDA下可以设计出我所想的产品,但不知道如何让产品复活。 它是一种电气产品,需要重新充电/充电。 寻找符合简报的工厂的经验也是理想的。 这不是一个CAD的设计工作 我希望有人能体验到 如何在现实中作为实际产品运作 所以我有一个能指导工厂对话的设计 我是一个自由职业者, 我们还需要做一个NDA。</p></td><td>国外 PeoplePerHour</td><td>设计与图纸</td><td>120 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/management-development/project-coordinator-remote-projects-team-collaboration-ex-4535613" target="_blank" rel="noreferrer">远程项目和团队合作专家项目协调员</a><p class="work">我们是Teamfied.net的幕后团队,这是一个现代的工作和项目管理平台,旨在为自由职业者、机构、创业者和成长的企业提供更简单的合作。 产品:团队化.net-https://www.teamified.net/ 我们正在寻找一个有组织、积极主动的项目协调员,协助开发特色、跟踪程序员的日常活动并确保交付。 该作用包括与远程团队成员合作,并规划我们门户的特性开发和部署 -- -- https://www.teamified.net。 这对于有技能的专业人员、具有信息技术项目管理经验、享受协调人员的专业人员来说是一个机会。 所需技能和经验 -- -- 以前在信息技术项目协调、项目管理或团队管理方面的经验。 - 充分了解任务管理和项目工作流程。 - 熟悉远程团队合作 - 良好的书面和口头交流技巧。 - 组织多种任务和管理优先事项的能力。 - 与数字工具和网络应用程序合作的舒适性。 以下任何工具的经验都将是一个优势:Trello, Asana, Monday.com, ClickUp, Jira, Notion, Basecamp 请在应用时附上您的简历(经验目录+学术细节简况).</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>21 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/administration-assistance/virtual-personal-assistant-procurement-accounts-support-4535634" target="_blank" rel="noreferrer">采购和账户支助虚拟/个人助理</a><p class="work">我要找一个可靠,有组织,经验丰富的虚拟助理,为我的个人和商务提供持续的行政支助. 职责包括:一般行政、电子邮件和通信。 数据条目和文件管理. 采购、供应商采购和取得报价。 采购订单和订单跟踪。 发票处理和账务管理. 账务协助和支出记录。 组织文书、账单和预约。 维持电子表格和电子归档系统 了解簿记和帐务。 采购和采购经验。 良好的Excel和微软Office技能. Xero或MYOB的经验更喜欢。 良好的沟通和组织技能。 工作安排:远程/在线。 兼职,持续支持. 灵活时间 我要找一个值得信赖的,主动的,面向细节的,易于沟通的人. 理想的是,我想建立可靠,长期的工作关系. 请提供简介、相关经验、可用性和小时费率。 虚拟个人助理-行政、采购和账户支助</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>22 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="Remote OK"><td><a href="https://remoteOK.com/remote-jobs/remote-talent-acquisition-specialist-fixed-term-contract-12-months-based-in-germany-syneos-health-1139423" target="_blank" rel="noreferrer">人才采购专家(12个月定期合同)----驻德国</a><p class="work">人才获取专家(Fixerd Teerm contract 12 Months) - 总部位于德国的Syneos Health Renardis是领先的逆向生物药物解决方案组织,可以加速. 我们把独具一格的脊髓灰质炎、 医疗问题和广告 转化为解决现实问题的结果。 作为一队人,各自最擅长我们的工作. 我们召集了一群狡猾的专家 一起对商业批评者进行广泛的强奸 公司内部的每一个转子 都对我们的愿景 即从实验室到生命的缩短至关重要 发现我们29,000名员工 110家联营公司 在这里工作 为什么Synnos健康 我们热衷于通过职业发展和孕育来发展我们的人民;支持和参与的线上管理;技术和治疗人员正在跳舞;《百科全书》和《征服和记录方案》。 我们完全自算 即能现身. 我们的堡垒自我文化使我们在全球团结起来,我们受命照顾我们的人民。 我们正热衷于建立我们想为之工作的公司 我们的名字也想与之合作 为什么? 因为当我们能找到一个 人人都觉得自己是的地方时 职业应激能力保健方案正在德国从固定轮机合同中重新调配一名人才,为期12个月----开始日期2027年1月 作为塔网报业专家 你将作为一个严谨的检阅业务合伙人 前往你们集团的检阅档案室 为你们局的完全通报 你个</p></td><td>国外 Remote OK</td><td>软件开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/wwfOVr" target="_blank" rel="noreferrer">【志愿者发布】远程/招AI用户运营经理｜15–25K</a><p class="work">⚠️ ⚠️⚠️<br><br>* 此信息是社区志愿者的友情搜集发布，旨在帮助大家看到更多的工作机会。<br>* 联系时请如实向招聘方说明是在“电鸭社区”看到的，尊重志愿者为此付出的时间；<br>* 互联网信息鱼龙混杂，志愿者已按经验尽力作出筛选；但无法100%保证每个职位信息的真实性、实效性并承担相应责任，需要大家自行识别判断，谢谢理解：）<br>* 如果沟通后觉得职位已过期或者有问题，也欢迎点击“举报”；我们核实后会退还并额外奖励电量。<br>#<br><br>新用户注册了 AI 编程工具，却没发出第一条消息。你会怎么找出原因，让他愿意再来？<br>	<br>招聘 AI 用户运营经理<br>🏠 远程办公｜月薪 15K–25K，优秀者可面议<br>	<br>你会独立负责用户增长与留存。跟踪首次 AI 对话、功能使用和留存，分层促活与召回。通过访谈和真人众测找出流失原因，和产品团队一起改进体验。给零基础用户做教程，运营国内外社区。<br>	<br>🔎 希望你具备<br>· 3 年以上互联网用户运营、产品运营或增长运营经验，熟悉用户分层和留存策略。<br>· 实际用过 ChatGPT、Claude、Cursor、Codex 等 AI 产品，熟悉 GA4 和 Excel。<br>· 能独立调研、分析数据、策划并执行活动，用英语处理海外反馈、运营社区。<br>	<br>有 AI 编程工具运营经验或提升留存的案例更加分。<br>	<br>📮 简历发至下面邮箱<br>邮件主题用「AI用户运营+姓名」</p></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/QZfjrO" target="_blank" rel="noreferrer">【长期合作,不玩虚的】100–400 元 / 条寻找一位有审美、有想法的短视频剪辑师</a><p class="work">想找一位靠谱的视频剪辑搭档，长期合作！<br><br>目前正在经营建筑、设计、家居和房屋相关的自媒体内容，希望找到一位有剪辑审美、理解内容表达、沟通顺畅的小伙伴，一起把内容做好<br><br>一、工作内容<br><br>我负责：<br>* 内容策划、选题和脚本<br>* 真人出镜及原始视频拍摄<br>* 提供必要的参考素材和剪辑方向<br> <br>你负责：<br>* 视频剪辑、节奏把控和画面处理 <br>* 字幕、配乐、音效、转场及必要的视觉包装 <br>* 根据内容需要补充相关素材 <br>* 视频封面制作 <br>* 根据不同平台要求进行基础适配和导出<br><br>**二、内容及发布平台**<br><br>内容方向主要包括：<br>* 建筑、建筑设计与空间<br>* 房屋、家居及装修<br>* 房屋问题与建筑师视角的专业分享 <br>* 有趣的生活观察和观点表达<br> <br>发布平台包括：<br>* 小红书（Xiaohongshu） <br>* Instagram / Reels<br> <br>主要以真人出镜、口播类短视频为主，不是纯粹的素材混剪，也不是传统的教程类视频<br><br>**三、合作频率**<br><br>* 每周 2–3 条视频<br>* 以竖屏短视频为主，具体时长根据内容确定<br>* 线上远程合作，不限城市<br>* 希望有稳定的沟通和交付节奏<br> <br>**四、薪酬及合作方式**<br><br>我们希望把价格说清楚，不玩虚的：<br>* 单条视频预算：**100–400 元 / 条**<br>* 根据视频长度、剪辑复杂程度、作品质量及实际工作量确定具体报价<br>* 支持有偿试剪，先合作一条，双方磨合<br>* 如果双方觉得合适，希望建立长期、稳定的合作关系<br> <br>报价针对常规短视频剪辑，复杂动画、特殊视觉效果或额外制作需求可以单独沟通<br><br>**五、希望你具备**<br><br>* 有短视频剪辑经验，最好能提供过往作品<br>* 熟悉 CapCut / 剪映、Premiere 或其他主流剪辑软件 <br>* 对视频节奏、画面构图、字幕和音乐有自己的审美<br>* 不只是机械地剪掉停顿、加字幕，希望能够理解内容，知道哪里应该突出、哪里应该留白<br>* 做事认真负责，沟通及时，能够按约定时间交付<br><br>如果你对建筑、设计、家居或生活方式类内容感兴趣，会是一个加分项<br><br>**六、如何申请**<br><br>欢迎私信，简单介绍一下自己，并提供：<br>1. 个人介绍及所在城市<br>2. 过往剪辑作品或作品集<br>3. 单条视频的报价及报价对应的服务内容 <br>4. 每周可投入的时间<br> <br>不需要特别复杂的简历，我们更看重实际作品和合作默契<br>希望找到的不只是一个接单剪辑的人，而是一位能够长期合作、一起把内容越做越好的伙伴</p></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>400 元</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/1nfAZw" target="_blank" rel="noreferrer">【长期远程兼职】小红书运营｜海外品牌｜居家办公｜激励机会</a><p class="work">【关于我们】<br><br>本岗位由北京远迎教育咨询有限公司招聘，参与澳大利亚本地生活服务项目 Nestmate 的内容运营和品牌推广。<br><br>Nestmate 目前主要提供住宅清洁、退租清洁等服务，项目处于发展阶段。我们希望通过小红书和微信，与有相关需求的用户建立联系。<br><br>我们正在寻找一位有内容创意、能够独立思考并主动推进工作的运营伙伴。欢迎对海外市场、品牌建设和业务增长感兴趣的朋友加入。<br><br>【你需要做什么】<br><br>1. 负责小红书账号的日常运营，包括选题策划、文案撰写、图文制作、发布及优化。<br><br>2. 了解海外华人及留学生的生活需求，关注平台热点与同行内容，提出适合品牌的选题。<br><br>3. 协助微信渠道的内容更新、用户互动和客户咨询信息整理。<br><br>4. 定期复盘阅读、互动及客户咨询等数据，提出内容改进建议。<br><br>5. 协助整理品牌素材，制定内容计划，并逐步完善运营流程。<br><br>【我们希望你】<br><br>1. 熟悉小红书平台，具备良好的中文文案能力、审美和内容策划能力。<br><br>2. 能够独立完成图文内容制作，做事认真、沟通顺畅，按时完成约定的工作。<br><br>3. 有主动性和商业意识，愿意了解用户需求，思考内容如何帮助业务增长。<br><br>4. 会使用 Canva、剪映或其他内容制作工具，能够合理使用 AI 工具提高效率。<br><br>5. 有个人账号运营、品牌营销、海外生活或相关行业经验者优先。<br><br>学历和正式工作年限不限，我们重视实际能力和作品。<br><br>【工作方式与回报】<br><br>1. 全程远程兼职，工作地点不限，工作时间可协商。<br><br>2. 基础报酬为每月 1500–2500 元，具体根据工作范围、投入时间和个人经验协商确定。<br><br>3. 具体任务和结算安排将在合作前沟通明确。<br><br>4. 直接与项目负责人沟通，有机会参与内容方向和运营策略的讨论。<br><br>5. 对于表现优秀、长期合作并对业务增长作出贡献的伙伴，未来可根据业务发展情况协商绩效奖金或项目分成，具体方案另行约定。<br><br>【申请方式】<br><br>请通过平台提供简短的个人介绍，并附上以下信息：<br><br>1. 过往运营作品、账号或项目案例（如有）；<br>2. 你在相关项目中负责的工作及取得的成果；<br>3. 每周可投入的时间及期望薪资。<br><br>初步沟通合适后，我们将安排线上视频面试。<br><br>期待找到一位有想法、愿意主动尝试，并希望长期合作的运营伙伴。</p></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>2500 元</td></tr></table>
     </section>
     </main>
   <script>
@@ -240,17 +241,14 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = { kind: "all", value: "all" };
+      var selected = "all";
       function match(el) {
-        if (selected.kind === "all") return true;
-        if (selected.kind === "region") return el.dataset.region === selected.value;
-        if (selected.kind === "category") return el.dataset.category === selected.value;
-        if (selected.kind === "site") return el.dataset.site === selected.value;
-        return true;
+        if (selected === "all") return true;
+        return el.dataset.region === selected;
       }
       function paint() {
         root.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.kind === selected.kind && node.dataset.value === selected.value);
+          node.classList.toggle("on", node.dataset.value === selected);
         });
       }
       function apply() {
@@ -277,11 +275,7 @@
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
         if (!button) return;
-        if (button.dataset.kind === selected.kind && button.dataset.value === selected.value && selected.value !== "all") {
-          selected = { kind: "all", value: "all" };
-        } else {
-          selected = { kind: button.dataset.kind, value: button.dataset.value };
-        }
+        selected = button.dataset.value || "all";
         apply();
       });
       apply();

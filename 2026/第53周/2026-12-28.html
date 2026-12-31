@@ -44,17 +44,25 @@
     .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
-    .level { margin-bottom: 14px; }
-    .level h3 { display: flex; align-items: center; gap: 8px; }
-    .level h3 i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
-    .nums { display: flex; flex-wrap: wrap; gap: 8px; }
-    button.pick { appearance: none; display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; color: inherit; font: inherit; }
-    button.pick b { font-size: 15px; }
+    .region-tags { display: grid; gap: 12px; }
+    .region-tags .all-tag { display: grid; }
+    .region-tags .sub-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    button.pick { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; cursor: pointer; color: inherit; font: inherit; font-size: 24px; }
+    button.pick b { font-size: 32px; line-height: 1; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+    th:nth-child(1), td:nth-child(1) { width: 58%; }
+    th:nth-child(2), td:nth-child(2) { width: 16%; }
+    th:nth-child(3), td:nth-child(3) { width: 14%; }
+    th:nth-child(4), td:nth-child(4) { width: 12%; }
+    table.history th:nth-child(1), table.history td:nth-child(1) { width: 24%; }
+    table.history th:nth-child(2), table.history td:nth-child(2) { width: 36%; }
+    table.history th:nth-child(3), table.history td:nth-child(3) { width: 16%; }
+    table.history th:nth-child(4), table.history td:nth-child(4) { width: 24%; }
+    table.history a { color: var(--teal); }
     a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
     a.card:hover { border-color: var(--teal); }
     a.card h3 { margin: 0 0 6px; color: var(--teal); }
@@ -62,6 +70,7 @@
     .label { color: var(--teal); font-size: 13px; font-weight: bold; }
     section p { margin: 0 0 10px; line-height: 1.75; }
     a.card p { margin: 0 0 8px; line-height: 1.7; }
+    td .work, .work { margin: 8px 0 0; line-height: 1.75; color: var(--ink); }
     .go { color: var(--teal-2); font-size: 13px; }
     .pending { color: #8a5a00; }
     .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
@@ -80,7 +89,7 @@
   <header>
     <div>
       <h1>互联网热门需求</h1>
-      <p>星期一　本周 2026-12-28 至 2027-01-03　扫描时间 2026-12-31 17:45:38　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
+      <p>星期一　本周 2026-12-28 至 2027-01-03　扫描时间 2026-12-31 18:21:18　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
     </div>
     <nav>
       <a href="../../index.html">全部周次</a>
@@ -91,19 +100,11 @@
     <section>
       <p class="kicker">2026年第53周 · 12月28日</p>
       
-    <div data-filters>
-      <div class="nums"><button type="button" class="pick on" data-kind="all" data-value="all"><b>19</b>全部</button></div>
-      <div class="level">
-        <h3>按区域</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="region" data-value="国内"><b>5</b>国内</button><button type="button" class="pick" data-kind="region" data-value="国外"><b>14</b>国外</button></div>
-      </div>
-      <div class="level">
-        <h3>按分类</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="category" data-value="软件开发"><b>5</b>软件开发</button><button type="button" class="pick" data-kind="category" data-value="建站与电商"><b>4</b>建站与电商</button><button type="button" class="pick" data-kind="category" data-value="写作翻译与内容"><b>4</b>写作翻译与内容</button><button type="button" class="pick" data-kind="category" data-value="其他"><b>2</b>其他</button><button type="button" class="pick" data-kind="category" data-value="AI与自动化"><b>2</b>AI与自动化</button><button type="button" class="pick" data-kind="category" data-value="短视频与剪辑"><b>1</b>短视频与剪辑</button><button type="button" class="pick" data-kind="category" data-value="社媒与运营"><b>1</b>社媒与运营</button></div>
-      </div>
-      <div class="level">
-        <h3>按来源</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="site" data-value="PeoplePerHour"><b>12</b>PeoplePerHour</button><button type="button" class="pick" data-kind="site" data-value="电鸭社区"><b>4</b>电鸭社区</button><button type="button" class="pick" data-kind="site" data-value="Freelancer"><b>2</b>Freelancer</button><button type="button" class="pick" data-kind="site" data-value="YesPMP"><b>1</b>YesPMP</button></div>
+    <div class="region-tags" data-filters>
+      <div class="all-tag"><button type="button" class="pick on" data-value="all"><b>19</b><span>全部</span></button></div>
+      <div class="sub-tags">
+        <button type="button" class="pick" data-value="国内"><b>5</b><span>国内</span></button>
+        <button type="button" class="pick" data-value="国外"><b>14</b><span>国外</span></button>
       </div>
     </div>
     
@@ -115,7 +116,7 @@
       <h3>建站、SEO开发</h3>
       
       <p class="meta">国内　YesPMP　建站与电商　发布 2026-12-28　预算 可议价</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>一、项目简介 找懂建站、SEO的服务商进行开发、技术咨询 面向中国出海中小企业的 AI 建站与 WordPress 长期运营平台： 用行业模板保证网站专业、好转化，用 AI 把它变成适合每个客户的网站； 可以部署到平台托管，也可以部署到客户自己的服务器； 域名可以自带，也可以在平台申请； AI 可以用平台额度，也可以接自己的中转 API；上线之后持续改站、维护、看询盘。 参考zeroy.app</p>
       <span class="go">打开原帖</span>
     </a>
@@ -124,20 +125,8 @@
       <h3>AI 女性向与女同题材短剧编剧</h3>
       <p class="orig">原文标题：Scriptwriter for AI Femme &amp; Sapphic Dramas </p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-28　预算 30 GBP</p>
-      <p class="label">项目详情</p>
-      <p>Pyari Shaheli Productions 是美英独立制作公司，做原创、以人物驱动的剧本剧，探讨南亚主题，以及女性向和女同情侣关系。系列故事每季最多 50 集，现招聘能直接配合主笔编剧兼制片人的编剧。
-
-这是动手、协作的岗位。你会拿到主笔给出的创作方向、故事大纲和人物设定，把它们写成紧凑、适合连续观看的剧本，并根据意见反复修改。
-
-写作内容：短篇和竖屏微短剧，单集 2.5 到最多 15 分钟；每季最多 50 集；类型是女性向和女同戏剧，强调人物关系、情绪张力、化学反应和悬念；格式要适合 AI 视频制作，动作描写简洁，情绪节点清楚，停顿有目的，场景和地点衔接可控。
-
-职责：与主笔合作，根据大纲、节拍表和口头指示写分集；写出干脆自然的对白和紧凑节奏，开头几秒抓住观众；快速准确消化修改意见，同时保住系列语气；在多集中保持人物、情绪线和连续性；按标准剧本格式按时交稿。
-
-要求：理解女同/女性向叙事的细腻、化学反应、渴望和真实感；既能在 2.5 分钟里完成一个情绪点或悬念，也能撑住 15 分钟剧情；能接受明确创作方向；守时、细心、主动沟通。有竖屏微短剧、肥皂剧、广播剧或 AI 视频剧本经验更好。
-
-合作：自由职业/按项目，远程，可能覆盖后续多部系列。作品为职务作品，需签保密协议，版权归制作公司。
-
-申请请提供：为何想写这类短剧、如何配合修改意见；1–2 份短写作样例，最好是对白多的戏剧场面，2–5 页；可投入时间，以及 2.5–5 分钟和 10–15 分钟剧本的单集报价。</p>
+      <p class="label">工作内容</p>
+      <p>Pyari Shaheli Productions 是美英独立制作公司，做原创、以人物驱动的剧本剧，探讨南亚主题，以及女性向和女同情侣关系。系列故事每季最多 50 集，现招聘能直接配合主笔编剧兼制片人的编剧。<br><br>这是动手、协作的岗位。你会拿到主笔给出的创作方向、故事大纲和人物设定，把它们写成紧凑、适合连续观看的剧本，并根据意见反复修改。<br><br>写作内容：短篇和竖屏微短剧，单集 2.5 到最多 15 分钟；每季最多 50 集；类型是女性向和女同戏剧，强调人物关系、情绪张力、化学反应和悬念；格式要适合 AI 视频制作，动作描写简洁，情绪节点清楚，停顿有目的，场景和地点衔接可控。<br><br>职责：与主笔合作，根据大纲、节拍表和口头指示写分集；写出干脆自然的对白和紧凑节奏，开头几秒抓住观众；快速准确消化修改意见，同时保住系列语气；在多集中保持人物、情绪线和连续性；按标准剧本格式按时交稿。<br><br>要求：理解女同/女性向叙事的细腻、化学反应、渴望和真实感；既能在 2.5 分钟里完成一个情绪点或悬念，也能撑住 15 分钟剧情；能接受明确创作方向；守时、细心、主动沟通。有竖屏微短剧、肥皂剧、广播剧或 AI 视频剧本经验更好。<br><br>合作：自由职业/按项目，远程，可能覆盖后续多部系列。作品为职务作品，需签保密协议，版权归制作公司。<br><br>申请请提供：为何想写这类短剧、如何配合修改意见；1–2 份短写作样例，最好是对白多的戏剧场面，2–5 页；可投入时间，以及 2.5–5 分钟和 10–15 分钟剧本的单集报价。</p>
       <span class="go">打开原帖</span>
     </a>
     
@@ -145,18 +134,8 @@
       <h3>网站开发与全栈网页应用开发</h3>
       <p class="orig">原文标题：Website Development and Full-Stack Web Application Development</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-28　预算 500 USD</p>
-      <p class="label">项目详情</p>
-      <p>寻找有经验的网页开发者，协助开发和改进一个基于网页的应用。
-
-工作范围：开发响应式、好用的网页；用 React、Vue.js 或类似框架做前端；用 Node.js、Python、PHP 或类似技术做后端；接入 REST API 和第三方服务；设计和维护数据库；改进性能、安全和功能；修缺陷、加新功能；测试和维护。
-
-所需技能：HTML、CSS、JavaScript；React 或 Vue.js；Node.js、Python 或 PHP；MySQL 或 PostgreSQL；REST API；Git；响应式开发。
-
-交付：可用且响应式的网页应用；干净可维护的源码；数据库和 API 接入；测试和技术文档；完整源文件。
-
-合作方式：远程自由职业；按约定预算付费；时间灵活；里程碑和截止日期清楚；可能长期合作。
-
-投标时请提供作品集、相关经验、常用技术、预估费用和可开始时间。</p>
+      <p class="label">工作内容</p>
+      <p>寻找有经验的网页开发者，协助开发和改进一个基于网页的应用。<br><br>工作范围：开发响应式、好用的网页；用 React、Vue.js 或类似框架做前端；用 Node.js、Python、PHP 或类似技术做后端；接入 REST API 和第三方服务；设计和维护数据库；改进性能、安全和功能；修缺陷、加新功能；测试和维护。<br><br>所需技能：HTML、CSS、JavaScript；React 或 Vue.js；Node.js、Python 或 PHP；MySQL 或 PostgreSQL；REST API；Git；响应式开发。<br><br>交付：可用且响应式的网页应用；干净可维护的源码；数据库和 API 接入；测试和技术文档；完整源文件。<br><br>合作方式：远程自由职业；按约定预算付费；时间灵活；里程碑和截止日期清楚；可能长期合作。<br><br>投标时请提供作品集、相关经验、常用技术、预估费用和可开始时间。</p>
       <span class="go">打开原帖</span>
     </a>
     
@@ -164,7 +143,7 @@
       <h3>Android 和 iOS 的 Club 应用程序</h3>
       <p class="orig">原文标题：Club app for Android and iOS</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-28　预算 949 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p># SDVCC – Android &amp; iOS 移动应用程序开发 ~ 项目概述 我们正在寻找一位有经验的开发商,为Shefford &amp; District Vermin Club(SDVCC)设计并建造一个标定移动应用程序,这是一个已经成立的英国射击和害虫控制俱乐部,拥有约100名成员和多个农场许可. 我们需要一个易于使用的、安全的Android和Apple iOS应用程序,并辅之以一个基于网络的管理仪表板。 目的是集中会员管理,农场许可,预订,射击活动和俱乐部交流. ^ 1. 核心功能 **A. 互动权限地图**- 互动地图显示所有俱乐部农场,权限和个人地块. - 显示农场/地块边界和相关信息。 - 显示土地所有者的联系人、门码和出入指示。 - 显示允许的采石场/物种、限制和农场特定规则。 - 将敏感信息限制在受权成员之内。 ** B. 预订系统** - 显示可用和预定权限的日历。 - 成员可以要求特定农场/农场和日期。 - 管理者可以批准、拒绝和管理预订。 - 防止相互冲突的预订。 - 发送预订确认和通知。 ** C. 成员预订-退出系统** 替换我们现有的WhatsApp预订-退出程序。 成员必须记录: - 农场/许可代码。 - 采石场/被追求的物种。 - 约会和时间 我们也希望GPS跟踪,而会员们主要出于安全考虑被订出许可。 请就可行性、背景跟踪、电池使用和隐私问题提供咨询意见。 ** D. 成员管理** - 成员简介和联系方式。 - 成员数目、类型和地位。 - 添加、编辑、暂停</p>
       <span class="go">打开原帖</span>
     </a>
@@ -173,7 +152,7 @@
       <h3>复制我的网站</h3>
       <p class="orig">原文标题：copy my website</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-28　预算 498 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我有一个网站 www.oscarsgallery.co.uk 我和我的网站设计师有问题 我无法发送 或复制 他没有回应 所以我在看着有人 复制网站 在这里 是联合飞行员建议 复制你的数百个艺术品列表和照片。 使用WordPress和WooCommerce重建奥斯卡画廊. QQ 保留您现有的网站地址 。 QQ 设置独立托管. ✅ 让你完全控制新网站 ✅ 如果自动产品转让是可行的的话 在你300英镑的预算内工作 我同意条件和条件</p>
       <span class="go">打开原帖</span>
     </a>
@@ -182,7 +161,7 @@
       <h3>构建comp. 全球营养 DB, Backend &amp; API 类似 Yazio</h3>
       <p class="orig">原文标题：Build a Comp.Global Nutrition DB,Backend&amp;API like yazio</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-28　预算 150 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们是一家设在联合王国的健康和健身技术公司,寻找有经验的营养数据库专家、数据工程师或后端开发者,以提供和(或)开发一个与YAZIO、MyFitnessPal和Cronomero可比的全球粮食和营养综合数据库。 我们已经在开发自己的移动应用程序。 我们不需要移动应用程序开发,前端设计或UI开发. **1. 综合食品数据库要求** -- -- 数百万种独特、可搜索的食品 -- -- 国际品牌和超市产品 -- -- 通用、原料、烹饪和制备食品 -- -- 全球条码数据库(欧安、刚果爱国者联盟和GTIN) -- -- 餐馆、快餐和外卖菜单 -- -- 传统和区域菜肴 -- -- 国际菜肴和原料 -- -- 准确的服务尺寸和部分计量 -- -- 多语种食品名称和搜索能力**2. 营养信息** 每种食品记录应包含尽可能多的合法资料: - 热量和能量 -- -- 蛋白质、碳水化合物和脂肪 -- -- 纤维、糖和饱和脂肪 -- -- 钠和盐 -- -- 维生素和矿物 -- -- 成份和过敏剂 -- -- 品牌和制造商 -- -- 条码 -- -- 供应国 -- -- 营养每100克、100毫升和服务 -- -- 数据来源和核实资料 -- -- 缺少的营养值必须确定为未知,没有记录为零或人工生成。 **3. 数据库来源** 我们有兴趣将下列来源的法律可用数据合并起来: USDA FoodData Central - Open Food Facts - 国际食品组成数据库 - 官方制造商数据集 - 官方餐厅营养数据库 - 商业许可的营养数据库 - 其他可靠和经核实的营养数据来源. 我们也有兴趣购买一个存在</p>
       <span class="go">打开原帖</span>
     </a>
@@ -191,7 +170,7 @@
       <h3>AI 配音</h3>
       <p class="orig">原文标题：Ai voice overs </p>
       <p class="meta">国外　PeoplePerHour　短视频与剪辑　发布 2026-12-28　预算 10 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>寻找有经验的音频专业人员，为视频、广告、讲解、社交媒体和培训材料制作精致、听起来自然的 AI 配音。声音要清楚、有吸引力、节奏合适，符合目标听众，发音准确、语气一致。请说明声音风格、语言、流程、交付时间和报价，并提供样例。交付干净、专业剪辑过的常见格式音频，并包含合理次数的修改。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -200,7 +179,7 @@
       <h3>在线培训的铅发电专家</h3>
       <p class="orig">原文标题： Freelance Lead-generation Specialists for Online Tutoring </p>
       <p class="meta">国外　PeoplePerHour　其他　发布 2026-12-28　预算 6 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们正在寻找有经验的自由职业铅生产专家或机构,这些专家或机构能够从居住在英国、美国、加拿大、澳大利亚的印度父母那里得到真正的询问。 我们的要求:——家长积极为在校学生寻找网上学费. - 真实和经核实的询问。 ——学生的国家,年组和学科要求. - 父母必须同意接触。 支付: - 按合格铅支付。 - 请引用你在国家情报局的预期费率。 - 为可靠的表演者开展长期合作。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -209,7 +188,7 @@
       <h3>在线作证后</h3>
       <p class="orig">原文标题：Post Testimonials Online </p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-28　预算 25 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们正在寻找一名自由职业者,帮助在适当的在线平台上发表10份真正的客户证词。 这项工作包括组织客户核准的反馈,安排每次审查的格式以适合平台,确保所有员额准确地反映客户的实际经验。 只有在顾客同意的情况下,才能按照每个平台的政策提交审查;不能接受捏造的证明、未经披露的认可或通过误导性陈述发表文章。 书写有力、认真注意细节、熟悉审查准则至关重要。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -218,7 +197,7 @@
       <h3>希望提升 Etsy 销量</h3>
       <p class="orig">原文标题：I Want to boost sales on Etsy</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-28　预算 100 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>寻找有经验的 Etsy 增长专家，帮助提高销量和店铺整体表现。理想人选能审查商品页，优化标题、标签、描述和图片，并给出有效的定价和促销建议。也希望得到 Etsy SEO、店铺品牌和客户互动方面的实用指导。请说明做法、相关经验，以及你能支持的可衡量改进，重点是可持续增长并遵守 Etsy 规则。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -227,7 +206,7 @@
       <h3>设计人们永远记住的标志</h3>
       <p class="orig">原文标题：Design a logo That People Will Remember Forever</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-28　预算 50 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>每个伟大的品牌都有一个伟大的标志, 而我正在寻找一个设计师 谁可以创造给我。 我不想要复制或普通的标志. 我想要一个独特的,现代的和高贵的标志 人们将永远记住。 风格 I like: clean,simple and professional colors: open to your creative ideas 请在建议书中分享你最好的标志样本. 我会选一位设计师 他的作品让我印象深刻 最终文件需要:PNG,JPG和源文件 让我们一起创造一些令人惊奇的东西!</p>
       <span class="go">打开原帖</span>
     </a>
@@ -236,7 +215,7 @@
       <h3>律师固定费用审查和和解谈判</h3>
       <p class="orig">原文标题：Employment Solicitor fixed-fee review and settlement negotiation</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-28　预算 600 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我在找一个雇佣律师来审查我的立场 然后为我谈判一个解决方案 如果你愿意,我想付固定费用 请告诉我您能否帮忙,您的费用,以及何时我们能发言。 简言之,我是黑点网络(Blackpoint Holdings, LLC)的EMEA区域主任。 我的合法雇主是全球化伙伴有限公司(G-P), - 我于2026年3月10日开始工作,2026年12月11日根据 &quot; 以利支付 &quot; 条款(第10.4条)立即被解雇。 给出的理由是&quot;最近商业要求的变化&quot;在Blackpoint. 我没有任何警告、程序或呼吁。 我服役了九个月 - 支付:15万英镑基本津贴,每月1 000英镑津贴,并按一项计划收取佣金,年目标为10万英镑(封面信: &quot;关于最高25万英镑的目标收入&quot;)。 我的合同有12周的通知,6个月无管辖权和12个月非邀约(第19条),以及整个协议条款(25.1)。 - 最后付款应于2027年1月29日到期。 一般事务人员已确认包括津贴在内的通知津贴、12天的假日和正在审查的佣金。 G-P将收回12月12日至31日的部分工资。 它不在封面信或合同中。 委员会的计划直到9月23日才送交我,我没有签署。 我得到的佣金不符合计划公式 几个月。 - G -P拒绝了我的上诉和不满 它没有给出理由,也没有告诉我是谁作出决定的。 我对G-P(12月17日)和Blackpoint(12月22日)提出了访问请求。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -244,7 +223,7 @@
     </section>
     <section data-list data-count-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/appkf/39081.html" target="_blank" rel="noreferrer">建站、SEO开发</a></td><td>国内 YesPMP</td><td>建站与电商</td><td>可议价</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/writing-translation/creative-writing/scriptwriter-for-ai-femme-sapphic-dramas-4535924" target="_blank" rel="noreferrer">AI 女性向与女同题材短剧编剧</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>30 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-development-and-full-stack-web-application-developme-4535887" target="_blank" rel="noreferrer">网站开发与全栈网页应用开发</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>500 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/mobile-app-development/club-app-for-android-and-ios-4535884" target="_blank" rel="noreferrer">Android 和 iOS 的 Club 应用程序</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>949 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/copy-my-website-4535882" target="_blank" rel="noreferrer">复制我的网站</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>498 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/build-a-comp-global-nutrition-db-backend-api-like-yazio-4535873" target="_blank" rel="noreferrer">构建comp. 全球营养 DB, Backend &amp; API 类似 Yazio</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>150 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/music-audio/voice-over/ai-voice-overs-4535909" target="_blank" rel="noreferrer">AI 配音</a></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>10 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/freelance-lead-generation-specialists-for-online-tutoring-4535933" target="_blank" rel="noreferrer">在线培训的铅发电专家</a></td><td>国外 PeoplePerHour</td><td>其他</td><td>6 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/public-relations/post-testimonials-online-4535886" target="_blank" rel="noreferrer">在线作证后</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>25 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/ecommerce-marketing-managers/i-want-to-boost-sales-on-etsy-4535888" target="_blank" rel="noreferrer">希望提升 Etsy 销量</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>100 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/logo-design/design-a-logo-that-people-will-remember-forever-4535989" target="_blank" rel="noreferrer">设计人们永远记住的标志</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>50 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/legal-services/employment-solicitor-fixed-fee-review-and-settlement-negotia-4535929" target="_blank" rel="noreferrer">律师固定费用审查和和解谈判</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>600 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/finance-accounting/registering-a-company-in-uk-4535687" target="_blank" rel="noreferrer">在联合王国注册的公司</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>176 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/indonesian-translator/Bantuan-Proyek-Bahasa-Indonesia" target="_blank" rel="noreferrer">印度尼西亚</a></td><td>国外 Freelancer</td><td>其他</td><td>$250.0-750.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/administrative-support/Buenos-Aires-Local-Assistant" target="_blank" rel="noreferrer">布宜诺斯艾利斯当地助理</a></td><td>国外 Freelancer</td><td>软件开发</td><td>$8.0-15.0</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/ZXf858" target="_blank" rel="noreferrer">远程找大模型微调/LoRA，也找 Dify/n8n/AI Agent 开发</a></td><td>国内 电鸭社区</td><td>AI与自动化</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/GzfqNA" target="_blank" rel="noreferrer">深圳及周边｜招兼职 LED 道具 PCB／嵌入式固件工程师</a></td><td>国内 电鸭社区</td><td>软件开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/EQfZGz" target="_blank" rel="noreferrer">【远程办公】AI产品经理X2</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/DjfYbp" target="_blank" rel="noreferrer">【远程兼职】财务咨询项目，找一位 RPA 开发小伙伴（长期合作，80元/小时，保底2000元）</a></td><td>国内 电鸭社区</td><td>AI与自动化</td><td>80元/小时</td></tr></table>
+      <table><tr><th>标题与工作内容</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/appkf/39081.html" target="_blank" rel="noreferrer">建站、SEO开发</a><p class="work">一、项目简介 找懂建站、SEO的服务商进行开发、技术咨询 面向中国出海中小企业的 AI 建站与 WordPress 长期运营平台： 用行业模板保证网站专业、好转化，用 AI 把它变成适合每个客户的网站； 可以部署到平台托管，也可以部署到客户自己的服务器； 域名可以自带，也可以在平台申请； AI 可以用平台额度，也可以接自己的中转 API；上线之后持续改站、维护、看询盘。 参考zeroy.app</p></td><td>国内 YesPMP</td><td>建站与电商</td><td>可议价</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/writing-translation/creative-writing/scriptwriter-for-ai-femme-sapphic-dramas-4535924" target="_blank" rel="noreferrer">AI 女性向与女同题材短剧编剧</a><p class="work">Pyari Shaheli Productions 是美英独立制作公司，做原创、以人物驱动的剧本剧，探讨南亚主题，以及女性向和女同情侣关系。系列故事每季最多 50 集，现招聘能直接配合主笔编剧兼制片人的编剧。<br><br>这是动手、协作的岗位。你会拿到主笔给出的创作方向、故事大纲和人物设定，把它们写成紧凑、适合连续观看的剧本，并根据意见反复修改。<br><br>写作内容：短篇和竖屏微短剧，单集 2.5 到最多 15 分钟；每季最多 50 集；类型是女性向和女同戏剧，强调人物关系、情绪张力、化学反应和悬念；格式要适合 AI 视频制作，动作描写简洁，情绪节点清楚，停顿有目的，场景和地点衔接可控。<br><br>职责：与主笔合作，根据大纲、节拍表和口头指示写分集；写出干脆自然的对白和紧凑节奏，开头几秒抓住观众；快速准确消化修改意见，同时保住系列语气；在多集中保持人物、情绪线和连续性；按标准剧本格式按时交稿。<br><br>要求：理解女同/女性向叙事的细腻、化学反应、渴望和真实感；既能在 2.5 分钟里完成一个情绪点或悬念，也能撑住 15 分钟剧情；能接受明确创作方向；守时、细心、主动沟通。有竖屏微短剧、肥皂剧、广播剧或 AI 视频剧本经验更好。<br><br>合作：自由职业/按项目，远程，可能覆盖后续多部系列。作品为职务作品，需签保密协议，版权归制作公司。<br><br>申请请提供：为何想写这类短剧、如何配合修改意见；1–2 份短写作样例，最好是对白多的戏剧场面，2–5 页；可投入时间，以及 2.5–5 分钟和 10–15 分钟剧本的单集报价。</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>30 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-development-and-full-stack-web-application-developme-4535887" target="_blank" rel="noreferrer">网站开发与全栈网页应用开发</a><p class="work">寻找有经验的网页开发者，协助开发和改进一个基于网页的应用。<br><br>工作范围：开发响应式、好用的网页；用 React、Vue.js 或类似框架做前端；用 Node.js、Python、PHP 或类似技术做后端；接入 REST API 和第三方服务；设计和维护数据库；改进性能、安全和功能；修缺陷、加新功能；测试和维护。<br><br>所需技能：HTML、CSS、JavaScript；React 或 Vue.js；Node.js、Python 或 PHP；MySQL 或 PostgreSQL；REST API；Git；响应式开发。<br><br>交付：可用且响应式的网页应用；干净可维护的源码；数据库和 API 接入；测试和技术文档；完整源文件。<br><br>合作方式：远程自由职业；按约定预算付费；时间灵活；里程碑和截止日期清楚；可能长期合作。<br><br>投标时请提供作品集、相关经验、常用技术、预估费用和可开始时间。</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>500 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/mobile-app-development/club-app-for-android-and-ios-4535884" target="_blank" rel="noreferrer">Android 和 iOS 的 Club 应用程序</a><p class="work"># SDVCC – Android &amp; iOS 移动应用程序开发 ~ 项目概述 我们正在寻找一位有经验的开发商,为Shefford &amp; District Vermin Club(SDVCC)设计并建造一个标定移动应用程序,这是一个已经成立的英国射击和害虫控制俱乐部,拥有约100名成员和多个农场许可. 我们需要一个易于使用的、安全的Android和Apple iOS应用程序,并辅之以一个基于网络的管理仪表板。 目的是集中会员管理,农场许可,预订,射击活动和俱乐部交流. ^ 1. 核心功能 **A. 互动权限地图**- 互动地图显示所有俱乐部农场,权限和个人地块. - 显示农场/地块边界和相关信息。 - 显示土地所有者的联系人、门码和出入指示。 - 显示允许的采石场/物种、限制和农场特定规则。 - 将敏感信息限制在受权成员之内。 ** B. 预订系统** - 显示可用和预定权限的日历。 - 成员可以要求特定农场/农场和日期。 - 管理者可以批准、拒绝和管理预订。 - 防止相互冲突的预订。 - 发送预订确认和通知。 ** C. 成员预订-退出系统** 替换我们现有的WhatsApp预订-退出程序。 成员必须记录: - 农场/许可代码。 - 采石场/被追求的物种。 - 约会和时间 我们也希望GPS跟踪,而会员们主要出于安全考虑被订出许可。 请就可行性、背景跟踪、电池使用和隐私问题提供咨询意见。 ** D. 成员管理** - 成员简介和联系方式。 - 成员数目、类型和地位。 - 添加、编辑、暂停</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>949 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/copy-my-website-4535882" target="_blank" rel="noreferrer">复制我的网站</a><p class="work">我有一个网站 www.oscarsgallery.co.uk 我和我的网站设计师有问题 我无法发送 或复制 他没有回应 所以我在看着有人 复制网站 在这里 是联合飞行员建议 复制你的数百个艺术品列表和照片。 使用WordPress和WooCommerce重建奥斯卡画廊. QQ 保留您现有的网站地址 。 QQ 设置独立托管. ✅ 让你完全控制新网站 ✅ 如果自动产品转让是可行的的话 在你300英镑的预算内工作 我同意条件和条件</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>498 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/e-commerce-cms-development/build-a-comp-global-nutrition-db-backend-api-like-yazio-4535873" target="_blank" rel="noreferrer">构建comp. 全球营养 DB, Backend &amp; API 类似 Yazio</a><p class="work">我们是一家设在联合王国的健康和健身技术公司,寻找有经验的营养数据库专家、数据工程师或后端开发者,以提供和(或)开发一个与YAZIO、MyFitnessPal和Cronomero可比的全球粮食和营养综合数据库。 我们已经在开发自己的移动应用程序。 我们不需要移动应用程序开发,前端设计或UI开发. **1. 综合食品数据库要求** -- -- 数百万种独特、可搜索的食品 -- -- 国际品牌和超市产品 -- -- 通用、原料、烹饪和制备食品 -- -- 全球条码数据库(欧安、刚果爱国者联盟和GTIN) -- -- 餐馆、快餐和外卖菜单 -- -- 传统和区域菜肴 -- -- 国际菜肴和原料 -- -- 准确的服务尺寸和部分计量 -- -- 多语种食品名称和搜索能力**2. 营养信息** 每种食品记录应包含尽可能多的合法资料: - 热量和能量 -- -- 蛋白质、碳水化合物和脂肪 -- -- 纤维、糖和饱和脂肪 -- -- 钠和盐 -- -- 维生素和矿物 -- -- 成份和过敏剂 -- -- 品牌和制造商 -- -- 条码 -- -- 供应国 -- -- 营养每100克、100毫升和服务 -- -- 数据来源和核实资料 -- -- 缺少的营养值必须确定为未知,没有记录为零或人工生成。 **3. 数据库来源** 我们有兴趣将下列来源的法律可用数据合并起来: USDA FoodData Central - Open Food Facts - 国际食品组成数据库 - 官方制造商数据集 - 官方餐厅营养数据库 - 商业许可的营养数据库 - 其他可靠和经核实的营养数据来源. 我们也有兴趣购买一个存在</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>150 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/music-audio/voice-over/ai-voice-overs-4535909" target="_blank" rel="noreferrer">AI 配音</a><p class="work">寻找有经验的音频专业人员，为视频、广告、讲解、社交媒体和培训材料制作精致、听起来自然的 AI 配音。声音要清楚、有吸引力、节奏合适，符合目标听众，发音准确、语气一致。请说明声音风格、语言、流程、交付时间和报价，并提供样例。交付干净、专业剪辑过的常见格式音频，并包含合理次数的修改。</p></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>10 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/freelance-lead-generation-specialists-for-online-tutoring-4535933" target="_blank" rel="noreferrer">在线培训的铅发电专家</a><p class="work">我们正在寻找有经验的自由职业铅生产专家或机构,这些专家或机构能够从居住在英国、美国、加拿大、澳大利亚的印度父母那里得到真正的询问。 我们的要求:——家长积极为在校学生寻找网上学费. - 真实和经核实的询问。 ——学生的国家,年组和学科要求. - 父母必须同意接触。 支付: - 按合格铅支付。 - 请引用你在国家情报局的预期费率。 - 为可靠的表演者开展长期合作。</p></td><td>国外 PeoplePerHour</td><td>其他</td><td>6 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/public-relations/post-testimonials-online-4535886" target="_blank" rel="noreferrer">在线作证后</a><p class="work">我们正在寻找一名自由职业者,帮助在适当的在线平台上发表10份真正的客户证词。 这项工作包括组织客户核准的反馈,安排每次审查的格式以适合平台,确保所有员额准确地反映客户的实际经验。 只有在顾客同意的情况下,才能按照每个平台的政策提交审查;不能接受捏造的证明、未经披露的认可或通过误导性陈述发表文章。 书写有力、认真注意细节、熟悉审查准则至关重要。</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>25 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/ecommerce-marketing-managers/i-want-to-boost-sales-on-etsy-4535888" target="_blank" rel="noreferrer">希望提升 Etsy 销量</a><p class="work">寻找有经验的 Etsy 增长专家，帮助提高销量和店铺整体表现。理想人选能审查商品页，优化标题、标签、描述和图片，并给出有效的定价和促销建议。也希望得到 Etsy SEO、店铺品牌和客户互动方面的实用指导。请说明做法、相关经验，以及你能支持的可衡量改进，重点是可持续增长并遵守 Etsy 规则。</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>100 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/logo-design/design-a-logo-that-people-will-remember-forever-4535989" target="_blank" rel="noreferrer">设计人们永远记住的标志</a><p class="work">每个伟大的品牌都有一个伟大的标志, 而我正在寻找一个设计师 谁可以创造给我。 我不想要复制或普通的标志. 我想要一个独特的,现代的和高贵的标志 人们将永远记住。 风格 I like: clean,simple and professional colors: open to your creative ideas 请在建议书中分享你最好的标志样本. 我会选一位设计师 他的作品让我印象深刻 最终文件需要:PNG,JPG和源文件 让我们一起创造一些令人惊奇的东西!</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>50 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/legal-services/employment-solicitor-fixed-fee-review-and-settlement-negotia-4535929" target="_blank" rel="noreferrer">律师固定费用审查和和解谈判</a><p class="work">我在找一个雇佣律师来审查我的立场 然后为我谈判一个解决方案 如果你愿意,我想付固定费用 请告诉我您能否帮忙,您的费用,以及何时我们能发言。 简言之,我是黑点网络(Blackpoint Holdings, LLC)的EMEA区域主任。 我的合法雇主是全球化伙伴有限公司(G-P), - 我于2026年3月10日开始工作,2026年12月11日根据 &quot; 以利支付 &quot; 条款(第10.4条)立即被解雇。 给出的理由是&quot;最近商业要求的变化&quot;在Blackpoint. 我没有任何警告、程序或呼吁。 我服役了九个月 - 支付:15万英镑基本津贴,每月1 000英镑津贴,并按一项计划收取佣金,年目标为10万英镑(封面信: &quot;关于最高25万英镑的目标收入&quot;)。 我的合同有12周的通知,6个月无管辖权和12个月非邀约(第19条),以及整个协议条款(25.1)。 - 最后付款应于2027年1月29日到期。 一般事务人员已确认包括津贴在内的通知津贴、12天的假日和正在审查的佣金。 G-P将收回12月12日至31日的部分工资。 它不在封面信或合同中。 委员会的计划直到9月23日才送交我,我没有签署。 我得到的佣金不符合计划公式 几个月。 - G -P拒绝了我的上诉和不满 它没有给出理由,也没有告诉我是谁作出决定的。 我对G-P(12月17日)和Blackpoint(12月22日)提出了访问请求。</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>600 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/finance-accounting/registering-a-company-in-uk-4535687" target="_blank" rel="noreferrer">在联合王国注册的公司</a><p class="work">我正在探索在联合王国成立一家公司的进程。 我已完成初步研究,希望获得授权的公司服务提供者协助登记,解释所需文件,并指导我遵守有关规定。 我还希望得到关于获得联合王国注册办事处地址和安排虚拟商业地址的建议。 请概述你的经验、服务、估计费用以及完成这一进程的预期时限。</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>176 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/indonesian-translator/Bantuan-Proyek-Bahasa-Indonesia" target="_blank" rel="noreferrer">印度尼西亚</a><p class="work">我需要帮助 在印度尼西亚的项目。 我对语言不太了解 所以我需要印度尼西亚的沟通和明确解释</p></td><td>国外 Freelancer</td><td>其他</td><td>$250.0-750.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/administrative-support/Buenos-Aires-Local-Assistant" target="_blank" rel="noreferrer">布宜诺斯艾利斯当地助理</a><p class="work">在阿根廷布宜诺斯艾利斯,我需要不断的帮助,处理小的当地事务和协调。 这包括接货、交货、购物、预约或预订,以及与当地供应商或服务提供者进行协调。 请在每次任务推进时,通过信息与进度更新来更新我. 明确的通信、可靠性和有效处理当地实际请求的能力十分重要。</p></td><td>国外 Freelancer</td><td>软件开发</td><td>$8.0-15.0</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/ZXf858" target="_blank" rel="noreferrer">远程找大模型微调/LoRA，也找 Dify/n8n/AI Agent 开发</a><p class="work">远程项目，找两类人长期合作，按项目/时薪都可谈。<br><br>**一、大模型微调/LoRA**<br><br>* LoRA / QLoRA / 全量微调、SFT 数据清洗、评测、私有化部署<br> <br>* 有领域数据，想做行业模型微调；数据可脱敏提供样例，先小规模验证再扩<br> <br>* 要求有实际微调案例，能发案例说明或评测结果，拒绝纯概念<br> <br><br>**二、Dify / n8n / AI Agent 开发**<br><br>* Dify 工作流、n8n 自动化、AI Agent 开发（工具调用、知识库、多轮对话）<br> <br>* 要求有实际项目案例，能发作品录屏或链接<br> <br><br>**合作方式**：远程，按项目/时薪可谈，长期合作优先。<br><br>**私信发**：做过的场景 + 方法/工具 + 案例，合适马上聊。<br><br>PS：你好，我是需求方助理，项目真实、远程合作。平台电量不够看不到联系方式，有意向的话可以在评论里留个联系方式（微信/手机），或者私信我，我这边整理后转负责人对接，不合适也不耽误你。</p></td><td>国内 电鸭社区</td><td>AI与自动化</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/GzfqNA" target="_blank" rel="noreferrer">深圳及周边｜招兼职 LED 道具 PCB／嵌入式固件工程师</a><p class="work">我们是 Speevers，开发电池供电的 LED 杂耍和表演道具。现寻找深圳及周边的兼职工程师，PCB 硬件和嵌入式固件可分别承接。平时远程协作，入围后可在深圳或周边面谈，有需要时现场看样或联调。<br><br>做过动作感应灯效、RGB 像素棒或旋转成像的优先。请发简短自我介绍、一段可公开的实物案例，并说明你本人负责哪部分、目前在哪个区。<br><br>首款样机待定。按项目或模块合作，费用在明确工作范围后商议。</p></td><td>国内 电鸭社区</td><td>软件开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/EQfZGz" target="_blank" rel="noreferrer">【远程办公】AI产品经理X2</a><p class="work">**岗位职责:**<br>1.场景规划:深入业务一线，识别高频、高价值且适合Agent承接的场景，制定产品路线图和阶段目标。<br>2.方案设计:定义任务流程、人机协作边界、知识与工具接入、权限与异常兜底，输出原型、需求文档和验收标准。<br>3.落地运营:建立使用、效率、成本指标和评测机制，结合使用数据、运行轨迹和BadCase推动迭代。<br>4.赋能推广:制定使用规范带动业务团队使用，沉淀SOP、模板、技能和标杆案例。<br>5.协同汇报:协调算法、研发、数据与业务资源，推动试点到规模化，定期向管理层汇报进展与价值，<br>6.技术评估:跟踪大模型与Agent技术进展，评估能力边界、成本和稳定性，用原型或POC验证方案可行性。<br><br>**任职要求:**<br>1、本科及以上学历;计算机、软件工程、信息管理、工业工程、自动化等相关专业优先。<br>2、NPDP、PMP或AI相关认证者优先。<br>3、2年以上B端产品经验，其中1年以上AIAgent、大模型应用或企业SaaS产品经验;有从0到1落地和规模化推广案例;有办公协同、财务/OA或数字员工项目经验者优先。<br><br>**能力素质:**<br>1.业务洞察:从流程和数据中识别真实AIl价值。<br>2.产品化落地:能抽象业务规则和专家经验，对上线结果负责<br>3.数据驱动:用使用数据和业务成效判断价值，持续迭代。<br>4.自驱敏感:对AI有好奇心和动手习惯，是主流Agent产品的深度使用者，乐于分享。<br><br>**知识技能:**<br>1.产品方法:掌握需求拆解、流程抽象、原型设计与验收，能独立把业务需求转化为可落地方案。<br>2.技术理解:理解大模型、RAG、Agent、工作流、MCP等机制与边界，能参与模型选型及效果、成本、时延权衡。<br>3.数据与工程:能设计评测集与核心指标、做BadCase归因和A/B验证;能设计人机协作边界、权限审计与人工接管方案;具备SQL、Python或低代码原型能力者优先。<br><br>**只接受邮件投递：**<br>标题格式：电鸭+岗位+姓名<br>邮件内容含联系方式</p></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/DjfYbp" target="_blank" rel="noreferrer">【远程兼职】财务咨询项目，找一位 RPA 开发小伙伴（长期合作，80元/小时，保底2000元）</a><p class="work">本人管理一家上海的财务咨询公司，最近在给手上的项目做一些财务流程的自动化改造，前段时间自己借助 AI 编程工具折腾了挺久，技术架构已经搭好了，代码也写了不少，越往后发现调试还是挺耗精力的，决定把专业的事情交给专业的人来做，自己回去好好钻研主业哈哈。<br><br>所以想在社区里找一位有 RPA 开发经验的小伙伴，接手后续的开发、调试和长期维护工作。<br><br>【目前的项目进度】<br><br>整个项目主要是通过 RPA 操作金蝶财务软件，配合 WorkBuddy 实现财务业务的自动化处理。<br>一共有4个主要业务流程，细分为10个子流程。<br><br>目前已经准备好的东西：<br><br>* 完整的业务操作录屏教程，带语音讲解。<br>* 详细的业务流程图、操作步骤及异常处理逻辑。<br>* 已搭建好的技术架构、远程开发及运行环境。<br>* 10个子流程的初版代码，已通过本地离线测试，待实机调试。<br><br>财务业务方面我自己比较熟悉，有任何业务上的问题随时可以沟通，前期需求梳理的工作也已经基本完成了。<br><br>【需要你帮忙解决什么？】<br><br>1、RPA 开发及调试（主要工作）<br><br>* 接手现有代码，对照录屏教程，在实际运行环境中逐一复核界面元素定位，包括按钮、菜单、输入框、弹窗等。<br>* 完善现有代码，解决实际运行过程中出现的各种问题，把三个主要业务流程完整跑通。<br>* 完善异常处理、执行结果校验、防重复提交等逻辑，保证日常运行的稳定性。<br><br>2、WorkBuddy Skill 构建及调试<br><br>* 编写及调试 WorkBuddy Skills，实现业务文件的获取、RPA 任务的调用及执行结果的反馈。<br>* 完成从业务文件获取到金蝶操作的全流程联调，实现日常无人值守运行。<br><br>3、后续维护<br><br>* 处理日常运行中出现的 Bug，以及软件界面变化带来的适配问题。<br>* 后续有新的财务自动化需求，希望也可以继续合作。<br><br>【目前的技术栈】<br><br>* Python + LiberRPA（Console / Executor）<br>* Windows UI Automation（UIA）+ OpenCV + OCR<br><br>【希望你】<br>* 有实际的 RPA 项目开发经验，熟悉 Python 和 Windows 桌面自动化。<br>* 有一定的独立排查问题和调试能力，尤其是桌面软件的元素定位。<br>* 有金蝶、用友等 ERP 软件自动化经验<br>* 做事细心靠谱，有保密意识<br><br>【合作方式与报酬】<br><br>* 全程远程，不限地区，工作时间自由安排。<br>* 80元/小时，按实际工时结算，本次开发项目保底2000元。<br>* 后续维护及新增需求另计，希望能找到一位可以长期合作的小伙伴。<br><br>我自己也折腾过一段时间这个项目，所以对技术实现和实际工作量多少有些了解，沟通起来应该不会太费劲。<br><br>【联系方式】<br><br>感兴趣的小伙伴可以直接私信我，简单介绍一下自己做过的自动化项目、熟悉的技术栈以及近期可以投入的时间。有类似项目的演示视频就更好了。<br><br>期待在社区里找到合适的小伙伴，也欢迎大家推荐～</p></td><td>国内 电鸭社区</td><td>AI与自动化</td><td>80元/小时</td></tr></table>
     </section>
     </main>
   <script>
@@ -262,17 +241,14 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = { kind: "all", value: "all" };
+      var selected = "all";
       function match(el) {
-        if (selected.kind === "all") return true;
-        if (selected.kind === "region") return el.dataset.region === selected.value;
-        if (selected.kind === "category") return el.dataset.category === selected.value;
-        if (selected.kind === "site") return el.dataset.site === selected.value;
-        return true;
+        if (selected === "all") return true;
+        return el.dataset.region === selected;
       }
       function paint() {
         root.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.kind === selected.kind && node.dataset.value === selected.value);
+          node.classList.toggle("on", node.dataset.value === selected);
         });
       }
       function apply() {
@@ -299,11 +275,7 @@
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
         if (!button) return;
-        if (button.dataset.kind === selected.kind && button.dataset.value === selected.value && selected.value !== "all") {
-          selected = { kind: "all", value: "all" };
-        } else {
-          selected = { kind: button.dataset.kind, value: button.dataset.value };
-        }
+        selected = button.dataset.value || "all";
         apply();
       });
       apply();

@@ -44,17 +44,25 @@
     .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
-    .level { margin-bottom: 14px; }
-    .level h3 { display: flex; align-items: center; gap: 8px; }
-    .level h3 i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
-    .nums { display: flex; flex-wrap: wrap; gap: 8px; }
-    button.pick { appearance: none; display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; color: inherit; font: inherit; }
-    button.pick b { font-size: 15px; }
+    .region-tags { display: grid; gap: 12px; }
+    .region-tags .all-tag { display: grid; }
+    .region-tags .sub-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    button.pick { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; cursor: pointer; color: inherit; font: inherit; font-size: 24px; }
+    button.pick b { font-size: 32px; line-height: 1; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+    th:nth-child(1), td:nth-child(1) { width: 58%; }
+    th:nth-child(2), td:nth-child(2) { width: 16%; }
+    th:nth-child(3), td:nth-child(3) { width: 14%; }
+    th:nth-child(4), td:nth-child(4) { width: 12%; }
+    table.history th:nth-child(1), table.history td:nth-child(1) { width: 24%; }
+    table.history th:nth-child(2), table.history td:nth-child(2) { width: 36%; }
+    table.history th:nth-child(3), table.history td:nth-child(3) { width: 16%; }
+    table.history th:nth-child(4), table.history td:nth-child(4) { width: 24%; }
+    table.history a { color: var(--teal); }
     a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
     a.card:hover { border-color: var(--teal); }
     a.card h3 { margin: 0 0 6px; color: var(--teal); }
@@ -62,6 +70,7 @@
     .label { color: var(--teal); font-size: 13px; font-weight: bold; }
     section p { margin: 0 0 10px; line-height: 1.75; }
     a.card p { margin: 0 0 8px; line-height: 1.7; }
+    td .work, .work { margin: 8px 0 0; line-height: 1.75; color: var(--ink); }
     .go { color: var(--teal-2); font-size: 13px; }
     .pending { color: #8a5a00; }
     .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
@@ -80,7 +89,7 @@
   <header>
     <div>
       <h1>互联网热门需求</h1>
-      <p>星期日　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 17:45:38　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
+      <p>星期日　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 18:21:18　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
     </div>
     <nav>
       <a href="../../index.html">全部周次</a>
@@ -91,19 +100,11 @@
     <section>
       <p class="kicker">2026年第52周 · 12月27日</p>
       
-    <div data-filters>
-      <div class="nums"><button type="button" class="pick on" data-kind="all" data-value="all"><b>3</b>全部</button></div>
-      <div class="level">
-        <h3>按区域</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="region" data-value="国内"><b>3</b>国内</button><button type="button" class="pick" data-kind="region" data-value="国外"><b>0</b>国外</button></div>
-      </div>
-      <div class="level">
-        <h3>按分类</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="category" data-value="社媒与运营"><b>2</b>社媒与运营</button><button type="button" class="pick" data-kind="category" data-value="建站与电商"><b>1</b>建站与电商</button></div>
-      </div>
-      <div class="level">
-        <h3>按来源</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="site" data-value="电鸭社区"><b>3</b>电鸭社区</button></div>
+    <div class="region-tags" data-filters>
+      <div class="all-tag"><button type="button" class="pick on" data-value="all"><b>3</b><span>全部</span></button></div>
+      <div class="sub-tags">
+        <button type="button" class="pick" data-value="国内"><b>3</b><span>国内</span></button>
+        <button type="button" class="pick" data-value="国外"><b>0</b><span>国外</span></button>
       </div>
     </div>
     
@@ -115,8 +116,8 @@
       <h3>深圳｜找个人一起做线上店（合作分成）</h3>
       
       <p class="meta">国内　电鸭社区　建站与电商　发布 2026-12-27　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>我在深圳，手上有一家已经开好的海外网店，货源在美国，准备上架。 想找一个做过海外电商运营的人一起干：我出货源和推广预算，你出时间和经验；先做三个月，按结果分成，不用你出钱，也没有固定工资。 深圳本地优先，想聊的站内私信。</p>
+      <p class="label">工作内容</p>
+      <p>我在深圳，手上有一家已经开好的海外网店，货源在美国，准备上架。<br><br>想找一个做过海外电商运营的人一起干：我出货源和推广预算，你出时间和经验；先做三个月，按结果分成，不用你出钱，也没有固定工资。<br><br>深圳本地优先，想聊的站内私信。</p>
       <span class="go">打开原帖</span>
     </a>
     
@@ -124,8 +125,8 @@
       <h3>寻找AI原生全栈开发者</h3>
       
       <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-27　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>希望寻找一位擅长AI辅助编程、有独立开发能力、靠谱且愿意长期合作的技术搭档。 一、合作方向 微信小程序、Web应用及管理后台开发。 利用AI快速将商业想法转化为可上线、可运营的产品。 快速开发MVP，验证市场需求，持续优化和迭代。 探索AI自动化及传统行业数字化应用。 二、希望你具备的能力 熟练使用Cursor、Claude Code、Codex等AI编程工具中的一种或多种，并将AI深度融入日常开</p>
+      <p class="label">工作内容</p>
+      <p>希望寻找一位擅长AI辅助编程、有独立开发能力、靠谱且愿意长期合作的技术搭档。<br><br>一、合作方向<br><br>- 微信小程序、Web应用及管理后台开发。<br>- 利用AI快速将商业想法转化为可上线、可运营的产品。<br>- 快速开发MVP，验证市场需求，持续优化和迭代。<br>- 探索AI自动化及传统行业数字化应用。<br><br>二、希望你具备的能力<br><br>- 熟练使用Cursor、Claude Code、Codex等AI编程工具中的一种或多种，并将AI深度融入日常开发流程。<br>- 具备扎实的编程基础，能够独立完成前端、后端、数据库及部署上线。<br>- 有实际独立开发并上线的产品案例。<br>- 善于利用成熟框架、开源项目及AI工具降低开发成本，而不是所有功能都从零开始。<br>- 有产品思维，能够主动提出更简单、更高效的技术解决方案。<br>- 做事诚信、负责，沟通及时。<br><br>三、合作模式<br><br>- 线上兼职，时间灵活。<br>- 前期通过小型付费项目磨合。<br>- 后期可按月或按项目结算，费用根据能力和工作量协商。<br>- 希望建立长期稳定的合作关系，未来可进一步探讨项目分红及技术合伙。<br><br>四、联系时请简单介绍<br><br>1. 个人开发经历及实际上线作品。<br>2. 目前主要使用的AI编程工具及开发工作流。<br>3. 是否能够独立完成整个小程序的开发和上线。<br>4. 每周可投入的时间及期望报酬。<br><br>个人独立开发者优先，暂不考虑传统软件外包公司及中介。<br><br>不限制学历、年龄和所在城市，主要看实际开发能力、效率、责任心及长期合作意愿。</p>
       <span class="go">打开原帖</span>
     </a>
     
@@ -133,15 +134,15 @@
       <h3>增长负责人</h3>
       
       <p class="meta">国内　电鸭社区　社媒与运营　发布 2026-12-27　预算 未见</p>
-      <p class="label">项目详情</p>
-      <p>公司与产品介绍 我们是一家 AI native 公司，目前正在打造视频工作流产品、科研 Agent 等软件产品，下一步也将向硬件产品方向拓展。 现招募一位增长负责人，负责软件产品的用户增长。你需要从策略到落地都自己扛，对拉新、激活、留存和转化的结果负责。 你要做的事 - 定增长目标，拆成可执行的获客、激活和留存动作 - 找到适合这个产品的获客渠道，并持续验证哪条路有效 - 设计增长实验，看数据，留</p>
+      <p class="label">工作内容</p>
+      <p>公司与产品介绍<br>我们是一家 AI native 公司，目前正在打造视频工作流产品、科研 Agent 等软件产品，下一步也将向硬件产品方向拓展。<br><br>现招募一位增长负责人，负责软件产品的用户增长。你需要从策略到落地都自己扛，对拉新、激活、留存和转化的结果负责。<br><br>你要做的事<br>- 定增长目标，拆成可执行的获客、激活和留存动作<br>- 找到适合这个产品的获客渠道，并持续验证哪条路有效<br>- 设计增长实验，看数据，留下有效的做法，停掉无效的<br>- 和产品一起改注册、上手和转化流程，让更多用户留下来<br>- 定期复盘增长数据，说清楚下一步做什么<br><br>我们希望你<br>- 做过软件或互联网产品的增长，能拿出具体结果<br>- 能独立定策略，也能自己动手执行<br>- 会看数据，能根据结果调整方向<br>- 沟通清楚，能推动产品和内容一起配合<br><br>工作方式与薪资<br>- 工作方式：到岗，能力强可以远程（支持兼职/全职合作）<br>- 薪资范围：8k-30k（根据兼职/全职等合作方式具体沟通）<br>- 面试方式：远程会议即可</p>
       <span class="go">打开原帖</span>
     </a>
     
     </section>
     <section data-list data-count-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">深圳｜找个人一起做线上店（合作分成）</a></td><td>国内 电鸭社区</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">寻找AI原生全栈开发者</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">增长负责人</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
+      <table><tr><th>标题与工作内容</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/z1fL3x" target="_blank" rel="noreferrer">深圳｜找个人一起做线上店（合作分成）</a><p class="work">我在深圳，手上有一家已经开好的海外网店，货源在美国，准备上架。<br><br>想找一个做过海外电商运营的人一起干：我出货源和推广预算，你出时间和经验；先做三个月，按结果分成，不用你出钱，也没有固定工资。<br><br>深圳本地优先，想聊的站内私信。</p></td><td>国内 电鸭社区</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/qzfRzX" target="_blank" rel="noreferrer">寻找AI原生全栈开发者</a><p class="work">希望寻找一位擅长AI辅助编程、有独立开发能力、靠谱且愿意长期合作的技术搭档。<br><br>一、合作方向<br><br>- 微信小程序、Web应用及管理后台开发。<br>- 利用AI快速将商业想法转化为可上线、可运营的产品。<br>- 快速开发MVP，验证市场需求，持续优化和迭代。<br>- 探索AI自动化及传统行业数字化应用。<br><br>二、希望你具备的能力<br><br>- 熟练使用Cursor、Claude Code、Codex等AI编程工具中的一种或多种，并将AI深度融入日常开发流程。<br>- 具备扎实的编程基础，能够独立完成前端、后端、数据库及部署上线。<br>- 有实际独立开发并上线的产品案例。<br>- 善于利用成熟框架、开源项目及AI工具降低开发成本，而不是所有功能都从零开始。<br>- 有产品思维，能够主动提出更简单、更高效的技术解决方案。<br>- 做事诚信、负责，沟通及时。<br><br>三、合作模式<br><br>- 线上兼职，时间灵活。<br>- 前期通过小型付费项目磨合。<br>- 后期可按月或按项目结算，费用根据能力和工作量协商。<br>- 希望建立长期稳定的合作关系，未来可进一步探讨项目分红及技术合伙。<br><br>四、联系时请简单介绍<br><br>1. 个人开发经历及实际上线作品。<br>2. 目前主要使用的AI编程工具及开发工作流。<br>3. 是否能够独立完成整个小程序的开发和上线。<br>4. 每周可投入的时间及期望报酬。<br><br>个人独立开发者优先，暂不考虑传统软件外包公司及中介。<br><br>不限制学历、年龄和所在城市，主要看实际开发能力、效率、责任心及长期合作意愿。</p></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/BafvWm" target="_blank" rel="noreferrer">增长负责人</a><p class="work">公司与产品介绍<br>我们是一家 AI native 公司，目前正在打造视频工作流产品、科研 Agent 等软件产品，下一步也将向硬件产品方向拓展。<br><br>现招募一位增长负责人，负责软件产品的用户增长。你需要从策略到落地都自己扛，对拉新、激活、留存和转化的结果负责。<br><br>你要做的事<br>- 定增长目标，拆成可执行的获客、激活和留存动作<br>- 找到适合这个产品的获客渠道，并持续验证哪条路有效<br>- 设计增长实验，看数据，留下有效的做法，停掉无效的<br>- 和产品一起改注册、上手和转化流程，让更多用户留下来<br>- 定期复盘增长数据，说清楚下一步做什么<br><br>我们希望你<br>- 做过软件或互联网产品的增长，能拿出具体结果<br>- 能独立定策略，也能自己动手执行<br>- 会看数据，能根据结果调整方向<br>- 沟通清楚，能推动产品和内容一起配合<br><br>工作方式与薪资<br>- 工作方式：到岗，能力强可以远程（支持兼职/全职合作）<br>- 薪资范围：8k-30k（根据兼职/全职等合作方式具体沟通）<br>- 面试方式：远程会议即可</p></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
     </section>
     </main>
   <script>
@@ -159,17 +160,14 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = { kind: "all", value: "all" };
+      var selected = "all";
       function match(el) {
-        if (selected.kind === "all") return true;
-        if (selected.kind === "region") return el.dataset.region === selected.value;
-        if (selected.kind === "category") return el.dataset.category === selected.value;
-        if (selected.kind === "site") return el.dataset.site === selected.value;
-        return true;
+        if (selected === "all") return true;
+        return el.dataset.region === selected;
       }
       function paint() {
         root.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.kind === selected.kind && node.dataset.value === selected.value);
+          node.classList.toggle("on", node.dataset.value === selected);
         });
       }
       function apply() {
@@ -196,11 +194,7 @@
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
         if (!button) return;
-        if (button.dataset.kind === selected.kind && button.dataset.value === selected.value && selected.value !== "all") {
-          selected = { kind: "all", value: "all" };
-        } else {
-          selected = { kind: button.dataset.kind, value: button.dataset.value };
-        }
+        selected = button.dataset.value || "all";
         apply();
       });
       apply();

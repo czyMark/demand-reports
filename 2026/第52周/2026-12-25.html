@@ -44,17 +44,25 @@
     .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
-    .level { margin-bottom: 14px; }
-    .level h3 { display: flex; align-items: center; gap: 8px; }
-    .level h3 i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
-    .nums { display: flex; flex-wrap: wrap; gap: 8px; }
-    button.pick { appearance: none; display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; color: inherit; font: inherit; }
-    button.pick b { font-size: 15px; }
+    .region-tags { display: grid; gap: 12px; }
+    .region-tags .all-tag { display: grid; }
+    .region-tags .sub-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    button.pick { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; cursor: pointer; color: inherit; font: inherit; font-size: 24px; }
+    button.pick b { font-size: 32px; line-height: 1; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+    th:nth-child(1), td:nth-child(1) { width: 58%; }
+    th:nth-child(2), td:nth-child(2) { width: 16%; }
+    th:nth-child(3), td:nth-child(3) { width: 14%; }
+    th:nth-child(4), td:nth-child(4) { width: 12%; }
+    table.history th:nth-child(1), table.history td:nth-child(1) { width: 24%; }
+    table.history th:nth-child(2), table.history td:nth-child(2) { width: 36%; }
+    table.history th:nth-child(3), table.history td:nth-child(3) { width: 16%; }
+    table.history th:nth-child(4), table.history td:nth-child(4) { width: 24%; }
+    table.history a { color: var(--teal); }
     a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
     a.card:hover { border-color: var(--teal); }
     a.card h3 { margin: 0 0 6px; color: var(--teal); }
@@ -62,6 +70,7 @@
     .label { color: var(--teal); font-size: 13px; font-weight: bold; }
     section p { margin: 0 0 10px; line-height: 1.75; }
     a.card p { margin: 0 0 8px; line-height: 1.7; }
+    td .work, .work { margin: 8px 0 0; line-height: 1.75; color: var(--ink); }
     .go { color: var(--teal-2); font-size: 13px; }
     .pending { color: #8a5a00; }
     .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
@@ -80,7 +89,7 @@
   <header>
     <div>
       <h1>互联网热门需求</h1>
-      <p>星期五　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 17:45:38　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
+      <p>星期五　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 18:21:18　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
     </div>
     <nav>
       <a href="../../index.html">全部周次</a>
@@ -91,19 +100,11 @@
     <section>
       <p class="kicker">2026年第52周 · 12月25日</p>
       
-    <div data-filters>
-      <div class="nums"><button type="button" class="pick on" data-kind="all" data-value="all"><b>17</b>全部</button></div>
-      <div class="level">
-        <h3>按区域</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="region" data-value="国内"><b>8</b>国内</button><button type="button" class="pick" data-kind="region" data-value="国外"><b>9</b>国外</button></div>
-      </div>
-      <div class="level">
-        <h3>按分类</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="category" data-value="其他"><b>3</b>其他</button><button type="button" class="pick" data-kind="category" data-value="建站与电商"><b>3</b>建站与电商</button><button type="button" class="pick" data-kind="category" data-value="软件开发"><b>3</b>软件开发</button><button type="button" class="pick" data-kind="category" data-value="社媒与运营"><b>2</b>社媒与运营</button><button type="button" class="pick" data-kind="category" data-value="短视频与剪辑"><b>2</b>短视频与剪辑</button><button type="button" class="pick" data-kind="category" data-value="写作翻译与内容"><b>2</b>写作翻译与内容</button><button type="button" class="pick" data-kind="category" data-value="招聘合伙与零工"><b>1</b>招聘合伙与零工</button><button type="button" class="pick" data-kind="category" data-value="设计与图纸"><b>1</b>设计与图纸</button></div>
-      </div>
-      <div class="level">
-        <h3>按来源</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="site" data-value="PeoplePerHour"><b>8</b>PeoplePerHour</button><button type="button" class="pick" data-kind="site" data-value="YesPMP"><b>4</b>YesPMP</button><button type="button" class="pick" data-kind="site" data-value="电鸭社区"><b>3</b>电鸭社区</button><button type="button" class="pick" data-kind="site" data-value="软件项目交易网"><b>1</b>软件项目交易网</button><button type="button" class="pick" data-kind="site" data-value="Remote OK"><b>1</b>Remote OK</button></div>
+    <div class="region-tags" data-filters>
+      <div class="all-tag"><button type="button" class="pick on" data-value="all"><b>16</b><span>全部</span></button></div>
+      <div class="sub-tags">
+        <button type="button" class="pick" data-value="国内"><b>7</b><span>国内</span></button>
+        <button type="button" class="pick" data-value="国外"><b>9</b><span>国外</span></button>
       </div>
     </div>
     
@@ -115,7 +116,7 @@
       <h3>品牌视觉/社媒推广</h3>
       
       <p class="meta">国内　YesPMP　社媒与运营　发布 2026-12-25　预算 可议价</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>一、项目简介 寻找品牌视觉/社媒内容合作团队，我司有一款护肤品品牌需要推广，审美好、懂欧洲护肤及生活方式品牌的视觉公司、创意工作室或独立制作团队，安徽安庆市本地的优先考虑。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -124,17 +125,8 @@
       <h3>ZB雕刻白膜+SP材质贴图</h3>
       
       <p class="meta">国内　YesPMP　其他　发布 2026-12-25　预算 可议价</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>一、项目简介 ZB雕刻白膜+SP材质贴图，找有相关经验的个人技术合作，工期三天左右。</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="设计与图纸" data-site="YesPMP" href="https://www.yespmp.com/project/other/39074.html" target="_blank" rel="noreferrer">
-      <h3>某学校幕墙BIM深化项目</h3>
-      
-      <p class="meta">国内　YesPMP　设计与图纸　发布 2026-12-25　预算 可议价</p>
-      <p class="label">项目详情</p>
-      <p>一、项目简介 项目类型】：某学校幕墙BIM深化项目 【专业类型】：幕墙 【项目体量】：约5万平左右 【所需软件】：Revit2020 【项目周期】：\ 【项目地址】：天津 【项目预算】：无，自行报价 【任务要求】： 1.根据设计图纸完成幕墙建模，模型精度LOD500 2.模型建模构件包含：预埋件与转接件、立柱横梁龙骨、外挂石材、开启扇、防火封堵、保温岩棉、防水披水、变形缝、擦窗机轨道与维护设施等，模型建模精度均需建到 可算量、可安装” 的深度 3.专业协同碰撞检查：主体各专业与幕墙模型碰撞碰撞检查与净空检查，出碰撞报告并闭环整改；关注埋件位置偏差、龙骨与结构梁冲突等。 4.图模一致，按照最新图纸持续更新维护模型； 5.月底前需要1人</p>
       <span class="go">打开原帖</span>
     </a>
     
@@ -142,7 +134,7 @@
       <h3>数据导入</h3>
       
       <p class="meta">国内　软件项目交易网　其他　发布 2026-12-25　预算 1千~5千</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>项目内容描述 使用**********把一批xml文件中的一部分数据导入到指定的sql数据库表中或者使用**********查询符合条件的节点的其他信息。需要提供完整代码，要求时间在两天之内。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -151,7 +143,7 @@
       <h3>为Elbwerk客户录制视频</h3>
       <p class="orig">原文标题：Video production for Elbwerk customer onboarding</p>
       <p class="meta">国外　PeoplePerHour　其他　发布 2026-12-25　预算 450 EUR</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>Elbwerk需要为新的商业客户提供短短的90秒登机视频. 视频应解释我们的客户服务工作流程,显示受欢迎的步骤,并以友好的行动呼吁结束。 我们将提供剧本和品牌颜色。 可交付性:经1次编辑的1080p MP4+标题.</p>
       <span class="go">打开原帖</span>
     </a>
@@ -160,7 +152,7 @@
       <h3>智能AI 太阳能冷储存以减少社区食物浪费</h3>
       <p class="orig">原文标题：Smart AI Solar Cold Storage to Reduce Food Waste in Communities</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-25　预算 2656 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我要找一位创新的AI开发者、可再生能源工程师和全存储软件开发者,以帮助创建一个新技术平台,应对两大全球性挑战:浪费的可再生能源和食物腐烂。 ** 项目概念:太阳冷藏情报系统** 目标是建立一个智能系统,利用人工智能、天气预报和可再生能源管理,为小农、渔民、食品供应商和当地企业提供负担得起的、可持续的冷藏服务。 许多小生产者挣扎于昂贵的电力、不可靠的冷却设施以及食品的腐烂。 与此同时,可再生能源生产可全天波动。 我想探索一种把这些问题联系起来的更聪明的方法。 ** 拟议制度应如何运作:** 1. AI太阳能预测:利用天气预报和太阳能发电数据预测可用的太阳能。 2. 智能冷却管理:自动建议太阳能冷藏设施的最佳运行期。 3. 智能食品保护:根据储存产品的数量、储存要求和破坏风险,优先安排储存产品。 4. 共享储存预订:允许农民、渔民和小企业通过移动应用程序或网站保留可用的冷藏空间。 5. 能源优化:在维持安全储存温度的同时,计算何时使用太阳能、储存的能源或电网。 6. 实时监测:显示温度、能源供应、储存能力和系统警报。 7. 大赦国际建议:提供切实可行的建议,减少电力成本、粮食浪费和碳排放。 ** 我需要的:** - 一个专业的网上管理平台</p>
       <span class="go">打开原帖</span>
     </a>
@@ -169,7 +161,7 @@
       <h3>Full-Stack电子商务网站开发</h3>
       <p class="orig">原文标题：Full-Stack E-commerce Website Development</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-25　预算 2000 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们寻找一个有经验的全存储开发商,用Next.js,React,TypeScript,Tailwind CSS,PostgreSQL,和Supabase来建设现代化的,响应性的电子商务平台. 网站应当包括产品搜索,购物车,结账,以及安全的客户注册和登录. 创建一个管理产品、订单和用户的管理员仪表板,其中包含基于角色的存取以及每日和每月销售图。 交付完整的源代码,数据库集成,一个经过测试的功能平台,以及部署文件. 请概述相关经验、时间表和定价投标。 长期合作是可能的。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -178,7 +170,7 @@
       <h3>Android App Tester 需要 - 不需要经验</h3>
       <p class="orig">原文标题：Android App Tester Needed – No Experience Required</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-25　预算 1000 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们正在寻找Android用户测试一个移动应用程序,提供清晰,诚实的反馈. 不需要之前的测试经验;欢迎任何携带Android手机的人. 安装该应用程序,探索其特性,并检查所有东西是否如预期的那样有效. 在简洁的注释中报告任何错误,崩溃,性能问题,或混淆屏幕,在有帮助的地方添加截图. 您的观察将帮助我们提高应用程序的可用性、可靠性和总体用户经验。 请仔细测试应用程序,并描述你遇到的任何问题,包括复制所需的步骤.</p>
       <span class="go">打开原帖</span>
     </a>
@@ -187,7 +179,7 @@
       <h3>高级设计师</h3>
       <p class="orig">原文标题：LEVEL DESIGNER</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-25　预算 99 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>哈罗 我们想在Enord公司雇用一名自由职业者,协助我们开展一个即将开展的VR独立项目。 我们想知道您的可用性,估计报价,以及下列要求的时间表: 项目要求: 使用不真实引擎创建5×5公里环境. 专门为Meta Quest 3 (Standone VR)开发. 水平人口与环境设计. 环境优化,确保Meta Quest 3. 视需要创造新的环境要素和资产。 可选/额外范围:物质创造和应用。 照明设置与优化. 请详细介绍如下: 您可以接手这个项目。 主要工作范围的估计价格。 可选材料和照明工程分别定价. 估计项目完成时间表。 相关的组合实例,特别是非真实引擎环境和VR项目. 1. 我们有5种环境:城市、半城市、沙漠、山区和丛林2。 我们已经有了现有的地图。 3. 总体地图可以同时使用,需要完全人手,但需要互动的地点需要适当人手和设计。 4. 我们拥有所有资产和模式。 我们可以按照要求创造新的。 5. 主要资产 - 除主要资产外,质量高,多元性低. 6. 最低定向FPS:72 7. 非真实发动机:5.5.4 8. 是的,我们可以提供一个现有的非真实引擎项目,用于集成和性能测试 9. 多人(NO),互动(YES),AI(Enemy) 10. 1月5号 我们期待着听到你的声音,希望大家共同努力。 致以最崇高的敬意,Enord Enord私人有限公司</p>
       <span class="go">打开原帖</span>
     </a>
@@ -196,7 +188,7 @@
       <h3>在YouTube、TikTok、IG &amp; FB上推广SEO应用的美国/英国创造者</h3>
       <p class="orig">原文标题：US/UK creator to promote SEO app on YouTube, TikTok, IG &amp; FB</p>
       <p class="meta">国外　PeoplePerHour　短视频与剪辑　发布 2026-12-25　预算 120 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我寻找一个位于美国或英国的创作者, 制作并发布短视频, 关于APP CrawlHunt 审核一个SEO和AI搜索能见度的网站, 与AI一起起草修正, 并应用你所批准的。 有一项免费计划,不需要信用卡。 (原始内容存档于2019-09-29). Integreements to Feature Shopify, WordPress, Magento, Framer, Chrome扩展, ChatGPT和克劳德. 我们想了解美国和英国的店主、小企业、销售商、自由职业者和机构。 我需要的(FIRST PROJECT) - 2 原始的垂直视频,每集30-60秒,您在相机上加上应用程序的屏幕录音 - 1 个介绍CrawlHunt的视频和3个显示不同整合的视频 - 在您自己的YouTube Shorts,Instagram Reels,TikTok和Facebook上发布的每集视频 - 在拍摄前发送供批准的脚本或大纲 - 每集视频1轮修改 - 在字幕,生物或描述中链接 CrawlHunt, 平台允许 - 浏览,接触和链接 在发布后14天上点击 - 允许我们将视频在自己的频道上重新发布,我将提供应用访问,品牌资产,关键谈话点和跟踪链接. 要求 -- -- 总部设在美国或联合王国,主要有美国和/或联合王国的听众 -- -- 与真正的追随者(没有买到的追随者或参与者)进行活跃的账户 -- -- 清楚、自然的摄影机英语 -- -- 与SaaS、电子商务、营销或技术内容有关的经验 -- -- 按照公平贸易委员会(美国)或美国航天局/美国航天局(联合王国)的规则,在每个职位上明确披露付费伙伴关系,以便适用,请第1节。 你的国家和你的四个账户的链接,跟随者数2。 观众位置数据截图 3. 2-3例赞助或产品视频,结果4. 5以上工程的固定价. 一个VI</p>
       <span class="go">打开原帖</span>
     </a>
@@ -205,7 +197,7 @@
       <h3>每季度向高研委提交基本增值税</h3>
       <p class="orig">原文标题：Basic VAT submissions on a quarterly basis to HMRC</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-25　预算 130 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>嗨,我在找一个自由职业者,帮助每季度向总部合同委员会提交一次基本的增值税。 每个季度只有3-4张发票, 我将准备所有与发票有关的计算,并在季度结束时分享,供审查和提交。 我希望此人能够开始接受和支持所有4个季度的增值税申请。 我期望与此人长期合作,只要此人是专业的、可信赖的和按时工作。 如果你能够帮助完成这一小任务,请告诉我。 我期待着听到你的消息。 谢谢</p>
       <span class="go">打开原帖</span>
     </a>
@@ -214,15 +206,24 @@
       <h3>处理文件所需的数据条目专家</h3>
       <p class="orig">原文标题：Data Entry Specialists Needed for Document Processing</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-25　预算 1000 EUR</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们正在寻找熟练、可靠和注重细节的数据输入专家,协助完成数据输入和文件管理任务。 成功的申请人将负责输入、更新、组织和维持数字数据库、电子表格和在线系统中的准确信息。 责任:将数据准确输入电子表格、数据库和在线平台。 组织和维护数字记录和文件。 •⁠ 校对:Soup QQ 将 PDF 文件的信息和扫描文件转换为可编辑格式. 确保所提交的所有信息准确无误,组织得当。 处理敏感信息时保密。 要求:                                                                                                                                                                                好打字速度和对细节的高度关注。 与微软Excel, Word, 和Google Sheets的Familiality. · 组织能力和时间管理技能。 * 独立工作并遵守最后期限的能力。 项目期望:申请人应能够表现出准确性、专业性和承诺,在商定的时限内完成高质量的工作。 鼓励感兴趣的候选人提交一份提案,概述其相关经验、技能、可用性和估计完成时间。</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区" href="https://eleduck.com/posts/VvfkWK" target="_blank" rel="noreferrer">
+      <h3>远程兼职｜FANOW 招 AI 产品海外社媒运营助理｜40 元/小时，周结</h3>
+      
+      <p class="meta">国内　电鸭社区　短视频与剪辑　发布 2026-12-25　预算 40 元/小时</p>
+      <p class="label">工作内容</p>
+      <p>FANOW 是一款 AI 图文和短视频创作工具。我们在招 1 位长期兼职，负责 X、TikTok、小红书和抖音的日常发布。<br><br>远程协作与报酬<br><br>每周约 4–5 小时，时段自主安排，支持集中排期，无需全天在线。40 元/小时，周结，每周保底 160 元。超出 4 小时按同一时薪另计。<br><br>工作内容<br><br>核对 平台生成的图文和视频，检查封面、图序和发布时区，在各平台排期。团队提供账号和成稿，无需写稿或剪辑，不考核涨粉。<br><br>运营实践与产品改进<br><br>独立安排多平台发布、判断哪些步骤适合交给 AI、把反复出现的问题转化为产品建议，都是今后运营海外账号或参与 AI 产品运营时可以沿用的方法。<br><br>申请方式<br><br>熟悉至少一个平台的发布后台，能看懂基础英文提示，可合作 3 个月以上优先。请简述每周可用时段、一次使用 AI 的经历，以及一个常看的海外平台</p>
       <span class="go">打开原帖</span>
     </a>
     
     </section>
     <section data-list data-count-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/yytg/39077.html" target="_blank" rel="noreferrer">品牌视觉/社媒推广</a></td><td>国内 YesPMP</td><td>社媒与运营</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="招聘合伙与零工" data-category="招聘合伙与零工" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39076.html" target="_blank" rel="noreferrer">百度游戏视频数据采集兼职</a></td><td>国内 YesPMP</td><td>招聘合伙与零工</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39075.html" target="_blank" rel="noreferrer">ZB雕刻白膜+SP材质贴图</a></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="设计与图纸" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39074.html" target="_blank" rel="noreferrer">某学校幕墙BIM深化项目</a></td><td>国内 YesPMP</td><td>设计与图纸</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="软件项目交易网"><td><a href="https://www.sxsoft.com/project/show/97731" target="_blank" rel="noreferrer">数据导入</a></td><td>国内 软件项目交易网</td><td>其他</td><td>1千~5千</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/video-photography/videography/video-production-for-elbwerk-customer-onboarding-4535854" target="_blank" rel="noreferrer">为Elbwerk客户录制视频</a></td><td>国外 PeoplePerHour</td><td>其他</td><td>450 EUR</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/smart-ai-solar-cold-storage-to-reduce-food-waste-in-communit-4535857" target="_blank" rel="noreferrer">智能AI 太阳能冷储存以减少社区食物浪费</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>2656 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/full-stack-e-commerce-website-development-4535828" target="_blank" rel="noreferrer">Full-Stack电子商务网站开发</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>2000 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/software-testing/android-app-tester-needed-no-experience-required-4535871" target="_blank" rel="noreferrer">Android App Tester 需要 - 不需要经验</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>1000 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/game-development/level-designer-4535835" target="_blank" rel="noreferrer">高级设计师</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>99 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/ugc-videos/us-uk-creator-to-promote-seo-app-on-youtube-tiktok-ig-fb-4535838" target="_blank" rel="noreferrer">在YouTube、TikTok、IG &amp; FB上推广SEO应用的美国/英国创造者</a></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>120 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/finance-accounting/basic-vat-submissions-on-a-quarterly-basis-to-hmrc-4535824" target="_blank" rel="noreferrer">每季度向高研委提交基本增值税</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>130 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/administration-assistance/data-entry-specialists-needed-for-document-processing-4535829" target="_blank" rel="noreferrer">处理文件所需的数据条目专家</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>1000 EUR</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="Remote OK"><td><a href="https://remoteOK.com/remote-jobs/remote-senior-product-strategist-freelance-mat-leave-current-1139523" target="_blank" rel="noreferrer">高级产品战略师(自由)</a></td><td>国外 Remote OK</td><td>软件开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/VvfkWK" target="_blank" rel="noreferrer">远程兼职｜FANOW 招 AI 产品海外社媒运营助理｜40 元/小时，周结</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>40 元/小时</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/74f1a8" target="_blank" rel="noreferrer">招募｜助听产品销售合伙人（线上兼职 / 远程，国内 + 海外均可，无底薪，差价提成）</a></td><td>国内 电鸭社区</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/5BfxQz" target="_blank" rel="noreferrer">AI安全运营助理-深圳现场一次面试</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
+      <table><tr><th>标题与工作内容</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/yytg/39077.html" target="_blank" rel="noreferrer">品牌视觉/社媒推广</a><p class="work">一、项目简介 寻找品牌视觉/社媒内容合作团队，我司有一款护肤品品牌需要推广，审美好、懂欧洲护肤及生活方式品牌的视觉公司、创意工作室或独立制作团队，安徽安庆市本地的优先考虑。</p></td><td>国内 YesPMP</td><td>社媒与运营</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="招聘合伙与零工" data-category="招聘合伙与零工" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39076.html" target="_blank" rel="noreferrer">百度游戏视频数据采集兼职</a><p class="work">一、项目简介 百度游戏视频数据采集招人： 1.兼职 ，每天三小时，一周不低于五天。 2.涉及游戏范围：包括但不限于《异环》《绝区零》《明日方舟：终末地》《洛克王国：世界》《三角洲行动》《无畏契约》《英雄联盟》《原神》等。 3.结算方式：成品每小时三十块，多录多结，月付款。 4.项目周期：一年以上。 5.内容：按各游戏规则玩游戏，用指定软件录制视频，模拟边玩边讲解，教Ai学习玩游戏的场景。要有耐心，讲解过程中录制软件会生成字幕，玩家表述不清时，个别字幕生成不准确，需要手动修改</p></td><td>国内 YesPMP</td><td>招聘合伙与零工</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39075.html" target="_blank" rel="noreferrer">ZB雕刻白膜+SP材质贴图</a><p class="work">一、项目简介 ZB雕刻白膜+SP材质贴图，找有相关经验的个人技术合作，工期三天左右。</p></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="软件项目交易网"><td><a href="https://www.sxsoft.com/project/show/97731" target="_blank" rel="noreferrer">数据导入</a><p class="work">项目内容描述 使用**********把一批xml文件中的一部分数据导入到指定的sql数据库表中或者使用**********查询符合条件的节点的其他信息。需要提供完整代码，要求时间在两天之内。</p></td><td>国内 软件项目交易网</td><td>其他</td><td>1千~5千</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/video-photography/videography/video-production-for-elbwerk-customer-onboarding-4535854" target="_blank" rel="noreferrer">为Elbwerk客户录制视频</a><p class="work">Elbwerk需要为新的商业客户提供短短的90秒登机视频. 视频应解释我们的客户服务工作流程,显示受欢迎的步骤,并以友好的行动呼吁结束。 我们将提供剧本和品牌颜色。 可交付性:经1次编辑的1080p MP4+标题.</p></td><td>国外 PeoplePerHour</td><td>其他</td><td>450 EUR</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/smart-ai-solar-cold-storage-to-reduce-food-waste-in-communit-4535857" target="_blank" rel="noreferrer">智能AI 太阳能冷储存以减少社区食物浪费</a><p class="work">我要找一位创新的AI开发者、可再生能源工程师和全存储软件开发者,以帮助创建一个新技术平台,应对两大全球性挑战:浪费的可再生能源和食物腐烂。 ** 项目概念:太阳冷藏情报系统** 目标是建立一个智能系统,利用人工智能、天气预报和可再生能源管理,为小农、渔民、食品供应商和当地企业提供负担得起的、可持续的冷藏服务。 许多小生产者挣扎于昂贵的电力、不可靠的冷却设施以及食品的腐烂。 与此同时,可再生能源生产可全天波动。 我想探索一种把这些问题联系起来的更聪明的方法。 ** 拟议制度应如何运作:** 1. AI太阳能预测:利用天气预报和太阳能发电数据预测可用的太阳能。 2. 智能冷却管理:自动建议太阳能冷藏设施的最佳运行期。 3. 智能食品保护:根据储存产品的数量、储存要求和破坏风险,优先安排储存产品。 4. 共享储存预订:允许农民、渔民和小企业通过移动应用程序或网站保留可用的冷藏空间。 5. 能源优化:在维持安全储存温度的同时,计算何时使用太阳能、储存的能源或电网。 6. 实时监测:显示温度、能源供应、储存能力和系统警报。 7. 大赦国际建议:提供切实可行的建议,减少电力成本、粮食浪费和碳排放。 ** 我需要的:** - 一个专业的网上管理平台</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>2656 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/full-stack-e-commerce-website-development-4535828" target="_blank" rel="noreferrer">Full-Stack电子商务网站开发</a><p class="work">我们寻找一个有经验的全存储开发商,用Next.js,React,TypeScript,Tailwind CSS,PostgreSQL,和Supabase来建设现代化的,响应性的电子商务平台. 网站应当包括产品搜索,购物车,结账,以及安全的客户注册和登录. 创建一个管理产品、订单和用户的管理员仪表板,其中包含基于角色的存取以及每日和每月销售图。 交付完整的源代码,数据库集成,一个经过测试的功能平台,以及部署文件. 请概述相关经验、时间表和定价投标。 长期合作是可能的。</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>2000 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/software-testing/android-app-tester-needed-no-experience-required-4535871" target="_blank" rel="noreferrer">Android App Tester 需要 - 不需要经验</a><p class="work">我们正在寻找Android用户测试一个移动应用程序,提供清晰,诚实的反馈. 不需要之前的测试经验;欢迎任何携带Android手机的人. 安装该应用程序,探索其特性,并检查所有东西是否如预期的那样有效. 在简洁的注释中报告任何错误,崩溃,性能问题,或混淆屏幕,在有帮助的地方添加截图. 您的观察将帮助我们提高应用程序的可用性、可靠性和总体用户经验。 请仔细测试应用程序,并描述你遇到的任何问题,包括复制所需的步骤.</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>1000 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/game-development/level-designer-4535835" target="_blank" rel="noreferrer">高级设计师</a><p class="work">哈罗 我们想在Enord公司雇用一名自由职业者,协助我们开展一个即将开展的VR独立项目。 我们想知道您的可用性,估计报价,以及下列要求的时间表: 项目要求: 使用不真实引擎创建5×5公里环境. 专门为Meta Quest 3 (Standone VR)开发. 水平人口与环境设计. 环境优化,确保Meta Quest 3. 视需要创造新的环境要素和资产。 可选/额外范围:物质创造和应用。 照明设置与优化. 请详细介绍如下: 您可以接手这个项目。 主要工作范围的估计价格。 可选材料和照明工程分别定价. 估计项目完成时间表。 相关的组合实例,特别是非真实引擎环境和VR项目. 1. 我们有5种环境:城市、半城市、沙漠、山区和丛林2。 我们已经有了现有的地图。 3. 总体地图可以同时使用,需要完全人手,但需要互动的地点需要适当人手和设计。 4. 我们拥有所有资产和模式。 我们可以按照要求创造新的。 5. 主要资产 - 除主要资产外,质量高,多元性低. 6. 最低定向FPS:72 7. 非真实发动机:5.5.4 8. 是的,我们可以提供一个现有的非真实引擎项目,用于集成和性能测试 9. 多人(NO),互动(YES),AI(Enemy) 10. 1月5号 我们期待着听到你的声音,希望大家共同努力。 致以最崇高的敬意,Enord Enord私人有限公司</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>99 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/ugc-videos/us-uk-creator-to-promote-seo-app-on-youtube-tiktok-ig-fb-4535838" target="_blank" rel="noreferrer">在YouTube、TikTok、IG &amp; FB上推广SEO应用的美国/英国创造者</a><p class="work">我寻找一个位于美国或英国的创作者, 制作并发布短视频, 关于APP CrawlHunt 审核一个SEO和AI搜索能见度的网站, 与AI一起起草修正, 并应用你所批准的。 有一项免费计划,不需要信用卡。 (原始内容存档于2019-09-29). Integreements to Feature Shopify, WordPress, Magento, Framer, Chrome扩展, ChatGPT和克劳德. 我们想了解美国和英国的店主、小企业、销售商、自由职业者和机构。 我需要的(FIRST PROJECT) - 2 原始的垂直视频,每集30-60秒,您在相机上加上应用程序的屏幕录音 - 1 个介绍CrawlHunt的视频和3个显示不同整合的视频 - 在您自己的YouTube Shorts,Instagram Reels,TikTok和Facebook上发布的每集视频 - 在拍摄前发送供批准的脚本或大纲 - 每集视频1轮修改 - 在字幕,生物或描述中链接 CrawlHunt, 平台允许 - 浏览,接触和链接 在发布后14天上点击 - 允许我们将视频在自己的频道上重新发布,我将提供应用访问,品牌资产,关键谈话点和跟踪链接. 要求 -- -- 总部设在美国或联合王国,主要有美国和/或联合王国的听众 -- -- 与真正的追随者(没有买到的追随者或参与者)进行活跃的账户 -- -- 清楚、自然的摄影机英语 -- -- 与SaaS、电子商务、营销或技术内容有关的经验 -- -- 按照公平贸易委员会(美国)或美国航天局/美国航天局(联合王国)的规则,在每个职位上明确披露付费伙伴关系,以便适用,请第1节。 你的国家和你的四个账户的链接,跟随者数2。 观众位置数据截图 3. 2-3例赞助或产品视频,结果4. 5以上工程的固定价. 一个VI</p></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>120 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/finance-accounting/basic-vat-submissions-on-a-quarterly-basis-to-hmrc-4535824" target="_blank" rel="noreferrer">每季度向高研委提交基本增值税</a><p class="work">嗨,我在找一个自由职业者,帮助每季度向总部合同委员会提交一次基本的增值税。 每个季度只有3-4张发票, 我将准备所有与发票有关的计算,并在季度结束时分享,供审查和提交。 我希望此人能够开始接受和支持所有4个季度的增值税申请。 我期望与此人长期合作,只要此人是专业的、可信赖的和按时工作。 如果你能够帮助完成这一小任务,请告诉我。 我期待着听到你的消息。 谢谢</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>130 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/administration-assistance/data-entry-specialists-needed-for-document-processing-4535829" target="_blank" rel="noreferrer">处理文件所需的数据条目专家</a><p class="work">我们正在寻找熟练、可靠和注重细节的数据输入专家,协助完成数据输入和文件管理任务。 成功的申请人将负责输入、更新、组织和维持数字数据库、电子表格和在线系统中的准确信息。 责任:将数据准确输入电子表格、数据库和在线平台。 组织和维护数字记录和文件。 •⁠ 校对:Soup QQ 将 PDF 文件的信息和扫描文件转换为可编辑格式. 确保所提交的所有信息准确无误,组织得当。 处理敏感信息时保密。 要求:                                                                                                                                                                                好打字速度和对细节的高度关注。 与微软Excel, Word, 和Google Sheets的Familiality. · 组织能力和时间管理技能。 * 独立工作并遵守最后期限的能力。 项目期望:申请人应能够表现出准确性、专业性和承诺,在商定的时限内完成高质量的工作。 鼓励感兴趣的候选人提交一份提案,概述其相关经验、技能、可用性和估计完成时间。</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>1000 EUR</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="Remote OK"><td><a href="https://remoteOK.com/remote-jobs/remote-senior-product-strategist-freelance-mat-leave-current-1139523" target="_blank" rel="noreferrer">高级产品战略师(自由)</a><p class="work">正在寻找一位高级产品战略员, 制定数字产品战略, 与产品设计师,生产者,技术领头者密切合作,你将帮助确定和执行我们客户的战略愿景. 我们正在寻找一位好奇,合作,实事求是的战略家,他能够独立地制定可操作的建议,拥有战略可达到的目标,并自信地与客户和内部团队沟通. 领导与客户业务目标和用户需求一致的数字产品战略的制定和实施. 开展品牌,受众,市场,竞争研究,发现洞察力和机遇. 制定初级研究计划,开展研究,并将研究结果转化为可采取行动的建议。 牵头举办战略讲习班、集思广益和客户介绍会。 与设计、生产和技术小组合作,确保产品开发和执行过程中的战略协调。 与战略领导层合作,制定面向客户的主要战略交付品。 支持新的商业机会和战略投注。 在产品管理、产品战略或数字战略方面你需要的经验,最好是在机构环境中。 证明的经验有助于成功开发数字产品。 强有力的研究、分析和创造性解决问题的技能。 制定战略建议和面向客户的交付成果的经验。 良好的沟通、讲故事和展示技巧,有信心让高级客户利益攸关方参与。 独立管理战略工作流程和跨盘协作的能力</p></td><td>国外 Remote OK</td><td>软件开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/VvfkWK" target="_blank" rel="noreferrer">远程兼职｜FANOW 招 AI 产品海外社媒运营助理｜40 元/小时，周结</a><p class="work">FANOW 是一款 AI 图文和短视频创作工具。我们在招 1 位长期兼职，负责 X、TikTok、小红书和抖音的日常发布。<br><br>远程协作与报酬<br><br>每周约 4–5 小时，时段自主安排，支持集中排期，无需全天在线。40 元/小时，周结，每周保底 160 元。超出 4 小时按同一时薪另计。<br><br>工作内容<br><br>核对 平台生成的图文和视频，检查封面、图序和发布时区，在各平台排期。团队提供账号和成稿，无需写稿或剪辑，不考核涨粉。<br><br>运营实践与产品改进<br><br>独立安排多平台发布、判断哪些步骤适合交给 AI、把反复出现的问题转化为产品建议，都是今后运营海外账号或参与 AI 产品运营时可以沿用的方法。<br><br>申请方式<br><br>熟悉至少一个平台的发布后台，能看懂基础英文提示，可合作 3 个月以上优先。请简述每周可用时段、一次使用 AI 的经历，以及一个常看的海外平台</p></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>40 元/小时</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/74f1a8" target="_blank" rel="noreferrer">招募｜助听产品销售合伙人（线上兼职 / 远程，国内 + 海外均可，无底薪，差价提成）</a><p class="work">工作方式：线上兼职、远程，时间自由，不用坐班 领域：跨境电商 / 健康辅具 / 销售 BD 招聘类型：合伙分成<br><br>业务简介<br>----<br>我们有助听类产品货源，支持国内销售 + 海外外销。 你负责获客、对接客户、促成成交；我方稳定供货、配合交付，按**实际产品差价结算提成**，无底薪，多成交多得，透明结算。<br><br>&gt; 提示：相关产品销售须遵守国内医疗器械、跨境目标国法规，资质合规边界双方提前沟通确认。<br><br>你要做的<br>----<br>1. 自主开发客户：国内线上渠道、养老机构、听力相关社群、跨境平台、海外私域等；<br>2. 对接客户需求，介绍产品、跟进咨询、促成订单；<br>3. 订单确认后同步给我方，由我方安排货源、发货交付；<br>4. 做好基础客户沟通，配合售后对接。<br><br>合作报酬<br>----<br>* 无底薪，纯分成模式：按订单实际差价结算提成；<br>* 结算周期、比例，双方沟通后确定；<br>* 没有固定任务量，适合想自主安排时间、自带流量 / 客户资源的伙伴。<br><br>希望你具备<br>-----<br>1. 自驱，擅长线上获客、商务沟通；<br>2. 有助听器、听力辅具、养老、跨境电商、外贸销售经验优先；<br>3. 懂英文、熟悉海外平台（亚马逊、独立站、社媒等）是加分项；<br>4. 诚信靠谱，重视合规，不夸大产品功效；<br>5. 无强制经验门槛，愿意学习听力产品知识也可以聊聊。<br><br>我们可以提供<br>------<br>* 稳定货源，国内 + 海外供货方案；<br>* 产品资料、基础参数、报价表；<br>* 配合订单发货、交付、基础合规说明；<br>* 长期合伙，跑通后可以持续放大。<br><br>申请方式<br>----<br>电鸭私信联系我，简单说明：<br>1. 过往销售 / 获客相关经历；<br>2. 手上可用渠道（国内 / 海外）；<br>3. 期望的合作方式。</p></td><td>国内 电鸭社区</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/5BfxQz" target="_blank" rel="noreferrer">AI安全运营助理-深圳现场一次面试</a><p class="work">【急招 | 远程全职】AI网络安全科技公司｜运营助理<br> 关于我们： 面向全球企业级市场的 AI 网络安全公司（主打 AI 安全），业务覆盖欧美及亚太 B2B 市场。 <br>工作方式：纯远程居家办公（Full-time Remote） 需要一次深圳现场面试<br> 福利保障：缴纳深圳五险一金 <br>核心要求： 接受欧美时区工作时间 英语母语水平<br> 投递方式： 邮箱发送简历，注明【薪资+ 可到岗时间】<br>岗位职责<br>1. 配合各大区销售（含海外业务），做销售侧运营支持，协助完成销售目标<br>2. 中英双语销售资料、方案、报价、合同初稿整理、校对、归档<br>3. 线索、客户、订单台账维护，数据统计、报表输出，同步大区进度<br>4. 对接海外客户/海外销售，英文信息同步、会议纪要整理、事项跟进闭环<br>5. 整理AI安全产品相关素材、FAQ，协助销售输出英文物料<br>6. 领导安排的其他销售配套运营、协同支持工作<br>任职要求<br>1. 英语母语水平（听说读写无障碍商务沟通），海外留学背景优先<br>2. 具备AI基础认知，了解大模型、AI安全相关概念优先<br>3. 熟练Excel，独立做台账、数据统计；熟练Word、PPT<br>4. 接受纯远程办公，能配合海外时区熬夜工作，时间观念强<br>5. 细心稳重，执行力强，可以同时对接多个大区，沟通顺畅，抗压能力好<br>6. 有商务助理、销售运营、海外支持类经验优先，接受应届生</p></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
     </section>
     </main>
   <script>
@@ -240,17 +241,14 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = { kind: "all", value: "all" };
+      var selected = "all";
       function match(el) {
-        if (selected.kind === "all") return true;
-        if (selected.kind === "region") return el.dataset.region === selected.value;
-        if (selected.kind === "category") return el.dataset.category === selected.value;
-        if (selected.kind === "site") return el.dataset.site === selected.value;
-        return true;
+        if (selected === "all") return true;
+        return el.dataset.region === selected;
       }
       function paint() {
         root.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.kind === selected.kind && node.dataset.value === selected.value);
+          node.classList.toggle("on", node.dataset.value === selected);
         });
       }
       function apply() {
@@ -277,11 +275,7 @@
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
         if (!button) return;
-        if (button.dataset.kind === selected.kind && button.dataset.value === selected.value && selected.value !== "all") {
-          selected = { kind: "all", value: "all" };
-        } else {
-          selected = { kind: button.dataset.kind, value: button.dataset.value };
-        }
+        selected = button.dataset.value || "all";
         apply();
       });
       apply();

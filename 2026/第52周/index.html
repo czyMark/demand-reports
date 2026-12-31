@@ -44,17 +44,25 @@
     .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
-    .level { margin-bottom: 14px; }
-    .level h3 { display: flex; align-items: center; gap: 8px; }
-    .level h3 i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
-    .nums { display: flex; flex-wrap: wrap; gap: 8px; }
-    button.pick { appearance: none; display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; color: inherit; font: inherit; }
-    button.pick b { font-size: 15px; }
+    .region-tags { display: grid; gap: 12px; }
+    .region-tags .all-tag { display: grid; }
+    .region-tags .sub-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    button.pick { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; cursor: pointer; color: inherit; font: inherit; font-size: 24px; }
+    button.pick b { font-size: 32px; line-height: 1; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+    th:nth-child(1), td:nth-child(1) { width: 58%; }
+    th:nth-child(2), td:nth-child(2) { width: 16%; }
+    th:nth-child(3), td:nth-child(3) { width: 14%; }
+    th:nth-child(4), td:nth-child(4) { width: 12%; }
+    table.history th:nth-child(1), table.history td:nth-child(1) { width: 24%; }
+    table.history th:nth-child(2), table.history td:nth-child(2) { width: 36%; }
+    table.history th:nth-child(3), table.history td:nth-child(3) { width: 16%; }
+    table.history th:nth-child(4), table.history td:nth-child(4) { width: 24%; }
+    table.history a { color: var(--teal); }
     a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
     a.card:hover { border-color: var(--teal); }
     a.card h3 { margin: 0 0 6px; color: var(--teal); }
@@ -62,6 +70,7 @@
     .label { color: var(--teal); font-size: 13px; font-weight: bold; }
     section p { margin: 0 0 10px; line-height: 1.75; }
     a.card p { margin: 0 0 8px; line-height: 1.7; }
+    td .work, .work { margin: 8px 0 0; line-height: 1.75; color: var(--ink); }
     .go { color: var(--teal-2); font-size: 13px; }
     .pending { color: #8a5a00; }
     .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
@@ -80,7 +89,7 @@
   <header>
     <div>
       <h1>互联网热门需求</h1>
-      <p>2026年第52周　2026-12-21 至 2026-12-27　本周总结　扫描 2026-12-31 17:45:38</p>
+      <p>2026年第52周　2026-12-21 至 2026-12-27　本周总结　扫描 2026-12-31 18:21:18</p>
     </div>
     <nav>
       <a href="../../index.html">全部周次</a>
@@ -95,8 +104,8 @@
     </div>
     
     <div class="kpis">
-      <div><b>104</b><span>本周已采集</span></div>
-      <div><b>40</b><span>国内</span></div>
+      <div><b>103</b><span>本周已采集</span></div>
+      <div><b>39</b><span>国内</span></div>
       <div><b>64</b><span>国外</span></div>
       <div><b>-</b><span>上周</span></div>
     </div>
@@ -105,11 +114,11 @@
     <div class="board-grid">
       <section>
         <h2>当前采集到的需求方向</h2>
-        <div class="bars"><div class="bar-row"><span>软件开发</span><div class="bar"><i style="width:100%"></i></div><span>28　26.9%</span></div><div class="bar-row"><span>建站与电商</span><div class="bar"><i style="width:64%"></i></div><span>18　17.3%</span></div><div class="bar-row"><span>其他</span><div class="bar"><i style="width:50%"></i></div><span>14　13.5%</span></div><div class="bar-row"><span>写作翻译与内容</span><div class="bar"><i style="width:39%"></i></div><span>11　10.6%</span></div><div class="bar-row"><span>短视频与剪辑</span><div class="bar"><i style="width:36%"></i></div><span>10　9.6%</span></div><div class="bar-row"><span>社媒与运营</span><div class="bar"><i style="width:29%"></i></div><span>8　7.7%</span></div><div class="bar-row"><span>AI与自动化</span><div class="bar"><i style="width:29%"></i></div><span>8　7.7%</span></div><div class="bar-row"><span>招聘合伙与零工</span><div class="bar"><i style="width:14%"></i></div><span>4　3.8%</span></div><div class="bar-row"><span>设计与图纸</span><div class="bar"><i style="width:11%"></i></div><span>3　2.9%</span></div></div>
+        <div class="bars"><div class="bar-row"><span>软件开发</span><div class="bar"><i style="width:100%"></i></div><span>28　27.2%</span></div><div class="bar-row"><span>建站与电商</span><div class="bar"><i style="width:71%"></i></div><span>20　19.4%</span></div><div class="bar-row"><span>其他</span><div class="bar"><i style="width:50%"></i></div><span>14　13.6%</span></div><div class="bar-row"><span>写作翻译与内容</span><div class="bar"><i style="width:43%"></i></div><span>12　11.7%</span></div><div class="bar-row"><span>短视频与剪辑</span><div class="bar"><i style="width:39%"></i></div><span>11　10.7%</span></div><div class="bar-row"><span>AI与自动化</span><div class="bar"><i style="width:29%"></i></div><span>8　7.8%</span></div><div class="bar-row"><span>社媒与运营</span><div class="bar"><i style="width:21%"></i></div><span>6　5.8%</span></div><div class="bar-row"><span>招聘合伙与零工</span><div class="bar"><i style="width:7%"></i></div><span>2　1.9%</span></div><div class="bar-row"><span>设计与图纸</span><div class="bar"><i style="width:7%"></i></div><span>2　1.9%</span></div></div>
       </section>
       <section>
         <h2>热门方向</h2>
-        <div class="rank"><div><b>28</b><span>第1　软件开发</span><span>26.9%</span></div><div><b>18</b><span>第2　建站与电商</span><span>17.3%</span></div><div><b>14</b><span>第3　其他</span><span>13.5%</span></div></div>
+        <div class="rank"><div><b>28</b><span>第1　软件开发</span><span>27.2%</span></div><div><b>20</b><span>第2　建站与电商</span><span>19.4%</span></div><div><b>14</b><span>第3　其他</span><span>13.6%</span></div></div>
         <h2>是否继续上一周的需求热度</h2>
         <p>上周还没有完整存档，这里只看已经采到的方向，不判断上周热度是否继续。</p>
       </section>
@@ -119,7 +128,7 @@
       <p class="note">上周没有完整存档，暂不对比各方向热度。</p>
     </section>
     
-    <p class="note">这是本周数据看板。点看详情，再按区域、分类、来源筛选条目。</p>
+    <p class="note">这是本周数据看板。点看详情，再用全部、国内、国外三个标签查看条目。</p>
     </main>
   <script>
     (function () {
@@ -136,17 +145,14 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = { kind: "all", value: "all" };
+      var selected = "all";
       function match(el) {
-        if (selected.kind === "all") return true;
-        if (selected.kind === "region") return el.dataset.region === selected.value;
-        if (selected.kind === "category") return el.dataset.category === selected.value;
-        if (selected.kind === "site") return el.dataset.site === selected.value;
-        return true;
+        if (selected === "all") return true;
+        return el.dataset.region === selected;
       }
       function paint() {
         root.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.kind === selected.kind && node.dataset.value === selected.value);
+          node.classList.toggle("on", node.dataset.value === selected);
         });
       }
       function apply() {
@@ -173,11 +179,7 @@
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
         if (!button) return;
-        if (button.dataset.kind === selected.kind && button.dataset.value === selected.value && selected.value !== "all") {
-          selected = { kind: "all", value: "all" };
-        } else {
-          selected = { kind: button.dataset.kind, value: button.dataset.value };
-        }
+        selected = button.dataset.value || "all";
         apply();
       });
       apply();

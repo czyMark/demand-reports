@@ -44,17 +44,25 @@
     .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
-    .level { margin-bottom: 14px; }
-    .level h3 { display: flex; align-items: center; gap: 8px; }
-    .level h3 i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
-    .nums { display: flex; flex-wrap: wrap; gap: 8px; }
-    button.pick { appearance: none; display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; color: inherit; font: inherit; }
-    button.pick b { font-size: 15px; }
+    .region-tags { display: grid; gap: 12px; }
+    .region-tags .all-tag { display: grid; }
+    .region-tags .sub-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    button.pick { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; cursor: pointer; color: inherit; font: inherit; font-size: 24px; }
+    button.pick b { font-size: 32px; line-height: 1; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+    th:nth-child(1), td:nth-child(1) { width: 58%; }
+    th:nth-child(2), td:nth-child(2) { width: 16%; }
+    th:nth-child(3), td:nth-child(3) { width: 14%; }
+    th:nth-child(4), td:nth-child(4) { width: 12%; }
+    table.history th:nth-child(1), table.history td:nth-child(1) { width: 24%; }
+    table.history th:nth-child(2), table.history td:nth-child(2) { width: 36%; }
+    table.history th:nth-child(3), table.history td:nth-child(3) { width: 16%; }
+    table.history th:nth-child(4), table.history td:nth-child(4) { width: 24%; }
+    table.history a { color: var(--teal); }
     a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
     a.card:hover { border-color: var(--teal); }
     a.card h3 { margin: 0 0 6px; color: var(--teal); }
@@ -62,6 +70,7 @@
     .label { color: var(--teal); font-size: 13px; font-weight: bold; }
     section p { margin: 0 0 10px; line-height: 1.75; }
     a.card p { margin: 0 0 8px; line-height: 1.7; }
+    td .work, .work { margin: 8px 0 0; line-height: 1.75; color: var(--ink); }
     .go { color: var(--teal-2); font-size: 13px; }
     .pending { color: #8a5a00; }
     .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
@@ -80,7 +89,7 @@
   <header>
     <div>
       <h1>互联网热门需求</h1>
-      <p>星期一　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 17:45:38　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
+      <p>星期一　本周 2026-12-21 至 2026-12-27　扫描时间 2026-12-31 18:21:18　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
     </div>
     <nav>
       <a href="../../index.html">全部周次</a>
@@ -91,19 +100,11 @@
     <section>
       <p class="kicker">2026年第52周 · 12月21日</p>
       
-    <div data-filters>
-      <div class="nums"><button type="button" class="pick on" data-kind="all" data-value="all"><b>25</b>全部</button></div>
-      <div class="level">
-        <h3>按区域</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="region" data-value="国内"><b>6</b>国内</button><button type="button" class="pick" data-kind="region" data-value="国外"><b>19</b>国外</button></div>
-      </div>
-      <div class="level">
-        <h3>按分类</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="category" data-value="软件开发"><b>7</b>软件开发</button><button type="button" class="pick" data-kind="category" data-value="建站与电商"><b>5</b>建站与电商</button><button type="button" class="pick" data-kind="category" data-value="短视频与剪辑"><b>4</b>短视频与剪辑</button><button type="button" class="pick" data-kind="category" data-value="AI与自动化"><b>4</b>AI与自动化</button><button type="button" class="pick" data-kind="category" data-value="其他"><b>3</b>其他</button><button type="button" class="pick" data-kind="category" data-value="写作翻译与内容"><b>1</b>写作翻译与内容</button><button type="button" class="pick" data-kind="category" data-value="社媒与运营"><b>1</b>社媒与运营</button></div>
-      </div>
-      <div class="level">
-        <h3>按来源</h3>
-        <div class="nums"><button type="button" class="pick" data-kind="site" data-value="PeoplePerHour"><b>19</b>PeoplePerHour</button><button type="button" class="pick" data-kind="site" data-value="电鸭社区"><b>4</b>电鸭社区</button><button type="button" class="pick" data-kind="site" data-value="YesPMP"><b>2</b>YesPMP</button></div>
+    <div class="region-tags" data-filters>
+      <div class="all-tag"><button type="button" class="pick on" data-value="all"><b>25</b><span>全部</span></button></div>
+      <div class="sub-tags">
+        <button type="button" class="pick" data-value="国内"><b>6</b><span>国内</span></button>
+        <button type="button" class="pick" data-value="国外"><b>19</b><span>国外</span></button>
       </div>
     </div>
     
@@ -115,7 +116,7 @@
       <h3>英伟达h200服务器租赁</h3>
       
       <p class="meta">国内　YesPMP　其他　发布 2026-12-21　预算 可议价</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>一、项目简介 租赁128-256台英伟达h200服务器，有相关资源的联系</p>
       <span class="go">打开原帖</span>
     </a>
@@ -124,7 +125,7 @@
       <h3>汇付一级代理商申请</h3>
       
       <p class="meta">国内　YesPMP　其他　发布 2026-12-21　预算 可议价</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>一、项目简介 汇付一级代理商申请，着急要，或者其他支付的也行，需要线上费率0.3% 线下0.3% 有API，分账，订单合并功能，可以做的联系</p>
       <span class="go">打开原帖</span>
     </a>
@@ -133,7 +134,7 @@
       <h3>视频流工程 Bo 所需的技术 Beta 阅读器</h3>
       <p class="orig">原文标题：Technical Beta Reader Needed for Video Streaming Engineering Bo</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-21　预算 10 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>包括视频流、传送架构和网络协议(如SRT、WHIP、LL-HLS、DASH和CMAF)。 · 通过提供的数字本书阅读(重点是清晰度、结构以及解释的复杂概念)。 · 完成后,通过PeoplePerHour信息,直接向我提供简明、诚实的50至100字的反馈摘要。 要求: • 强力指挥英语。 • 对网络、软件工程或视频传送概念的基本熟悉是附加的,尽管书是写给一般开发者的。 • 能够及时提供清楚、建设性和书面的反馈。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -142,7 +143,7 @@
       <h3>临床医生写一本五千字的美学医学书</h3>
       <p class="orig">原文标题：Clinician to write a 5,000-word book on aesthetic medicine</p>
       <p class="meta">国外　PeoplePerHour　写作翻译与内容　发布 2026-12-21　预算 250 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>寻找具有审美医学经验的医学专业人员,用英语写出五千字书. 欢迎有相关经验的皮肤科医生、美学医生、整形外科医生和其他合格的临床医生申请。 申请的临床医生应当亲自撰写本书. 在起草前商定重点和章节大纲. 我想说清楚 以临床经验为基础写作 在讨论治疗时,解释谁可能受益,什么结果是现实的,什么风险或限制读者应该理解. 请用现行临床指南或同行评审研究来支持医疗索赔,避免使用宣传语言. 在你的提议中,请包括相关的书写样本,关于本书重点的简要建议,你的固定收费和估计的周转时间.</p>
       <span class="go">打开原帖</span>
     </a>
@@ -151,7 +152,7 @@
       <h3>YouTube频道(警察机构)视频编辑</h3>
       <p class="orig">原文标题：Video Editor For YouTube Channels (Police Body-cam Niche)</p>
       <p class="meta">国外　PeoplePerHour　短视频与剪辑　发布 2026-12-21　预算 30 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们正寻找一个可靠、高效的视频编辑, 检查YouTube上的警方摄像头频道,你会知道的。 如果你不这样做,你没有达到我们要找的水平。 协助我建立YouTube频道。 该频道将关注真实的犯罪故事. 寻找一个能处理每段视频的研究、案件选择、来源、脚本和完全编辑的人。 这项工作最重要的部分之一是,我将不提供案件。 我要你为频道找到最有趣和最具潜力的病例 如果你找到一个你认为会制作一个很棒的视频, 带给我这个想法,并解释你为什么认为它会表现良好。 我要你积极寻找故事,而不是等我告诉你要编辑什么. 你将负责把案子从研究到完成的视频 我不会提供包含所有镜头和信息的文件夹。 你负责提供制作视频所需的一切资料。 你找到这个案例 研究它 找到一切 写剧本 AI语音 完成最终编辑 疾病类型参考文献 我真的很喜欢Insanity博士使用的纪录片风格的编辑。 我想从那种风格中汲取灵感,同时创造出独特的东西. 请在申请前观看这些影片。 参考视频1:https://www.youtube.com/watch?v=hALTeHQ wh0 参考视频2:https://www.youtube.com/watch?v=FoqxhS cMJ4 我不是要你抄袭Insanity医生 这些视频只是编辑水平、质量、创造力和</p>
       <span class="go">打开原帖</span>
     </a>
@@ -160,7 +161,7 @@
       <h3>系统工程师-关键基础设施和安全系统</h3>
       <p class="orig">原文标题：Systems Engineer – Critical Infrastructure &amp; Secure Systems</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-21　预算 25 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>项目概况 我们正在寻找一位有经验的高级系统工程师,以支持安全、可扩展和可靠的系统的设计、开发和实施,重点是关键基础设施、系统架构、后端工程和企业一级的技术解决方案。 优先要求 -- -- 刑事记录核查 -- -- 政府签发的犯罪记录文件是这一职位的主要筛选要求。 - 候选人必须能够提供政府有关当局签发的正式、有效的犯罪记录证书。 - 怎么样? 该证书必须确认他们的犯罪记录状况,并适合核实与就业有关的背景。 - 候选人必须是斯洛文尼亚居民或目前居住在斯洛文尼亚。 - 在进行技术评估之前,将根据适用的当地法律和数据保护要求评估背景核查。 关键责任 - 设计和实施安全,可扩展的系统架构. - 开发和维持后端服务、API和基础设施一体化。 - 与分布式系统、数据库、Linux环境和云基础设施合作。 - 改善系统安全、性能、可用性和可靠性。 - 支持部署、监测、排除故障和技术文件。 - 查明系统弱点,并提出改进建筑的建议。 必要的技术经验 -- -- 专业系统工程或软件工程5年以上的经验。 - 深入了解系统结构和分布式系统。 - Linux、网络、Docker、云平台、API和数据库方面的经验。 - Python、Java、PHP、Node.js或可比技术的熟练程度。 - 企业系统、安全环境方面的经验</p>
       <span class="go">打开原帖</span>
     </a>
@@ -169,7 +170,7 @@
       <h3>B2B SaaS需求生成高级连线专家</h3>
       <p class="orig">原文标题：Senior LinkedIn Ads Specialist for B2B SaaS Demand Generation</p>
       <p class="meta">国外　PeoplePerHour　AI与自动化　发布 2026-12-21　预算 177 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们正在扩大企业/SAAS解决方案的B2B需求生成努力,并正在寻找一个经验丰富的LinkedIn 来参加为期六个月的项目 我们的首要重点不是开展基本的宣传活动,而是建立一个可预测的管道——针对C套套装和关键决策者,同时严格控制客户购买成本。 工作范围包括: 设计和管理一个全方位的运动架构(基于会计的营销、思想领袖广告、领导人才形式和重新定位)。 • 实施准确的受众隔离和排斥战略,以消除浪费的广告开支。 • 确保无缝转换跟踪和客户关系管理/营销自动化对齐(Insight Tag、LinkedIn CAPI、离线转换跟踪)。 • 进行A/B测试,优化投标,提供明确的执行情况报告,重点是销售合格铅。 申请时,请简单分享: 1. 您目前可供长期(6个月)项目使用。 2. 最近链接In的例子 你为B2B企业或高票价服务管理过的广告活动。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -178,7 +179,7 @@
       <h3>UK Freelance 电话销售:AI Masterclass Launch</h3>
       <p class="orig">原文标题：UK Freelance Telephone Sales: AI Masterclass Launch</p>
       <p class="meta">国外　PeoplePerHour　AI与自动化　发布 2026-12-21　预算 25 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>IdeaFlo正在推出一系列面对面的大师级课程,旨在帮助人们发展AI创造技能,探索新的商业机会,并创造额外的收入流. 我们的第一个活动于2027年1月22日在伯明翰举行. 我们有一份已有160多人的优先名单,登记了对IdeaFlo的兴趣。 我们正在寻找一个友好的,清晰的,商业头脑的电话销售专业人员,以重新与符合条件的联系人联系,解释机会,并鼓励订票. 这不冷叫一个购买的数据库 或积极的电话销售。 理想的人选有: - 消费电话销售的经验. 讲英语的好极了 温柔自然的电话礼仪 - 理想的情况是,有推销活动、培训或专业发展方案的经验。 - 圣诞节至1月22日。 起初,我们提供5小时的带薪审判,有机会进一步工作,并持续参与未来的联合王国活动。 请提供有关经验、小时费率和可用性的详细情况。</p>
       <span class="go">打开原帖</span>
     </a>
@@ -187,7 +188,7 @@
       <h3>兼职建筑招募者 - 联合王国房屋建造者(远程)</h3>
       <p class="orig">原文标题：Part-Time Construction Recruiter – UK Housebuilders (Remote)</p>
       <p class="meta">国外　PeoplePerHour　建站与电商　发布 2026-12-21　预算 11 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我们是一家英国土地和开发公司,与英格兰东南部和东部的中小型建房商合作. 我们正在启动一个招聘部门, 安置永久的场地经理, 数量测量员和估计员, 我们正在寻找我们的第一个招聘人员 帮助建设它。 这是一个电话角色。 你会跟建筑师的决策者和候选人交谈 与建筑商建立长期关系,并捕捉他们要找的东西 发送一份简短的每周报告:与建筑商联系、答复、会议预定的第二阶段 – 一旦角色被直播 – LinkedIn、CV-Library和工作委员会 上的原始候选人 – 电话屏幕候选人,并提出短名单供批准 – 安排面试,并保持候选人的热情,直到开始日期 。 当一个建筑师准备好见面时,我们的导演接管了会议和客户关系. • 每个角色类型的信息包(网站管理员、数量调查员、估算员) • 从2027年2月1日开始,每周大约10至15小时兼职,每次合格会议加奖金</p>
       <span class="go">打开原帖</span>
     </a>
@@ -196,7 +197,7 @@
       <h3>&quot;新客户&quot;转换电话销售 - 仅直接人物</h3>
       <p class="orig">原文标题：&quot;New Customer&quot; Conversion Phone Sales - Direct Person Only </p>
       <p class="meta">国外　PeoplePerHour　AI与自动化　发布 2026-12-21　预算 15 GBP</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>大赦国际的答复或答复将被拒绝,因为我们正在招募一个人。 AI不是你,我们不招募你的AI;这个职位是为人. 职务目的 这项任命是地主、管理代理人和财产经营人的主要专业网关,在英格兰境内寻求遵守管理规定和执行方面的直接指导,负责将这些查询转化为付费客户。 这是一个销售作用,需要具备强大的人力销售技能和可供联合王国工作和晚间时间使用,使设在联合王国的候选人最合适。 在提出直接的、有时是困难的问题时,必须表现出舒适,以便获得准确和真实的答案。 必须高效率地收集信息,而且必须有权威地为磋商订帐和付费。 每个牵头单位都已经确定需要该公司的服务。 这种作用需要有条理的面谈,根据公司的提议取得资格,并逐步与个案工作主任进行有报酬的高价值协商。 责任包括严格管理出入境通信,迅速提取相关信息,以及有条不紊地将调查推进价值超过500英镑的保留法律咨询。 这不是一个行政职位。 这是一项促进收入、对遵守情况敏感、前线作用,需要判断、权威和可衡量的商业影响。 关键责任 所有电话业务必须迅速、专业和有控制权地进行。 在角色的初步发展过程中,必须准确遵循经核准的诊断框架和脚本。 必须坚定地引导对话,以保持团结</p>
       <span class="go">打开原帖</span>
     </a>
@@ -205,7 +206,7 @@
       <h3>英语访谈专家(远程)</h3>
       <p class="orig">原文标题：English-Speaking Interview Specialist (Remote)</p>
       <p class="meta">国外　PeoplePerHour　软件开发　发布 2026-12-21　预算 40 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>关于《我们的作用》,FinTech是一个正在发展密码货币组合管理和税收报告解决方案的新兴企业。 你的首要职责是主持视频访谈,与候选人自然交流,在整个招聘过程中代表我们的公司进行专业工作。 我们的内部小组将处理候选人的征聘、技术评价和最后的雇用决定。 责任——对考生进行约30分钟的在线视频采访. - 遵循我们团队提供的采访脚本、问题和指导方针。 - 必要时提出相关的后续问题。 - 保持一个自然, 接触,和专业的对话。 - 经候选人同意录制面试,并向我们小组提交录音。 - 协调面谈时间表,并与我们的征聘小组沟通。 要求 - 本土或近本土英语流利. - 出色的口头交流技巧。 - 自信和舒适的在镜头上说话。 - 职业外表和态度 - 可靠的互联网连接、高质量的网络摄像头和麦克风。 - 谨慎、负责和有组织。 - 倾向于以前在招聘、面试、客户服务或公开演讲方面的经验。 - 熟悉软件开发或技术是附加的,但不是强制性的。 我们提供的 完全远程工作 - 弹性工作时间。 - 每完成一次面谈的竞争性报酬。 - 提供访谈脚本和准则。 - 长期合作的机会。 如何应用请在申请中包含以下内容: - 简要描述你的相关经验。 - 你的可用性和时区 -你每次面试的预期率 在你的视频中,请介绍你</p>
       <span class="go">打开原帖</span>
     </a>
@@ -214,7 +215,7 @@
       <h3>乌尔尔内容删除</h3>
       <p class="orig">原文标题：Url content removal </p>
       <p class="meta">国外　PeoplePerHour　其他　发布 2026-12-21　预算 134 USD</p>
-      <p class="label">项目详情</p>
+      <p class="label">工作内容</p>
       <p>我需要一个自由职业者来永久清除url</p>
       <span class="go">打开原帖</span>
     </a>
@@ -222,7 +223,7 @@
     </section>
     <section data-list data-count-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39060.html" target="_blank" rel="noreferrer">英伟达h200服务器租赁</a></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39058.html" target="_blank" rel="noreferrer">汇付一级代理商申请</a></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/writing-translation/proofreaders/technical-beta-reader-needed-for-video-streaming-engineering-4535536" target="_blank" rel="noreferrer">视频流工程 Bo 所需的技术 Beta 阅读器</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>10 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/writing-translation/ghost-writers/clinician-to-write-a-5-000-word-book-on-aesthetic-medicine-4535469" target="_blank" rel="noreferrer">临床医生写一本五千字的美学医学书</a></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>250 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/video-photography/filmmaking/video-editor-for-youtube-channels-police-body-cam-niche-4535448" target="_blank" rel="noreferrer">YouTube频道(警察机构)视频编辑</a></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>30 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/programming-coding/systems-engineer-critical-infrastructure-secure-system-4535302" target="_blank" rel="noreferrer">系统工程师-关键基础设施和安全系统</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>25 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/social-media/linkedin-marketing/senior-linkedin-ads-specialist-for-b2b-saas-demand-generatio-4535465" target="_blank" rel="noreferrer">B2B SaaS需求生成高级连线专家</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>177 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/uk-freelance-telephone-sales-ai-masterclass-launch-4535451" target="_blank" rel="noreferrer">UK Freelance 电话销售:AI Masterclass Launch</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>25 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/part-time-construction-recruiter-uk-housebuilders-remot-4535498" target="_blank" rel="noreferrer">兼职建筑招募者 - 联合王国房屋建造者(远程)</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>11 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/new-customer-conversion-phone-sales-direct-person-only-4535290" target="_blank" rel="noreferrer">&quot;新客户&quot;转换电话销售 - 仅直接人物</a></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>15 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/english-speaking-interview-specialist-remote-4535495" target="_blank" rel="noreferrer">英语访谈专家(远程)</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>40 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/seo/url-content-removal-4535539" target="_blank" rel="noreferrer">乌尔尔内容删除</a></td><td>国外 PeoplePerHour</td><td>其他</td><td>134 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/seo/experienced-seo-expert-with-proven-track-record-4535550" target="_blank" rel="noreferrer">经验丰富的有良好记录的高级管理办公室专家</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>38 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/influence-marketers/influencer-marketing-partnerships-specialist-part-time-4535529" target="_blank" rel="noreferrer">影响营销和伙伴关系专家-兼职</a></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>20 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/create-a-well-designed-wordpress-page-using-highlight-editor-4535521" target="_blank" rel="noreferrer">使用高亮编辑器创建设计良好的Wordpress页面</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>70 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/acuity-landing-page-4535452" target="_blank" rel="noreferrer">精度登陆页面</a></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>80 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/logo-design/illustrator-for-an-original-globe-icon-in-a-charity-logo-4535483" target="_blank" rel="noreferrer">慈善标志中原创地球图标的图示</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>300 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/fashion-clothing/experienced-sample-machinist-technical-prototypes-uk-4535512" target="_blank" rel="noreferrer">经验丰富的样板马基尼(联合王国)</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>350 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/technical-drawings-and-3d-visualization-4535475" target="_blank" rel="noreferrer">技术图纸和三维可视化</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>20 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/legal-services/company-registration-work-in-uk-4535552" target="_blank" rel="noreferrer">在联合王国的公司登记工作</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>100 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/finance-accounting/ct600-charity-accounts-small-charity-4535501" target="_blank" rel="noreferrer">CT600 慈善账户,小型慈善</a></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>104 GBP</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/v5fXlW" target="_blank" rel="noreferrer">TikTok星探</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/VvfkAV" target="_blank" rel="noreferrer">南京本地｜AI实战陪练（Dify私有化+RAG调优）长期兼职</a></td><td>国内 电鸭社区</td><td>AI与自动化</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/OGfqwG" target="_blank" rel="noreferrer">TikTok 星探（兼职）</a></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="社媒与运营" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/1nfA9w" target="_blank" rel="noreferrer">【志愿者发布】远程工作/ AI内容社媒运营 / 海外社媒运营</a></td><td>国内 电鸭社区</td><td>社媒与运营</td><td>未见</td></tr></table>
+      <table><tr><th>标题与工作内容</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39060.html" target="_blank" rel="noreferrer">英伟达h200服务器租赁</a><p class="work">一、项目简介 租赁128-256台英伟达h200服务器，有相关资源的联系</p></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="其他" data-site="YesPMP"><td><a href="https://www.yespmp.com/project/other/39058.html" target="_blank" rel="noreferrer">汇付一级代理商申请</a><p class="work">一、项目简介 汇付一级代理商申请，着急要，或者其他支付的也行，需要线上费率0.3% 线下0.3% 有API，分账，订单合并功能，可以做的联系</p></td><td>国内 YesPMP</td><td>其他</td><td>可议价</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/writing-translation/proofreaders/technical-beta-reader-needed-for-video-streaming-engineering-4535536" target="_blank" rel="noreferrer">视频流工程 Bo 所需的技术 Beta 阅读器</a><p class="work">包括视频流、传送架构和网络协议(如SRT、WHIP、LL-HLS、DASH和CMAF)。 · 通过提供的数字本书阅读(重点是清晰度、结构以及解释的复杂概念)。 · 完成后,通过PeoplePerHour信息,直接向我提供简明、诚实的50至100字的反馈摘要。 要求: • 强力指挥英语。 • 对网络、软件工程或视频传送概念的基本熟悉是附加的,尽管书是写给一般开发者的。 • 能够及时提供清楚、建设性和书面的反馈。</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>10 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="写作翻译与内容" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/writing-translation/ghost-writers/clinician-to-write-a-5-000-word-book-on-aesthetic-medicine-4535469" target="_blank" rel="noreferrer">临床医生写一本五千字的美学医学书</a><p class="work">寻找具有审美医学经验的医学专业人员,用英语写出五千字书. 欢迎有相关经验的皮肤科医生、美学医生、整形外科医生和其他合格的临床医生申请。 申请的临床医生应当亲自撰写本书. 在起草前商定重点和章节大纲. 我想说清楚 以临床经验为基础写作 在讨论治疗时,解释谁可能受益,什么结果是现实的,什么风险或限制读者应该理解. 请用现行临床指南或同行评审研究来支持医疗索赔,避免使用宣传语言. 在你的提议中,请包括相关的书写样本,关于本书重点的简要建议,你的固定收费和估计的周转时间.</p></td><td>国外 PeoplePerHour</td><td>写作翻译与内容</td><td>250 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/video-photography/filmmaking/video-editor-for-youtube-channels-police-body-cam-niche-4535448" target="_blank" rel="noreferrer">YouTube频道(警察机构)视频编辑</a><p class="work">我们正寻找一个可靠、高效的视频编辑, 检查YouTube上的警方摄像头频道,你会知道的。 如果你不这样做,你没有达到我们要找的水平。 协助我建立YouTube频道。 该频道将关注真实的犯罪故事. 寻找一个能处理每段视频的研究、案件选择、来源、脚本和完全编辑的人。 这项工作最重要的部分之一是,我将不提供案件。 我要你为频道找到最有趣和最具潜力的病例 如果你找到一个你认为会制作一个很棒的视频, 带给我这个想法,并解释你为什么认为它会表现良好。 我要你积极寻找故事,而不是等我告诉你要编辑什么. 你将负责把案子从研究到完成的视频 我不会提供包含所有镜头和信息的文件夹。 你负责提供制作视频所需的一切资料。 你找到这个案例 研究它 找到一切 写剧本 AI语音 完成最终编辑 疾病类型参考文献 我真的很喜欢Insanity博士使用的纪录片风格的编辑。 我想从那种风格中汲取灵感,同时创造出独特的东西. 请在申请前观看这些影片。 参考视频1:https://www.youtube.com/watch?v=hALTeHQ wh0 参考视频2:https://www.youtube.com/watch?v=FoqxhS cMJ4 我不是要你抄袭Insanity医生 这些视频只是编辑水平、质量、创造力和</p></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>30 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/technology-programming/programming-coding/systems-engineer-critical-infrastructure-secure-system-4535302" target="_blank" rel="noreferrer">系统工程师-关键基础设施和安全系统</a><p class="work">项目概况 我们正在寻找一位有经验的高级系统工程师,以支持安全、可扩展和可靠的系统的设计、开发和实施,重点是关键基础设施、系统架构、后端工程和企业一级的技术解决方案。 优先要求 -- -- 刑事记录核查 -- -- 政府签发的犯罪记录文件是这一职位的主要筛选要求。 - 候选人必须能够提供政府有关当局签发的正式、有效的犯罪记录证书。 - 怎么样? 该证书必须确认他们的犯罪记录状况,并适合核实与就业有关的背景。 - 候选人必须是斯洛文尼亚居民或目前居住在斯洛文尼亚。 - 在进行技术评估之前,将根据适用的当地法律和数据保护要求评估背景核查。 关键责任 - 设计和实施安全,可扩展的系统架构. - 开发和维持后端服务、API和基础设施一体化。 - 与分布式系统、数据库、Linux环境和云基础设施合作。 - 改善系统安全、性能、可用性和可靠性。 - 支持部署、监测、排除故障和技术文件。 - 查明系统弱点,并提出改进建筑的建议。 必要的技术经验 -- -- 专业系统工程或软件工程5年以上的经验。 - 深入了解系统结构和分布式系统。 - Linux、网络、Docker、云平台、API和数据库方面的经验。 - Python、Java、PHP、Node.js或可比技术的熟练程度。 - 企业系统、安全环境方面的经验</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>25 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/social-media/linkedin-marketing/senior-linkedin-ads-specialist-for-b2b-saas-demand-generatio-4535465" target="_blank" rel="noreferrer">B2B SaaS需求生成高级连线专家</a><p class="work">我们正在扩大企业/SAAS解决方案的B2B需求生成努力,并正在寻找一个经验丰富的LinkedIn 来参加为期六个月的项目 我们的首要重点不是开展基本的宣传活动,而是建立一个可预测的管道——针对C套套装和关键决策者,同时严格控制客户购买成本。 工作范围包括: 设计和管理一个全方位的运动架构(基于会计的营销、思想领袖广告、领导人才形式和重新定位)。 • 实施准确的受众隔离和排斥战略,以消除浪费的广告开支。 • 确保无缝转换跟踪和客户关系管理/营销自动化对齐(Insight Tag、LinkedIn CAPI、离线转换跟踪)。 • 进行A/B测试,优化投标,提供明确的执行情况报告,重点是销售合格铅。 申请时,请简单分享: 1. 您目前可供长期(6个月)项目使用。 2. 最近链接In的例子 你为B2B企业或高票价服务管理过的广告活动。</p></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>177 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/uk-freelance-telephone-sales-ai-masterclass-launch-4535451" target="_blank" rel="noreferrer">UK Freelance 电话销售:AI Masterclass Launch</a><p class="work">IdeaFlo正在推出一系列面对面的大师级课程,旨在帮助人们发展AI创造技能,探索新的商业机会,并创造额外的收入流. 我们的第一个活动于2027年1月22日在伯明翰举行. 我们有一份已有160多人的优先名单,登记了对IdeaFlo的兴趣。 我们正在寻找一个友好的,清晰的,商业头脑的电话销售专业人员,以重新与符合条件的联系人联系,解释机会,并鼓励订票. 这不冷叫一个购买的数据库 或积极的电话销售。 理想的人选有: - 消费电话销售的经验. 讲英语的好极了 温柔自然的电话礼仪 - 理想的情况是,有推销活动、培训或专业发展方案的经验。 - 圣诞节至1月22日。 起初,我们提供5小时的带薪审判,有机会进一步工作,并持续参与未来的联合王国活动。 请提供有关经验、小时费率和可用性的详细情况。</p></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>25 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/part-time-construction-recruiter-uk-housebuilders-remot-4535498" target="_blank" rel="noreferrer">兼职建筑招募者 - 联合王国房屋建造者(远程)</a><p class="work">我们是一家英国土地和开发公司,与英格兰东南部和东部的中小型建房商合作. 我们正在启动一个招聘部门, 安置永久的场地经理, 数量测量员和估计员, 我们正在寻找我们的第一个招聘人员 帮助建设它。 这是一个电话角色。 你会跟建筑师的决策者和候选人交谈 与建筑商建立长期关系,并捕捉他们要找的东西 发送一份简短的每周报告:与建筑商联系、答复、会议预定的第二阶段 – 一旦角色被直播 – LinkedIn、CV-Library和工作委员会 上的原始候选人 – 电话屏幕候选人,并提出短名单供批准 – 安排面试,并保持候选人的热情,直到开始日期 。 当一个建筑师准备好见面时,我们的导演接管了会议和客户关系. • 每个角色类型的信息包(网站管理员、数量调查员、估算员) • 从2027年2月1日开始,每周大约10至15小时兼职,每次合格会议加奖金</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>11 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="AI与自动化" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/new-customer-conversion-phone-sales-direct-person-only-4535290" target="_blank" rel="noreferrer">&quot;新客户&quot;转换电话销售 - 仅直接人物</a><p class="work">大赦国际的答复或答复将被拒绝,因为我们正在招募一个人。 AI不是你,我们不招募你的AI;这个职位是为人. 职务目的 这项任命是地主、管理代理人和财产经营人的主要专业网关,在英格兰境内寻求遵守管理规定和执行方面的直接指导,负责将这些查询转化为付费客户。 这是一个销售作用,需要具备强大的人力销售技能和可供联合王国工作和晚间时间使用,使设在联合王国的候选人最合适。 在提出直接的、有时是困难的问题时,必须表现出舒适,以便获得准确和真实的答案。 必须高效率地收集信息,而且必须有权威地为磋商订帐和付费。 每个牵头单位都已经确定需要该公司的服务。 这种作用需要有条理的面谈,根据公司的提议取得资格,并逐步与个案工作主任进行有报酬的高价值协商。 责任包括严格管理出入境通信,迅速提取相关信息,以及有条不紊地将调查推进价值超过500英镑的保留法律咨询。 这不是一个行政职位。 这是一项促进收入、对遵守情况敏感、前线作用,需要判断、权威和可衡量的商业影响。 关键责任 所有电话业务必须迅速、专业和有控制权地进行。 在角色的初步发展过程中,必须准确遵循经核准的诊断框架和脚本。 必须坚定地引导对话,以保持团结</p></td><td>国外 PeoplePerHour</td><td>AI与自动化</td><td>15 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/english-speaking-interview-specialist-remote-4535495" target="_blank" rel="noreferrer">英语访谈专家(远程)</a><p class="work">关于《我们的作用》,FinTech是一个正在发展密码货币组合管理和税收报告解决方案的新兴企业。 你的首要职责是主持视频访谈,与候选人自然交流,在整个招聘过程中代表我们的公司进行专业工作。 我们的内部小组将处理候选人的征聘、技术评价和最后的雇用决定。 责任——对考生进行约30分钟的在线视频采访. - 遵循我们团队提供的采访脚本、问题和指导方针。 - 必要时提出相关的后续问题。 - 保持一个自然, 接触,和专业的对话。 - 经候选人同意录制面试,并向我们小组提交录音。 - 协调面谈时间表,并与我们的征聘小组沟通。 要求 - 本土或近本土英语流利. - 出色的口头交流技巧。 - 自信和舒适的在镜头上说话。 - 职业外表和态度 - 可靠的互联网连接、高质量的网络摄像头和麦克风。 - 谨慎、负责和有组织。 - 倾向于以前在招聘、面试、客户服务或公开演讲方面的经验。 - 熟悉软件开发或技术是附加的,但不是强制性的。 我们提供的 完全远程工作 - 弹性工作时间。 - 每完成一次面谈的竞争性报酬。 - 提供访谈脚本和准则。 - 长期合作的机会。 如何应用请在申请中包含以下内容: - 简要描述你的相关经验。 - 你的可用性和时区 -你每次面试的预期率 在你的视频中,请介绍你</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>40 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="其他" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/seo/url-content-removal-4535539" target="_blank" rel="noreferrer">乌尔尔内容删除</a><p class="work">我需要一个自由职业者来永久清除url</p></td><td>国外 PeoplePerHour</td><td>其他</td><td>134 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/seo/experienced-seo-expert-with-proven-track-record-4535550" target="_blank" rel="noreferrer">经验丰富的有良好记录的高级管理办公室专家</a><p class="work">我们是一个以英国为基地的假日, 理想的自由职业者将有一个经证实的成绩记录,特别是在旅行、招待或财产方面,并通过有关个案研究或以前工作的例子,显示可衡量的成果。 请概述你提出的战略、主要可交付成果、预期时间表和成功指标。 我们打算通过平台直接雇用和支付自由职业者. 每月最多20小时。</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>38 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="短视频与剪辑" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/digital-marketing/influence-marketers/influencer-marketing-partnerships-specialist-part-time-4535529" target="_blank" rel="noreferrer">影响营销和伙伴关系专家-兼职</a><p class="work">我们正在寻找一位经验丰富、积极主动的“影响营销”专家,以加入我们不断发展的数字营销机构“临床引擎”,该机构与保健、美容和医学美学部门的客户合作。 理想的候选人将拥有管理影响者运动的亲身经验,从初步研究和外联到执行和业绩分析。 关键责任 - 在整个Instagram,TikTok和YouTube确定并研究相关的影响因素和内容创造者. - 开展影响者外联工作,建立长期关系。 - 谈判合作费、交付品和内容使用权。 - 发展和开展影响者营销活动。 - 协调有酬、有天赋和附属的协作。 - 管理竞选预算、时间表和交付成果。 - 监测竞选业绩并分析参与、转换和ROI。 - 跟上影响者营销趋势和新兴创造者。 要求 -- -- 影响者营销至少两年的经验。 - 管理端到端影响者运动的经验证明。 - 良好的沟通、谈判和组织技能。 - 深入了解社交媒体分析和竞选表现。 - 独立工作和管理多个项目的能力。 - 写得很好,说英语 - 美容、健康或美学部门的以往机构经验或经验是可取的。 位置细节 - 小时:每周20小时. - 地点:远程,英国。 - 合同:持续、兼职的自由职业者协作。 如何应用请提供您的简历、您以前所管理的影响者营销活动的例子,以及您取得的可衡量的成果的简要概述。</p></td><td>国外 PeoplePerHour</td><td>短视频与剪辑</td><td>20 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/create-a-well-designed-wordpress-page-using-highlight-editor-4535521" target="_blank" rel="noreferrer">使用高亮编辑器创建设计良好的Wordpress页面</a><p class="work">我有一个网站,我想有人 与Wordpress/Highlight 在我的Wordpress网站上创建设计良好的页面的主题经验. 页面已经设置,我将提供副本。 我只是需要有人在页面上添加内容,包括拷贝,一些漂亮的图像和基于我网站上现有网页的精心设计的结构. 这里有AI生成的内容,我也喜欢在底部创建的图形,希望这些图形设计得漂亮,并在页面上展示——https://chatgpt.com/share/6b292c4e-82f4-83eb-ab75-6bdb5b8a145 合适的自由职业者需要具备技术文字印刷经验,包括强大的设计经验。</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>70 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="建站与电商" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/web-design/acuity-landing-page-4535452" target="_blank" rel="noreferrer">精度登陆页面</a><p class="work">我需要一位设计师来为我的Acuity预订网站 建立一个定制的登陆网页 我不想在Acuity网站内建造, 我更喜欢在Acuity之外 建在诸如Canva之类的东西上 然后插入进去 这样当潜在客户点击我的订票链接时 他们就会受到这个网页的欢迎 这网页有所有相关信息来指导他们 通过我的订票过程</p></td><td>国外 PeoplePerHour</td><td>建站与电商</td><td>80 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/logo-design/illustrator-for-an-original-globe-icon-in-a-charity-logo-4535483" target="_blank" rel="noreferrer">慈善标志中原创地球图标的图示</a><p class="work">earts是一个小型的英国环境教育慈善机构。 我们需要一个原始的,手拉式的风格地球,才能坐在我们字标记的&quot;0&quot;(目前仅为大小和位置所附加的标志,请不要复制现有的地球)内. 我们需要的是友好的、简单的漫画风格的地球:绿色土地、浅蓝色海洋、柔软的轮廓, 必须清晰地读作一个小图标(32px), 过程:2-3个概念,然后最多两轮修订. 截止日期:2027年1月29日星期五前提交最后档案 应用:分享您的投资组合(宾馆或小插图作品首选),您的固定价格和时间线,确认您对原创性和权利条款感到满意.</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>300 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/fashion-clothing/experienced-sample-machinist-technical-prototypes-uk-4535512" target="_blank" rel="noreferrer">经验丰富的样板马基尼(联合王国)</a><p class="work">{\fn方正黑体简体\fs18\b1\bord1\shad1\3cH2F2F2F}(英语:Technical Sports Prototypes (UK Preferent)) 我在找一位有经验的机械师或专业运动服制造商 来生产三套用于打击运动的新型压缩头盔原型。 已有专业开发的技术包和模式。 ** 申请人必须能够直接从专业技术包和图案中独立解释和制造,而不需要客户的技术指导、反复指示或监督。 如果达不到这一要求,请不予适用。 ** □基本要求——经验制造技术运动服和压缩服装使用四向拉伸布料. - 获得工业四角六孔平板锁机械(ISO 607、6毫米宽)。 - 尼龙/斯潘德克斯织物的经验,包括拉伸、紧张和织物恢复。 - 准确遵循技术规格、测量和建造方法的能力。 - 高度注意细节、质量控制和沟通。 - 愿意签署《不披露协定》。 □项目要求 - 生产三种相同,正确制造的原型,用于功能测试,摄影和未来制造参考. - 精确跟踪技术包,没有未经授权的修改或替代。 - 在开始施工之前提出任何真正的技术模糊之处。 - 在整个开发过程中提供照片和录像,包括从各个角度穿戴完成的头盖的明确镜头。 - 在制造其余两个前先获得第一个原型机的批准。 - 在不增加费用的情况下纠正任何制造错误或偏离技术包的情况。 □ 马努夫</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>350 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/design/cad-design/technical-drawings-and-3d-visualization-4535475" target="_blank" rel="noreferrer">技术图纸和三维可视化</a><p class="work">3D 可视化和技术绘图专家职务说明 我们正在寻找一个熟练的3D视觉和技术绘图专家,为建筑和室内设计项目创造高质量的3D模型,现实的渲染,以及准确的技术绘图. 理想人选应当对建筑设计,空间规划,施工细节,技术文献有强烈的理解,能够将概念,素描,2D计划转化为详细的3D可视化和专业图纸. 责任 创建详细的建筑结构,内部,和设计概念的3D模型. 制作现实的3D渲染和视觉演示. 绘制精确的二维技术图纸、地板图、高架图和部分。 开发建筑细节和尺寸图纸. 将草图,参考图像和CAD绘图转换成3D模型. 确保各种图纸的技术准确性、适当尺寸和一致性。 根据反馈和项目要求修订设计。 提供有组织文件和专业介绍材料。 建筑三维模型和可视化方面的必要技能经验。 精通技术绘画和建筑起草. 了解尺寸、尺度、材料和建筑原则。 解释建筑计划和设计规格的能力。 注意细节和解决问题的技能。 有能力在最后期限前有效沟通。 首选软件 AutoCAD SketchUp Revit Blender 3ds Max V-Ray / Enscape / Lumion Adobe Photoshop 期望可交付性详细3D建筑模型. 高分辨率3D制造。 2D技术图纸和地板图. 高处和横处. 迪语</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>20 USD</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/legal-services/company-registration-work-in-uk-4535552" target="_blank" rel="noreferrer">在联合王国的公司登记工作</a><p class="work">我准备在联合王国发起一个新企业,需要一位有经验的专业人员协助注册一家有限公司。 请概述登记程序、所需资料和文件、你的服务费、任何适用的政府收费以及从提交到完成的预期时限。 我热切希望尽快开始,并欢迎提供支持,确保申请准确无误,符合联合王国的要求,并及时完成。 请详细说明任何正在进行的服务或可能相关的额外费用。</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>100 GBP</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-category="软件开发" data-site="PeoplePerHour"><td><a href="https://www.peopleperhour.com/freelance-jobs/business/finance-accounting/ct600-charity-accounts-small-charity-4535501" target="_blank" rel="noreferrer">CT600 慈善账户,小型慈善</a><p class="work">我们是一个小型慈善机构,寻求一位有经验的英国会计师或税务专业人员来编制和审查我们的慈善账户和公司税收返还(CT600)。 这项工作应反映我们的慈善地位和适用的高管会要求,并就所需的任何纳税义务、免税或辅助时间表提供明确的指导。 请概述你与小型慈善机构有关的相关经验、你提议的办法、估计周转时间以及固定或小时收费。 准确性、保密性和明确的沟通至关重要。</p></td><td>国外 PeoplePerHour</td><td>软件开发</td><td>104 GBP</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/v5fXlW" target="_blank" rel="noreferrer">TikTok星探</a><p class="work">我们是 TikTok LIVE 在独联体地区的官方合作伙伴。目前，我们面向哈萨克斯坦及其他中亚国家招聘远程兼职代理。<br>工作内容：<br>1. 在中亚地区寻找活跃且有潜力的 TikTok 直播主播。 <br>2.联系潜在主播，并向他们介绍我们的公会。<br>3.邀请尚未加入其他公会的主播加入我们的团队。<br>4.为新加入的主播提供初期协助和发展支持。<br>工作待遇与条件：<br>1.远程办公，在任何地方都可以工作。<br>2.工作时间灵活，自行安排工作时间。<br>3.稳定底薪 + 招募提成及奖金。<br>4.免费培训和专业指导。<br>5.无需工作经验。<br>为什么加入我们？<br>由于语言沟通方面的障碍，我们的团队有时无法顺畅地与当地主播进行交流。因此，我们希望招聘当地合作伙伴，帮助我们与有才华的主播建立联系。这不仅能帮助我们拓展国际团队，也能为您带来一份额外收入。<br>如果您对这份工作感兴趣，欢迎随时联系我们！期待与您合作！</p></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/VvfkAV" target="_blank" rel="noreferrer">南京本地｜AI实战陪练（Dify私有化+RAG调优）长期兼职</a><p class="work">岗位类型：长期项目制、可线下/可远程、优先南京本地（在校生/在职工程师均可）<br>工作性质：个人技术深度学习项目、非商业产品、无资金/私钥风险<br> <br>一、工作内容（核心重点）<br> <br>1. 带教 Dify 完整私有化部署<br>从零带我完成服务器环境搭建、Docker部署、基础配置、版本管理、服务启停、异常排错。<br><br>2. 全程实战 RAG 知识库搭建+精细化调优<br>文档解析、智能切片策略、向量库配置、混合检索、重排优化、召回准确率调优、问答幻觉优化、测试集评估。<br><br>3. AI Agent 工作流搭建教学<br>可视化工作流编排、工具调用、提示词工程、上下文优化，能通俗讲清底层原理。<br><br>4. 加分项<br>了解 Web3、区块链优先。<br> <br>二、硬性要求（核心能力）<br> <br>1. 熟练 Dify私有化部署、Docker、Linux基础操作<br><br>2. 有真实 RAG落地调优经验，能解决：召回不准、切片混乱、幻觉严重、问答失效等常见问题<br><br>3. 表达清晰、有耐心，适合零基础带教，可边实操边讲解原理<br><br>4. 有个人项目、GitHub仓库、RAG实战案例者优先<br> <br>三、薪资与合作模式<br> <br>- 时薪：150–400元/小时（学生/初级工程师150–220；有成熟落地经验250–400）<br><br>- 固定每周 1–2 次学习带教，每次1.5–2小时<br><br>- 长期稳定合作，阶段结算、周结均可<br> <br>四、项目安全边界<br> <br>1. 全程独立云服务器操作，不接触任何虚拟资产、私钥、交易相关内容<br><br>2. 所有代码、文档、配置知识产权归我方，授课方不得留存、复用、外传<br><br>3. 仅开放项目所需权限，无高权限、无安全风险<br> <br>五、投递方式<br> <br>投递材料：GitHub/项目链接 + 简单自我介绍（重点说明 RAG、Dify 实操落地经验）<br>优先南京本地高校、南京在职技术人员</p></td><td>国内 电鸭社区</td><td>AI与自动化</td><td>400元/小时</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/OGfqwG" target="_blank" rel="noreferrer">TikTok 星探（兼职）</a><p class="work">我们是上海藏狮信息科技有限公司厦门分公司（工商信息可在企查查/启信宝查询），<br>主营TIKTOK  Agency业务，<br>目前正在哈萨克斯坦、白俄罗斯及俄语市场搭建海外团队。<br><br>目前我们需要招募数名会俄语（会哈语加分）的做远程兼职经纪人，<br>协助我们在TIKTOK平台上寻找并对接达人合作伙伴。<br><br>【岗位】远程达人对接专员（兼职）<br>【地点】远程，在家可做<br>【时间】每天 1–2 小时，学生可根据课表灵活安排<br>【薪资】按结果付费（每确认 5 名达人付 75 美元+提成）<br>【结算】首月按周结，次月起每半月结一次<br>【我们提供】<br>现成的话术模板和操作流程文档，上手快<br>线上 1 对 1 培训，有人带<br>无押金、无培训费、无任何收费<br><br>岗位要求：<br>俄语能顺畅沟通（会哈语优先）<br>每天能抽出 1–2 小时</p></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="短视频与剪辑" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/1nfA9w" target="_blank" rel="noreferrer">【志愿者发布】远程工作/ AI内容社媒运营 / 海外社媒运营</a><p class="work">⚠️ ⚠️⚠️<br><br>* 此信息是社区志愿者的友情搜集发布，旨在帮助大家看到更多的工作机会。<br>* 联系时请如实向招聘方说明是在“电鸭社区”看到的，尊重志愿者为此付出的时间；<br>* 互联网信息鱼龙混杂，志愿者已按经验尽力作出筛选；但无法100%保证每个职位信息的真实性、实效性并承担相应责任，需要大家自行识别判断，谢谢理解：）<br>* 如果沟通后觉得职位已过期或者有问题，也欢迎点击“举报”；我们核实后会退还并额外奖励电量。<br>#<br><br>TopTechTubers是一家国际科技红人管理公司<br><br>国内社媒运营 &amp; 行政助理<br>协助完成日常文书、参与国内社媒账号的搭建与日常内容运营<br>配合完成基础视频剪辑、内容上线维护及其他相关运营工作<br>英语听说读写能力佳，具备基础视频剪辑能力，对科技行业感兴趣。<br><br>海外社媒运营<br>参与品牌出海前端调研，撰写报告<br>参与策划，具备好的AIGC能力<br>对Reddit平台有一定理解，语言表达能力强<br>掌握Codex、Gemini、Claude、ChatGPT、GrokBot等至少一项AI工具的使用。<br><br>薪酬待遇<br>远程工作，底薪+提成，薪资面议<br>一周工作约20+小时<br><br>有意者请将简历发送至邮箱，注意：两个职位投递邮箱不同。<br><br>邮件标题请注明: 应聘职位+姓名</p></td><td>国内 电鸭社区</td><td>短视频与剪辑</td><td>未见</td></tr></table>
     </section>
     </main>
   <script>
@@ -240,17 +241,14 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = { kind: "all", value: "all" };
+      var selected = "all";
       function match(el) {
-        if (selected.kind === "all") return true;
-        if (selected.kind === "region") return el.dataset.region === selected.value;
-        if (selected.kind === "category") return el.dataset.category === selected.value;
-        if (selected.kind === "site") return el.dataset.site === selected.value;
-        return true;
+        if (selected === "all") return true;
+        return el.dataset.region === selected;
       }
       function paint() {
         root.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.kind === selected.kind && node.dataset.value === selected.value);
+          node.classList.toggle("on", node.dataset.value === selected);
         });
       }
       function apply() {
@@ -277,11 +275,7 @@
       root.addEventListener("click", function (event) {
         var button = event.target.closest("button.pick");
         if (!button) return;
-        if (button.dataset.kind === selected.kind && button.dataset.value === selected.value && selected.value !== "all") {
-          selected = { kind: "all", value: "all" };
-        } else {
-          selected = { kind: button.dataset.kind, value: button.dataset.value };
-        }
+        selected = button.dataset.value || "all";
         apply();
       });
       apply();
