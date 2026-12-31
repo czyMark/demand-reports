@@ -21,6 +21,13 @@
     button.pick.on, button.pick:hover { border-color: #0b57d0; }
     button.pick.on { background: #e8f1ff; color: #0b57d0; }
     .entry[hidden] { display: none; }
+    .bars { display: grid; gap: 8px; margin: 8px 0 4px; }
+    .bar-row { display: grid; grid-template-columns: 8em 1fr 7em; gap: 8px; align-items: center; }
+    .bar { background: #e8eef2; border-radius: 6px; height: 12px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: #0f3d4c; }
+    .heat { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .heat div { background: #f4f6f8; border-radius: 10px; padding: 10px 14px; min-width: 140px; }
+    .heat b { display: block; font-size: 22px; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
     a.card { display: block; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }

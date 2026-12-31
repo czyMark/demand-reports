@@ -21,6 +21,13 @@
     button.pick.on, button.pick:hover { border-color: #0b57d0; }
     button.pick.on { background: #e8f1ff; color: #0b57d0; }
     .entry[hidden] { display: none; }
+    .bars { display: grid; gap: 8px; margin: 8px 0 4px; }
+    .bar-row { display: grid; grid-template-columns: 8em 1fr 7em; gap: 8px; align-items: center; }
+    .bar { background: #e8eef2; border-radius: 6px; height: 12px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: #0f3d4c; }
+    .heat { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .heat div { background: #f4f6f8; border-radius: 10px; padding: 10px 14px; min-width: 140px; }
+    .heat b { display: block; font-size: 22px; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
     a.card { display: block; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
@@ -41,6 +48,26 @@
     <nav><a href="../../index.html">全部周次</a></nav>
   </header>
   <main>
+    
+    <section>
+      <h2>数据看板</h2>
+      <div class="heat">
+        <div><b>104</b>本周已采集</div>
+        <div><b>40</b>国内</div>
+        <div><b>64</b>国外</div>
+        <div><b>-</b>上周</div>
+      </div>
+      <p>上周还没有完整存档，本周先记已经采到的总量和方向，不编造涨跌。</p>
+      
+      <h3>当前采集到的需求方向</h3>
+      <div class="bars"><div class="bar-row"><span>软件开发</span><div class="bar"><i style="width:100%"></i></div><span>28　26.9%</span></div><div class="bar-row"><span>建站与电商</span><div class="bar"><i style="width:64%"></i></div><span>18　17.3%</span></div><div class="bar-row"><span>其他</span><div class="bar"><i style="width:50%"></i></div><span>14　13.5%</span></div><div class="bar-row"><span>写作翻译与内容</span><div class="bar"><i style="width:39%"></i></div><span>11　10.6%</span></div><div class="bar-row"><span>短视频与剪辑</span><div class="bar"><i style="width:36%"></i></div><span>10　9.6%</span></div><div class="bar-row"><span>社媒与运营</span><div class="bar"><i style="width:29%"></i></div><span>8　7.7%</span></div><div class="bar-row"><span>AI与自动化</span><div class="bar"><i style="width:29%"></i></div><span>8　7.7%</span></div><div class="bar-row"><span>招聘合伙与零工</span><div class="bar"><i style="width:14%"></i></div><span>4　3.8%</span></div><div class="bar-row"><span>设计与图纸</span><div class="bar"><i style="width:11%"></i></div><span>3　2.9%</span></div></div>
+      <h3>热门方向</h3>
+      <div class="heat"><div><b>28</b>第1　软件开发　26.9%</div><div><b>18</b>第2　建站与电商　17.3%</div><div><b>14</b>第3　其他　13.5%</div></div>
+      <h3>是否继续上一周的需求热度</h3>
+      <p>上周还没有完整存档，这里只看已经采到的方向，不判断上周热度是否继续。</p>
+      
+    </section>
+    
     <section>
       <h2>本周进度</h2>
       
