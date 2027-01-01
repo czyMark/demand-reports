@@ -44,8 +44,13 @@
     .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
-    .region-tags { display: grid; gap: 12px; }
-    .region-tags .main-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .region-tags { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+    .region-tags .main-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: #f3efe8; border-bottom: 1px solid var(--line); }
+    .region-tags .main-tags button.pick { min-height: 64px; border: 0; border-radius: 0; background: transparent; padding: 10px 8px; font-size: 16px; box-shadow: none; }
+    .region-tags .main-tags button.pick b { font-size: 22px; }
+    .region-tags .main-tags button.pick:hover { border-color: transparent; background: #ebe6de; }
+    .region-tags .main-tags button.pick.on { background: #fff; color: var(--teal); border-bottom: 3px solid var(--teal); }
+    .region-tags .data-tags { padding: 14px 16px 16px; }
     .data-tags { display: grid; gap: 10px; }
     .data-tags h3 { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
     .data-tags .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -55,6 +60,7 @@
     button.tag b { font-size: 14px; }
     button.tag:hover { border-color: var(--teal-2); }
     button.tag.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+    button.tag[hidden] { display: none; }
     .week-title { margin: 0 0 14px; font-size: 28px; font-weight: 700; letter-spacing: .02em; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
@@ -88,7 +94,7 @@
       .bar-row { grid-template-columns: 7em 1fr 5.5em; }
     }
     @media (max-width: 560px) {
-      .kpis, .board-grid, .rank, .region-tags .main-tags { grid-template-columns: 1fr; }
+      .kpis, .board-grid, .rank { grid-template-columns: 1fr; }
     }
     </style>
 </head>
@@ -96,7 +102,7 @@
   <header>
     <div>
       <h1>互联网热门需求</h1>
-      <p>2026年第53周　2026-12-28 至 2027-01-03　本周进行中　扫描 2026-12-31 18:21:18</p>
+      
     </div>
     <nav>
       <a href="https://czymark.github.io/demand-nav/">导航</a>
@@ -117,8 +123,6 @@
       <div><b>464</b><span>国外</span></div>
       <div><b>103</b><span>上周</span></div>
     </div>
-    <p>上周 2026-12-21 至 2026-12-27 共 103 条。本周 2026-12-28 至 2026-12-31 已采到 486 条。本周还没结束，热度看方向占比，不拿未结束的本周条数直接和上周整周比多少。</p>
-    <p class="note">两周采到的来源不完全一样。本周有、上周存档里没有的来源：Freelancer。上周有、本周还没采到的来源：Remote OK、V2EX 外包。条数对比只反映已经采到的公开需求，不直接当成需求量涨跌。</p>
     <div class="board-grid">
       <section>
         <h2>当前采集到的需求方向</h2>
@@ -136,7 +140,6 @@
       <table><tr><th>方向</th><th>上周</th><th>本周</th><th>热度</th></tr><tr><td>软件开发</td><td>28　27.2%</td><td>88　18.1%</td><td><span class="pill">继续，占比下降</span></td></tr><tr><td>建站与电商</td><td>20　19.4%</td><td>77　15.8%</td><td><span class="pill">继续，占比下降</span></td></tr><tr><td>其他</td><td>14　13.6%</td><td>76　15.6%</td><td><span class="pill">占比接近</span></td></tr><tr><td>写作翻译与内容</td><td>12　11.7%</td><td>77　15.8%</td><td><span class="pill">占比上升</span></td></tr><tr><td>短视频与剪辑</td><td>11　10.7%</td><td>56　11.5%</td><td><span class="pill">占比接近</span></td></tr><tr><td>AI与自动化</td><td>8　7.8%</td><td>41　8.4%</td><td><span class="pill">占比接近</span></td></tr><tr><td>社媒与运营</td><td>6　5.8%</td><td>27　5.6%</td><td><span class="pill">占比接近</span></td></tr><tr><td>招聘合伙与零工</td><td>2　1.9%</td><td>4　0.8%</td><td><span class="pill">占比接近</span></td></tr><tr><td>设计与图纸</td><td>2　1.9%</td><td>39　8.0%</td><td><span class="pill">占比上升</span></td></tr><tr><td>硬件与嵌入式</td><td>0　0.0%</td><td>1　0.2%</td><td><span class="pill">本周新出现</span></td></tr></table>
     </section>
     
-    <p class="note">本周总结将在周日 2027-01-03 发布。</p>
     </main>
   <script>
     (function () {
@@ -167,7 +170,30 @@
           node.classList.toggle("on", selected[group] === value);
         });
       }
+      function entries() {
+        return Array.prototype.slice.call(document.querySelectorAll(".entry"));
+      }
+      function recount() {
+        var rows = entries();
+        root.querySelectorAll("button.tag").forEach(function (node) {
+          var group = node.dataset.group;
+          var value = node.dataset.value;
+          var count = 0;
+          rows.forEach(function (el) {
+            if (selected.region !== "all" && el.dataset.region !== selected.region) return;
+            if (group === "category" && selected.site !== "all" && el.dataset.site !== selected.site) return;
+            if (group === "site" && selected.category !== "all" && el.dataset.category !== selected.category) return;
+            if (group === "category" && el.dataset.category === value) count += 1;
+            if (group === "site" && el.dataset.site === value) count += 1;
+          });
+          var num = node.querySelector("b");
+          if (num) num.textContent = String(count);
+          node.hidden = count === 0;
+          if (count === 0 && selected[group] === value) selected[group] = "all";
+        });
+      }
       function apply() {
+        recount();
         document.querySelectorAll(".entry").forEach(function (el) {
           el.hidden = !match(el);
         });

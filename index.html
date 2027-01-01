@@ -44,8 +44,13 @@
     .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
-    .region-tags { display: grid; gap: 12px; }
-    .region-tags .main-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .region-tags { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+    .region-tags .main-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: #f3efe8; border-bottom: 1px solid var(--line); }
+    .region-tags .main-tags button.pick { min-height: 64px; border: 0; border-radius: 0; background: transparent; padding: 10px 8px; font-size: 16px; box-shadow: none; }
+    .region-tags .main-tags button.pick b { font-size: 22px; }
+    .region-tags .main-tags button.pick:hover { border-color: transparent; background: #ebe6de; }
+    .region-tags .main-tags button.pick.on { background: #fff; color: var(--teal); border-bottom: 3px solid var(--teal); }
+    .region-tags .data-tags { padding: 14px 16px 16px; }
     .data-tags { display: grid; gap: 10px; }
     .data-tags h3 { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
     .data-tags .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -55,6 +60,7 @@
     button.tag b { font-size: 14px; }
     button.tag:hover { border-color: var(--teal-2); }
     button.tag.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+    button.tag[hidden] { display: none; }
     .week-title { margin: 0 0 14px; font-size: 28px; font-weight: 700; letter-spacing: .02em; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
@@ -88,7 +94,7 @@
       .bar-row { grid-template-columns: 7em 1fr 5.5em; }
     }
     @media (max-width: 560px) {
-      .kpis, .board-grid, .rank, .region-tags .main-tags { grid-template-columns: 1fr; }
+      .kpis, .board-grid, .rank { grid-template-columns: 1fr; }
     }
     </style>
 </head>
@@ -150,7 +156,30 @@
           node.classList.toggle("on", selected[group] === value);
         });
       }
+      function entries() {
+        return Array.prototype.slice.call(document.querySelectorAll(".entry"));
+      }
+      function recount() {
+        var rows = entries();
+        root.querySelectorAll("button.tag").forEach(function (node) {
+          var group = node.dataset.group;
+          var value = node.dataset.value;
+          var count = 0;
+          rows.forEach(function (el) {
+            if (selected.region !== "all" && el.dataset.region !== selected.region) return;
+            if (group === "category" && selected.site !== "all" && el.dataset.site !== selected.site) return;
+            if (group === "site" && selected.category !== "all" && el.dataset.category !== selected.category) return;
+            if (group === "category" && el.dataset.category === value) count += 1;
+            if (group === "site" && el.dataset.site === value) count += 1;
+          });
+          var num = node.querySelector("b");
+          if (num) num.textContent = String(count);
+          node.hidden = count === 0;
+          if (count === 0 && selected[group] === value) selected[group] = "all";
+        });
+      }
       function apply() {
+        recount();
         document.querySelectorAll(".entry").forEach(function (el) {
           el.hidden = !match(el);
         });
