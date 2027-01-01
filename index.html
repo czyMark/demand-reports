@@ -30,7 +30,7 @@
     .board-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
     .board-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 16px; }
     .bars { display: grid; gap: 10px; }
-    .bar-row { display: grid; grid-template-columns: 8.5em 1fr 6.5em; gap: 10px; align-items: center; }
+    .bar-row { display: grid; grid-template-columns: 12em 1fr 6.5em; gap: 10px; align-items: center; }
     .bar { background: #ece7df; border-radius: 999px; height: 10px; overflow: hidden; }
     .bar i { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
     .rank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -116,14 +116,14 @@
       <h2>2026年第53周</h2>
       <div class="board-actions">
         <a class="primary" href="2026/第53周/index.html">打开本周看板</a>
-        <a class="primary" href="2026/第53周/2026-12-31.html">今日日报 2026-12-31</a>
+        <a class="primary" href="2026/第53周/2027-01-01.html">今日日报 2027-01-01</a>
       </div>
     </section>
     <section>
       <h2>历史看板</h2>
       <table class="history">
         <tr><th>年周</th><th>日期</th><th>需求条数</th><th>状态</th></tr>
-        <tr><td><a href="2026/第53周/index.html">2026年第53周</a></td><td>2026-12-28 至 2027-01-03</td><td>486</td><td>本周进行中</td></tr><tr><td><a href="2026/第52周/index.html">2026年第52周</a></td><td>2026-12-21 至 2026-12-27</td><td>103</td><td>已出周总结</td></tr>
+        <tr><td><a href="2026/第53周/index.html">2026年第53周</a></td><td>2026-12-28 至 2027-01-03</td><td>489</td><td>本周进行中</td></tr><tr><td><a href="2026/第52周/index.html">2026年第52周</a></td><td>2026-12-21 至 2026-12-27</td><td>95</td><td>已出周总结</td></tr>
       </table>
     </section>
     </main>
@@ -142,10 +142,13 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = { region: "all", category: "all", site: "all" };
+      var selected = { region: "all", tag: "all", site: "all" };
+      function hasTag(el, tag) {
+        return ("|" + (el.dataset.tags || "") + "|").indexOf("|" + tag + "|") >= 0;
+      }
       function match(el) {
         if (selected.region !== "all" && el.dataset.region !== selected.region) return false;
-        if (selected.category !== "all" && el.dataset.category !== selected.category) return false;
+        if (selected.tag !== "all" && !hasTag(el, selected.tag)) return false;
         if (selected.site !== "all" && el.dataset.site !== selected.site) return false;
         return true;
       }
@@ -157,7 +160,8 @@
         });
       }
       function entries() {
-        return Array.prototype.slice.call(document.querySelectorAll(".entry"));
+        var list = document.querySelector("[data-count-list]") || document;
+        return Array.prototype.slice.call(list.querySelectorAll(".entry"));
       }
       function recount() {
         var rows = entries();
@@ -167,9 +171,9 @@
           var count = 0;
           rows.forEach(function (el) {
             if (selected.region !== "all" && el.dataset.region !== selected.region) return;
-            if (group === "category" && selected.site !== "all" && el.dataset.site !== selected.site) return;
-            if (group === "site" && selected.category !== "all" && el.dataset.category !== selected.category) return;
-            if (group === "category" && el.dataset.category === value) count += 1;
+            if (group === "tag" && selected.site !== "all" && el.dataset.site !== selected.site) return;
+            if (group === "site" && selected.tag !== "all" && !hasTag(el, selected.tag)) return;
+            if (group === "tag" && hasTag(el, value)) count += 1;
             if (group === "site" && el.dataset.site === value) count += 1;
           });
           var num = node.querySelector("b");
@@ -206,7 +210,7 @@
         var group = button.dataset.group || "region";
         var value = button.dataset.value || "all";
         if (group === "region" && value === "all") {
-          selected = { region: "all", category: "all", site: "all" };
+          selected = { region: "all", tag: "all", site: "all" };
         } else if (group !== "region" && selected[group] === value) {
           selected[group] = "all";
         } else {

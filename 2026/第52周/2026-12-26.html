@@ -30,7 +30,7 @@
     .board-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
     .board-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 16px; }
     .bars { display: grid; gap: 10px; }
-    .bar-row { display: grid; grid-template-columns: 8.5em 1fr 6.5em; gap: 10px; align-items: center; }
+    .bar-row { display: grid; grid-template-columns: 12em 1fr 6.5em; gap: 10px; align-items: center; }
     .bar { background: #ece7df; border-radius: 999px; height: 10px; overflow: hidden; }
     .bar i { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
     .rank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -121,8 +121,8 @@
         <button type="button" class="pick" data-group="region" data-value="国外"><b>0</b><span>国外</span></button>
       </div>
       <div class="data-tags">
-        <h3>按分类</h3>
-        <div class="tag-row"><button type="button" class="tag" data-group="category" data-value="AI与自动化"><b>2</b><span>AI与自动化</span></button><button type="button" class="tag" data-group="category" data-value="建站与电商"><b>1</b><span>建站与电商</span></button><button type="button" class="tag" data-group="category" data-value="软件开发"><b>1</b><span>软件开发</span></button></div>
+        <h3>按标签</h3>
+        <div class="tag-row"><button type="button" class="tag" data-group="tag" data-value="作品美化"><b>1</b><span>作品美化</span></button><button type="button" class="tag" data-group="tag" data-value="交互界面"><b>1</b><span>交互界面</span></button><button type="button" class="tag" data-group="tag" data-value="社交媒体运营"><b>1</b><span>社交媒体运营</span></button><button type="button" class="tag" data-group="tag" data-value="海外社媒运营"><b>1</b><span>海外社媒运营</span></button><button type="button" class="tag" data-group="tag" data-value="创意编导"><b>1</b><span>创意编导</span></button><button type="button" class="tag" data-group="tag" data-value="ESP32"><b>1</b><span>ESP32</span></button><button type="button" class="tag" data-group="tag" data-value="ESP32开发"><b>1</b><span>ESP32开发</span></button><button type="button" class="tag" data-group="tag" data-value="上位机"><b>1</b><span>上位机</span></button><button type="button" class="tag" data-group="tag" data-value="EtherCAT"><b>1</b><span>EtherCAT</span></button><button type="button" class="tag" data-group="tag" data-value="工业自动化"><b>1</b><span>工业自动化</span></button></div>
         <h3>按来源</h3>
         <div class="tag-row"><button type="button" class="tag" data-group="site" data-value="电鸭社区"><b>3</b><span>电鸭社区</span></button><button type="button" class="tag" data-group="site" data-value="V2EX 外包"><b>1</b><span>V2EX 外包</span></button></div>
       </div>
@@ -132,37 +132,28 @@
     <section data-list>
       <h2>今日值得看的项目需求</h2>
       
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="V2EX 外包" href="https://www.v2ex.com/t/1267870" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-tags="作品美化|交互界面" data-site="V2EX 外包" href="https://www.v2ex.com/t/1267870" target="_blank" rel="noreferrer">
       <h3>外包：2 万元预算，作品美化 Agent：实现不同主题的高精度交互游玩界面</h3>
       
-      <p class="meta">国内　V2EX 外包　AI与自动化　发布 2026-12-26　预算 2 万</p>
+      <p class="meta">国内　V2EX 外包　作品美化、交互界面　发布 2026-12-26　预算 2 万</p>
       <p class="label">工作内容</p>
       <p>这是一个针对类似酒馆 AI 作品的美化 agent 工具 输入 json 作品设定，自动分析作品的世界观，玩法，对应这个玩法拆解合适的游玩界面布局（带各种状态栏，以对话为主要交互方式的类似游戏游玩界面），并针对作品题材设计高精度的界面与交互细节 创作者再通过多轮对话调整布局、修改局部。 我们会提供 3–5 部参考作品的链接，它们是本题的精度标尺。“精度相似”指两点：页面包含的元素种类和数量在同一级别，页面和素材的精细程度在同一级别。 参考作品只用来对齐水准，不是模仿对象。你的 Agent 要根据输入作品的内容做分析，生成全新主题的界面，只是看起来与参考作品同样美观。照搬参考作品的配色、布局或素材不得分。 本题考三件事：你的审美，Agent 输出页面的精度和美观度，以及多轮对话中只改局部的能力。 验收步骤 我们会在你的在线 Demo 上按以下顺序操作，所有候选人相同。 输入一部提供过的作品，查看给出的主题方向，选一套生成界面。 与参考作品并排对比精度。 换一套主题重新生成，对比两套的差异。 改变状态栏的数据，检查是否破版。 做 2 次布局调整。 做 8 次局部修改，每次对比修改前后的截图，核对其他部分是否不变。 撤回其中 2 次修改。 切到 390×844 的手机尺寸查看。 输入 N 部你没见过、题材不同的作品，重复第 1–6 步。 完整作品预算 2 万元 有能代表审美水平和 agent 制作能力的朋友可以联系我提供作品，我会给出具体试题 如果没有能代表相关能力作品的朋友请不要联系我，如果你觉得自己有能力，但没作品，那也请做一个能代表能力的作品再来联系，降低大家的沟通成本，谢谢 联系邮箱（ Base64 ）：cGVhY2hsYW5kYWlAZ21haWwuY29t 联系 TG （ Base64 ）：QGN6YWs5</p>
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区" href="https://eleduck.com/posts/OGfq9k" target="_blank" rel="noreferrer">
-      <h3>【志愿者发布】海外社媒创意编导/全球远程/可兼职</h3>
-      
-      <p class="meta">国内　电鸭社区　建站与电商　发布 2026-12-26　预算 未见</p>
-      <p class="label">工作内容</p>
-      <p>⚠️ ⚠️⚠️<br><br>* 此信息是社区志愿者的友情搜集发布，旨在帮助大家看到更多的工作机会。<br>* 联系时请如实向招聘方说明是在“电鸭社区”看到的，尊重志愿者为此付出的时间；<br>* 互联网信息鱼龙混杂，志愿者已按经验尽力作出筛选；但无法100%保证每个职位信息的真实性、实效性并承担相应责任，需要大家自行识别判断，谢谢理解：）<br>* 如果沟通后觉得职位已过期或者有问题，也欢迎点击“举报”；我们核实后会退还并额外奖励电量。<br>#<br><br>远程工作｜欢迎网感好的留子	/ 兼职 / 全职｜优秀者可全球远程<br>- 工作地点： 公司 Base 广州，优秀者支持全球远程办公（Fully Remote），不限国家及城市<br>- 工作形式： 兼职/全职均可<br>	<br>我们希望你：<br>- 有很强的北美社媒网感：日常深度使用英文社媒，熟悉北美互联网文化、流行梗、视觉审美及内容表达方式，对新鲜、有趣、有传播潜力的内容有敏锐的判断<br>- 有海外学习、生活或工作经历，熟悉北美本土文化，能够用自然、地道的英文进行内容创作<br>- 脑洞大，有创作欲，善于从热门内容中获取灵感，并结合不同的产品及商业场景进行二次创作<br>- 熟练使用AI创作工具：具备AI图片、视频生成等实际操作经验，乐于探索最新的AI模型及创作方法<br>- 有较强的自驱力、好奇心和动手能力，愿意主动尝试及验证自己的想法<br>	<br>加分项：<br>- 有独立运营英文社媒账号或从0到1起号的经历<br>- 有海外品牌、Marketing Agency、DTC电商或广告创意相关经验<br>- 有个人AI视频作品集，或曾制作过具有较好传播效果的内容<br>	<br>不限专业及工作年限，优秀在校生同样欢迎。相比过往的学历、履历和账号粉丝量，我们更看重你的网感、创意和实际动手能力~<br><br>点下方邮箱申请<br><br>请提供以下资料：<br>1、个人介绍及海外经历<br>2、过往视频作品、个人社媒账号或作品集<br>3、2–3个你平时喜欢的海外社媒账号，以及喜欢它们的原因<br>4、意向工作形式（兼职/全职）</p>
-      <span class="go">打开原帖</span>
-    </a>
-    
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="电鸭社区" href="https://eleduck.com/posts/82fA08" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-tags="ESP32|ESP32开发" data-site="电鸭社区" href="https://eleduck.com/posts/82fA08" target="_blank" rel="noreferrer">
       <h3>【远程外包】ESP32硬件开发项目外包</h3>
       
-      <p class="meta">国内　电鸭社区　软件开发　发布 2026-12-26　预算 未见</p>
+      <p class="meta">国内　电鸭社区　ESP32、ESP32开发　发布 2026-12-26　预算 未见</p>
       <p class="label">工作内容</p>
       <p>各位大佬好，有一个室内飞行气球的项目，急需有经验的 ESP32 硬件开发服务。<br><br>【硬件需求】<br>主控：ESP32-S3 或 ESP32-P4，带Wi-Fi热点<br>电机： 1 个控制升降，2 个扑翼或2个控制前进后退<br>陀螺仪IMU：读取姿态<br>摄像头<br>其他：气球，桨叶，电池<br>软件：手机或电脑接入WiFi，控制飞行，实时显示镜头视频<br>【工作内容】<br>完成设计。<br>完成基础固件，调试飞行参数，跑通飞行控制、视频等核心功能。<br><br>具体外包方式和费用，有兴趣的大佬请微信联系。谢谢</p>
       <span class="go">打开原帖</span>
     </a>
     
-    <a class="card entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区" href="https://eleduck.com/posts/5Bfxlz" target="_blank" rel="noreferrer">
+    <a class="card entry" data-region="国内" data-kind="项目需求" data-tags="上位机|EtherCAT|工业自动化" data-site="电鸭社区" href="https://eleduck.com/posts/5Bfxlz" target="_blank" rel="noreferrer">
       <h3>【接受远程】工业自动化控制工程师（上位机 / EtherCAT 方向）</h3>
       
-      <p class="meta">国内　电鸭社区　AI与自动化　发布 2026-12-26　预算 未见</p>
+      <p class="meta">国内　电鸭社区　上位机、EtherCAT、工业自动化　发布 2026-12-26　预算 未见</p>
       <p class="label">工作内容</p>
       <p>项目介绍<br>我们正在开展一项选择性波峰焊设备的控制系统及程序优化项目。设备目前已正常运行，希望通过软件及控制系统优化，进一步提升生产效率、设备稳定性和操作体验。<br><br>主要工作<br><br>* 优化上位机程序、多轴运动控制及电机运行参数；<br>* 在保证设备安全的前提下，实现整机提速；<br>* 优化助焊剂喷涂系统及焊接工艺控制；<br>* 改进 HMI 操作界面、调机参数及工艺补偿功能；<br>* 参与锡炉、电磁泵等相关设备调试。<br><br>技术要求<br><br>* 熟悉工业自动化、上位机开发及 EtherCAT 总线运动控制；<br>* 有伺服电机、步进电机及非标自动化设备开发经验；<br>* 具备独立分析、修改现有程序及解决设备控制问题的能力；<br>* 熟悉升立德运动控制器，或有 SMT、波峰焊设备相关经验者优先。<br><br>合作方式<br><br>* 接受远程协作；<br>* 如涉及实机联调，具体方式另行协商；<br>* 合作周期及费用面议。<br><br>如何联系<br>欢迎有相关项目经验的工程师私信，简单介绍个人技术背景及过往项目案例。</p>
       <span class="go">打开原帖</span>
@@ -171,7 +162,7 @@
     </section>
     <section data-list data-count-list>
       <h2>今日全部条目</h2>
-      <table><tr><th>标题与工作内容</th><th>来源</th><th>分类</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="V2EX 外包"><td><a href="https://www.v2ex.com/t/1267870" target="_blank" rel="noreferrer">外包：2 万元预算，作品美化 Agent：实现不同主题的高精度交互游玩界面</a><p class="work">这是一个针对类似酒馆 AI 作品的美化 agent 工具 输入 json 作品设定，自动分析作品的世界观，玩法，对应这个玩法拆解合适的游玩界面布局（带各种状态栏，以对话为主要交互方式的类似游戏游玩界面），并针对作品题材设计高精度的界面与交互细节 创作者再通过多轮对话调整布局、修改局部。 我们会提供 3–5 部参考作品的链接，它们是本题的精度标尺。“精度相似”指两点：页面包含的元素种类和数量在同一级别，页面和素材的精细程度在同一级别。 参考作品只用来对齐水准，不是模仿对象。你的 Agent 要根据输入作品的内容做分析，生成全新主题的界面，只是看起来与参考作品同样美观。照搬参考作品的配色、布局或素材不得分。 本题考三件事：你的审美，Agent 输出页面的精度和美观度，以及多轮对话中只改局部的能力。 验收步骤 我们会在你的在线 Demo 上按以下顺序操作，所有候选人相同。 输入一部提供过的作品，查看给出的主题方向，选一套生成界面。 与参考作品并排对比精度。 换一套主题重新生成，对比两套的差异。 改变状态栏的数据，检查是否破版。 做 2 次布局调整。 做 8 次局部修改，每次对比修改前后的截图，核对其他部分是否不变。 撤回其中 2 次修改。 切到 390×844 的手机尺寸查看。 输入 N 部你没见过、题材不同的作品，重复第 1–6 步。 完整作品预算 2 万元 有能代表审美水平和 agent 制作能力的朋友可以联系我提供作品，我会给出具体试题 如果没有能代表相关能力作品的朋友请不要联系我，如果你觉得自己有能力，但没作品，那也请做一个能代表能力的作品再来联系，降低大家的沟通成本，谢谢 联系邮箱（ Base64 ）：cGVhY2hsYW5kYWlAZ21haWwuY29t 联系 TG （ Base64 ）：QGN6YWs5</p></td><td>国内 V2EX 外包</td><td>AI与自动化</td><td>2 万</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="建站与电商" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/OGfq9k" target="_blank" rel="noreferrer">【志愿者发布】海外社媒创意编导/全球远程/可兼职</a><p class="work">⚠️ ⚠️⚠️<br><br>* 此信息是社区志愿者的友情搜集发布，旨在帮助大家看到更多的工作机会。<br>* 联系时请如实向招聘方说明是在“电鸭社区”看到的，尊重志愿者为此付出的时间；<br>* 互联网信息鱼龙混杂，志愿者已按经验尽力作出筛选；但无法100%保证每个职位信息的真实性、实效性并承担相应责任，需要大家自行识别判断，谢谢理解：）<br>* 如果沟通后觉得职位已过期或者有问题，也欢迎点击“举报”；我们核实后会退还并额外奖励电量。<br>#<br><br>远程工作｜欢迎网感好的留子	/ 兼职 / 全职｜优秀者可全球远程<br>- 工作地点： 公司 Base 广州，优秀者支持全球远程办公（Fully Remote），不限国家及城市<br>- 工作形式： 兼职/全职均可<br>	<br>我们希望你：<br>- 有很强的北美社媒网感：日常深度使用英文社媒，熟悉北美互联网文化、流行梗、视觉审美及内容表达方式，对新鲜、有趣、有传播潜力的内容有敏锐的判断<br>- 有海外学习、生活或工作经历，熟悉北美本土文化，能够用自然、地道的英文进行内容创作<br>- 脑洞大，有创作欲，善于从热门内容中获取灵感，并结合不同的产品及商业场景进行二次创作<br>- 熟练使用AI创作工具：具备AI图片、视频生成等实际操作经验，乐于探索最新的AI模型及创作方法<br>- 有较强的自驱力、好奇心和动手能力，愿意主动尝试及验证自己的想法<br>	<br>加分项：<br>- 有独立运营英文社媒账号或从0到1起号的经历<br>- 有海外品牌、Marketing Agency、DTC电商或广告创意相关经验<br>- 有个人AI视频作品集，或曾制作过具有较好传播效果的内容<br>	<br>不限专业及工作年限，优秀在校生同样欢迎。相比过往的学历、履历和账号粉丝量，我们更看重你的网感、创意和实际动手能力~<br><br>点下方邮箱申请<br><br>请提供以下资料：<br>1、个人介绍及海外经历<br>2、过往视频作品、个人社媒账号或作品集<br>3、2–3个你平时喜欢的海外社媒账号，以及喜欢它们的原因<br>4、意向工作形式（兼职/全职）</p></td><td>国内 电鸭社区</td><td>建站与电商</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="软件开发" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/82fA08" target="_blank" rel="noreferrer">【远程外包】ESP32硬件开发项目外包</a><p class="work">各位大佬好，有一个室内飞行气球的项目，急需有经验的 ESP32 硬件开发服务。<br><br>【硬件需求】<br>主控：ESP32-S3 或 ESP32-P4，带Wi-Fi热点<br>电机： 1 个控制升降，2 个扑翼或2个控制前进后退<br>陀螺仪IMU：读取姿态<br>摄像头<br>其他：气球，桨叶，电池<br>软件：手机或电脑接入WiFi，控制飞行，实时显示镜头视频<br>【工作内容】<br>完成设计。<br>完成基础固件，调试飞行参数，跑通飞行控制、视频等核心功能。<br><br>具体外包方式和费用，有兴趣的大佬请微信联系。谢谢</p></td><td>国内 电鸭社区</td><td>软件开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-category="AI与自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/5Bfxlz" target="_blank" rel="noreferrer">【接受远程】工业自动化控制工程师（上位机 / EtherCAT 方向）</a><p class="work">项目介绍<br>我们正在开展一项选择性波峰焊设备的控制系统及程序优化项目。设备目前已正常运行，希望通过软件及控制系统优化，进一步提升生产效率、设备稳定性和操作体验。<br><br>主要工作<br><br>* 优化上位机程序、多轴运动控制及电机运行参数；<br>* 在保证设备安全的前提下，实现整机提速；<br>* 优化助焊剂喷涂系统及焊接工艺控制；<br>* 改进 HMI 操作界面、调机参数及工艺补偿功能；<br>* 参与锡炉、电磁泵等相关设备调试。<br><br>技术要求<br><br>* 熟悉工业自动化、上位机开发及 EtherCAT 总线运动控制；<br>* 有伺服电机、步进电机及非标自动化设备开发经验；<br>* 具备独立分析、修改现有程序及解决设备控制问题的能力；<br>* 熟悉升立德运动控制器，或有 SMT、波峰焊设备相关经验者优先。<br><br>合作方式<br><br>* 接受远程协作；<br>* 如涉及实机联调，具体方式另行协商；<br>* 合作周期及费用面议。<br><br>如何联系<br>欢迎有相关项目经验的工程师私信，简单介绍个人技术背景及过往项目案例。</p></td><td>国内 电鸭社区</td><td>AI与自动化</td><td>未见</td></tr></table>
+      <table><tr><th>标题与工作内容</th><th>来源</th><th>标签</th><th>预算</th></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-tags="作品美化|交互界面" data-site="V2EX 外包"><td><a href="https://www.v2ex.com/t/1267870" target="_blank" rel="noreferrer">外包：2 万元预算，作品美化 Agent：实现不同主题的高精度交互游玩界面</a><p class="work">这是一个针对类似酒馆 AI 作品的美化 agent 工具 输入 json 作品设定，自动分析作品的世界观，玩法，对应这个玩法拆解合适的游玩界面布局（带各种状态栏，以对话为主要交互方式的类似游戏游玩界面），并针对作品题材设计高精度的界面与交互细节 创作者再通过多轮对话调整布局、修改局部。 我们会提供 3–5 部参考作品的链接，它们是本题的精度标尺。“精度相似”指两点：页面包含的元素种类和数量在同一级别，页面和素材的精细程度在同一级别。 参考作品只用来对齐水准，不是模仿对象。你的 Agent 要根据输入作品的内容做分析，生成全新主题的界面，只是看起来与参考作品同样美观。照搬参考作品的配色、布局或素材不得分。 本题考三件事：你的审美，Agent 输出页面的精度和美观度，以及多轮对话中只改局部的能力。 验收步骤 我们会在你的在线 Demo 上按以下顺序操作，所有候选人相同。 输入一部提供过的作品，查看给出的主题方向，选一套生成界面。 与参考作品并排对比精度。 换一套主题重新生成，对比两套的差异。 改变状态栏的数据，检查是否破版。 做 2 次布局调整。 做 8 次局部修改，每次对比修改前后的截图，核对其他部分是否不变。 撤回其中 2 次修改。 切到 390×844 的手机尺寸查看。 输入 N 部你没见过、题材不同的作品，重复第 1–6 步。 完整作品预算 2 万元 有能代表审美水平和 agent 制作能力的朋友可以联系我提供作品，我会给出具体试题 如果没有能代表相关能力作品的朋友请不要联系我，如果你觉得自己有能力，但没作品，那也请做一个能代表能力的作品再来联系，降低大家的沟通成本，谢谢 联系邮箱（ Base64 ）：cGVhY2hsYW5kYWlAZ21haWwuY29t 联系 TG （ Base64 ）：QGN6YWs5</p></td><td>国内 V2EX 外包</td><td>作品美化、交互界面</td><td>2 万</td></tr><tr class="entry" data-region="国内" data-kind="招聘合伙" data-tags="社交媒体运营|海外社媒运营|创意编导" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/OGfq9k" target="_blank" rel="noreferrer">【志愿者发布】海外社媒创意编导/全球远程/可兼职</a><p class="work">⚠️ ⚠️⚠️<br><br>* 此信息是社区志愿者的友情搜集发布，旨在帮助大家看到更多的工作机会。<br>* 联系时请如实向招聘方说明是在“电鸭社区”看到的，尊重志愿者为此付出的时间；<br>* 互联网信息鱼龙混杂，志愿者已按经验尽力作出筛选；但无法100%保证每个职位信息的真实性、实效性并承担相应责任，需要大家自行识别判断，谢谢理解：）<br>* 如果沟通后觉得职位已过期或者有问题，也欢迎点击“举报”；我们核实后会退还并额外奖励电量。<br>#<br><br>远程工作｜欢迎网感好的留子	/ 兼职 / 全职｜优秀者可全球远程<br>- 工作地点： 公司 Base 广州，优秀者支持全球远程办公（Fully Remote），不限国家及城市<br>- 工作形式： 兼职/全职均可<br>	<br>我们希望你：<br>- 有很强的北美社媒网感：日常深度使用英文社媒，熟悉北美互联网文化、流行梗、视觉审美及内容表达方式，对新鲜、有趣、有传播潜力的内容有敏锐的判断<br>- 有海外学习、生活或工作经历，熟悉北美本土文化，能够用自然、地道的英文进行内容创作<br>- 脑洞大，有创作欲，善于从热门内容中获取灵感，并结合不同的产品及商业场景进行二次创作<br>- 熟练使用AI创作工具：具备AI图片、视频生成等实际操作经验，乐于探索最新的AI模型及创作方法<br>- 有较强的自驱力、好奇心和动手能力，愿意主动尝试及验证自己的想法<br>	<br>加分项：<br>- 有独立运营英文社媒账号或从0到1起号的经历<br>- 有海外品牌、Marketing Agency、DTC电商或广告创意相关经验<br>- 有个人AI视频作品集，或曾制作过具有较好传播效果的内容<br>	<br>不限专业及工作年限，优秀在校生同样欢迎。相比过往的学历、履历和账号粉丝量，我们更看重你的网感、创意和实际动手能力~<br><br>点下方邮箱申请<br><br>请提供以下资料：<br>1、个人介绍及海外经历<br>2、过往视频作品、个人社媒账号或作品集<br>3、2–3个你平时喜欢的海外社媒账号，以及喜欢它们的原因<br>4、意向工作形式（兼职/全职）</p></td><td>国内 电鸭社区</td><td>社交媒体运营、海外社媒运营、创意编导</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-tags="ESP32|ESP32开发" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/82fA08" target="_blank" rel="noreferrer">【远程外包】ESP32硬件开发项目外包</a><p class="work">各位大佬好，有一个室内飞行气球的项目，急需有经验的 ESP32 硬件开发服务。<br><br>【硬件需求】<br>主控：ESP32-S3 或 ESP32-P4，带Wi-Fi热点<br>电机： 1 个控制升降，2 个扑翼或2个控制前进后退<br>陀螺仪IMU：读取姿态<br>摄像头<br>其他：气球，桨叶，电池<br>软件：手机或电脑接入WiFi，控制飞行，实时显示镜头视频<br>【工作内容】<br>完成设计。<br>完成基础固件，调试飞行参数，跑通飞行控制、视频等核心功能。<br><br>具体外包方式和费用，有兴趣的大佬请微信联系。谢谢</p></td><td>国内 电鸭社区</td><td>ESP32、ESP32开发</td><td>未见</td></tr><tr class="entry" data-region="国内" data-kind="项目需求" data-tags="上位机|EtherCAT|工业自动化" data-site="电鸭社区"><td><a href="https://eleduck.com/posts/5Bfxlz" target="_blank" rel="noreferrer">【接受远程】工业自动化控制工程师（上位机 / EtherCAT 方向）</a><p class="work">项目介绍<br>我们正在开展一项选择性波峰焊设备的控制系统及程序优化项目。设备目前已正常运行，希望通过软件及控制系统优化，进一步提升生产效率、设备稳定性和操作体验。<br><br>主要工作<br><br>* 优化上位机程序、多轴运动控制及电机运行参数；<br>* 在保证设备安全的前提下，实现整机提速；<br>* 优化助焊剂喷涂系统及焊接工艺控制；<br>* 改进 HMI 操作界面、调机参数及工艺补偿功能；<br>* 参与锡炉、电磁泵等相关设备调试。<br><br>技术要求<br><br>* 熟悉工业自动化、上位机开发及 EtherCAT 总线运动控制；<br>* 有伺服电机、步进电机及非标自动化设备开发经验；<br>* 具备独立分析、修改现有程序及解决设备控制问题的能力；<br>* 熟悉升立德运动控制器，或有 SMT、波峰焊设备相关经验者优先。<br><br>合作方式<br><br>* 接受远程协作；<br>* 如涉及实机联调，具体方式另行协商；<br>* 合作周期及费用面议。<br><br>如何联系<br>欢迎有相关项目经验的工程师私信，简单介绍个人技术背景及过往项目案例。</p></td><td>国内 电鸭社区</td><td>上位机、EtherCAT、工业自动化</td><td>未见</td></tr></table>
     </section>
     </main>
   <script>
@@ -189,10 +180,13 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = { region: "all", category: "all", site: "all" };
+      var selected = { region: "all", tag: "all", site: "all" };
+      function hasTag(el, tag) {
+        return ("|" + (el.dataset.tags || "") + "|").indexOf("|" + tag + "|") >= 0;
+      }
       function match(el) {
         if (selected.region !== "all" && el.dataset.region !== selected.region) return false;
-        if (selected.category !== "all" && el.dataset.category !== selected.category) return false;
+        if (selected.tag !== "all" && !hasTag(el, selected.tag)) return false;
         if (selected.site !== "all" && el.dataset.site !== selected.site) return false;
         return true;
       }
@@ -204,7 +198,8 @@
         });
       }
       function entries() {
-        return Array.prototype.slice.call(document.querySelectorAll(".entry"));
+        var list = document.querySelector("[data-count-list]") || document;
+        return Array.prototype.slice.call(list.querySelectorAll(".entry"));
       }
       function recount() {
         var rows = entries();
@@ -214,9 +209,9 @@
           var count = 0;
           rows.forEach(function (el) {
             if (selected.region !== "all" && el.dataset.region !== selected.region) return;
-            if (group === "category" && selected.site !== "all" && el.dataset.site !== selected.site) return;
-            if (group === "site" && selected.category !== "all" && el.dataset.category !== selected.category) return;
-            if (group === "category" && el.dataset.category === value) count += 1;
+            if (group === "tag" && selected.site !== "all" && el.dataset.site !== selected.site) return;
+            if (group === "site" && selected.tag !== "all" && !hasTag(el, selected.tag)) return;
+            if (group === "tag" && hasTag(el, value)) count += 1;
             if (group === "site" && el.dataset.site === value) count += 1;
           });
           var num = node.querySelector("b");
@@ -253,7 +248,7 @@
         var group = button.dataset.group || "region";
         var value = button.dataset.value || "all";
         if (group === "region" && value === "all") {
-          selected = { region: "all", category: "all", site: "all" };
+          selected = { region: "all", tag: "all", site: "all" };
         } else if (group !== "region" && selected[group] === value) {
           selected[group] = "all";
         } else {

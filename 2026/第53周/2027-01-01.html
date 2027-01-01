@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026年第53周 · 1月1日需求日报</title>
+  <style>
+    :root { --ink: #1b2430; --muted: #5d6b78; --line: #e4e0d8; --paper: #f6f3ee; --card: #fffdf9; --teal: #143f4c; --teal-2: #1f6a78; --hot: #c45c26; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--paper); color: var(--ink); }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; padding: 22px 28px 18px; border-bottom: 1px solid var(--line); background: rgba(255,253,249,.92); }
+    header h1 { margin: 0; font-size: 28px; letter-spacing: .04em; }
+    header p { margin: 6px 0 0; color: var(--muted); line-height: 1.6; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    nav a, .ghost, .primary { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 999px; text-decoration: none; font: inherit; cursor: pointer; }
+    nav a, .ghost { color: var(--teal); background: #fff; border: 1px solid var(--line); }
+    .primary { color: #fff; background: var(--teal); border: 1px solid var(--teal); }
+    main { max-width: 1120px; margin: 0 auto; padding: 22px 20px 40px; }
+    body.board { min-height: 100vh; }
+    body.board main { max-width: none; min-height: calc(100vh - 92px); padding: 20px 28px 28px; }
+    body.board:fullscreen, body.board:-webkit-full-screen { background: var(--paper); overflow: auto; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 16px; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    h3 { margin: 0 0 10px; font-size: 15px; }
+    .kicker { margin: 0 0 6px; color: var(--teal-2); font-size: 13px; letter-spacing: .08em; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpis div, .rank div { background: #f3efe8; border-radius: 16px; padding: 14px 16px; }
+    .kpis b, .rank b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.03em; }
+    .kpis span, .rank span { color: var(--muted); font-size: 13px; }
+    .board-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .board-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 16px; }
+    .bars { display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 12em 1fr 6.5em; gap: 10px; align-items: center; }
+    .bar { background: #ece7df; border-radius: 999px; height: 10px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+    .rank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .rank span { display: block; margin-top: 6px; line-height: 1.45; }
+    .rank div:first-child { background: #143f4c; color: #fff; }
+    .rank div:first-child span { color: #d5e6ea; }
+    .days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .days a, .days span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: inherit; text-decoration: none; background: #fff; font-size: 13px; }
+    .days .pending { color: #8a5a00; }
+    .weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .weeks a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; }
+    .weeks a:hover { border-color: var(--teal); }
+    .weeks b { display: block; font-size: 28px; margin: 8px 0; }
+    .region-tags { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+    .region-tags .main-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: #f3efe8; border-bottom: 1px solid var(--line); }
+    .region-tags .main-tags button.pick { min-height: 64px; border: 0; border-radius: 0; background: transparent; padding: 10px 8px; font-size: 16px; box-shadow: none; }
+    .region-tags .main-tags button.pick b { font-size: 22px; }
+    .region-tags .main-tags button.pick:hover { border-color: transparent; background: #ebe6de; }
+    .region-tags .main-tags button.pick.on { background: #fff; color: var(--teal); border-bottom: 3px solid var(--teal); }
+    .region-tags .data-tags { padding: 14px 16px 16px; }
+    .data-tags { display: grid; gap: 10px; }
+    .data-tags h3 { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .data-tags .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.pick { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; cursor: pointer; color: inherit; font: inherit; font-size: 24px; }
+    button.pick b { font-size: 32px; line-height: 1; }
+    button.tag { appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+    button.tag b { font-size: 14px; }
+    button.tag:hover { border-color: var(--teal-2); }
+    button.tag.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+    button.tag[hidden] { display: none; }
+    .week-title { margin: 0 0 14px; font-size: 28px; font-weight: 700; letter-spacing: .02em; }
+    button.pick:hover { border-color: var(--teal-2); }
+    button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .entry[hidden] { display: none; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+    th:nth-child(1), td:nth-child(1) { width: 58%; }
+    th:nth-child(2), td:nth-child(2) { width: 16%; }
+    th:nth-child(3), td:nth-child(3) { width: 14%; }
+    th:nth-child(4), td:nth-child(4) { width: 12%; }
+    table.history th:nth-child(1), table.history td:nth-child(1) { width: 24%; }
+    table.history th:nth-child(2), table.history td:nth-child(2) { width: 36%; }
+    table.history th:nth-child(3), table.history td:nth-child(3) { width: 16%; }
+    table.history th:nth-child(4), table.history td:nth-child(4) { width: 24%; }
+    table.history a { color: var(--teal); }
+    a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
+    a.card:hover { border-color: var(--teal); }
+    a.card h3 { margin: 0 0 6px; color: var(--teal); }
+    .meta, .orig, .note { color: var(--muted); font-size: 13px; }
+    .label { color: var(--teal); font-size: 13px; font-weight: bold; }
+    section p { margin: 0 0 10px; line-height: 1.75; }
+    a.card p { margin: 0 0 8px; line-height: 1.7; }
+    td .work, .work { margin: 8px 0 0; line-height: 1.75; color: var(--ink); }
+    .go { color: var(--teal-2); font-size: 13px; }
+    .pending { color: #8a5a00; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; background: #f3efe8; font-size: 12px; }
+    @media (max-width: 860px) {
+      header { flex-direction: column; align-items: flex-start; padding: 18px 16px; }
+      body.board main, main { padding: 16px; }
+      .kpis, .board-grid, .rank { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 7em 1fr 5.5em; }
+    }
+    @media (max-width: 560px) {
+      .kpis, .board-grid, .rank { grid-template-columns: 1fr; }
+    }
+    </style>
+</head>
+<body class="">
+  <header>
+    <div>
+      <h1>互联网热门需求</h1>
+      
+    </div>
+    <nav>
+      <a href="https://czymark.github.io/demand-nav/">导航</a>
+      <a href="../../index.html">全部周次</a>
+      <a href="index.html">本周看板</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <p class="kicker">2026年第53周 · 1月1日</p>
+      
+    <div class="region-tags" data-filters>
+      <div class="main-tags">
+        <button type="button" class="pick on" data-group="region" data-value="all"><b>18</b><span>全部</span></button>
+        <button type="button" class="pick" data-group="region" data-value="国内"><b>0</b><span>国内</span></button>
+        <button type="button" class="pick" data-group="region" data-value="国外"><b>18</b><span>国外</span></button>
+      </div>
+      <div class="data-tags">
+        <h3>按标签</h3>
+        <div class="tag-row"><button type="button" class="tag" data-group="tag" data-value="Android"><b>2</b><span>Android</span></button><button type="button" class="tag" data-group="tag" data-value="AI视频"><b>2</b><span>AI视频</span></button><button type="button" class="tag" data-group="tag" data-value="网站开发服务"><b>1</b><span>网站开发服务</span></button><button type="button" class="tag" data-group="tag" data-value="一页网站"><b>1</b><span>一页网站</span></button><button type="button" class="tag" data-group="tag" data-value="视频剪辑"><b>1</b><span>视频剪辑</span></button><button type="button" class="tag" data-group="tag" data-value="法律文书"><b>1</b><span>法律文书</span></button><button type="button" class="tag" data-group="tag" data-value="校对"><b>1</b><span>校对</span></button><button type="button" class="tag" data-group="tag" data-value="Instagram Reels"><b>1</b><span>Instagram Reels</span></button><button type="button" class="tag" data-group="tag" data-value="社交媒体运营"><b>1</b><span>社交媒体运营</span></button><button type="button" class="tag" data-group="tag" data-value="摄影"><b>1</b><span>摄影</span></button><button type="button" class="tag" data-group="tag" data-value="大模型微调"><b>1</b><span>大模型微调</span></button><button type="button" class="tag" data-group="tag" data-value="LoRA微调"><b>1</b><span>LoRA微调</span></button></div>
+        <h3>按来源</h3>
+        <div class="tag-row"><button type="button" class="tag" data-group="site" data-value="Freelancer"><b>18</b><span>Freelancer</span></button></div>
+      </div>
+    </div>
+    
+    </section>
+    <section data-list>
+      <h2>今日值得看的项目需求</h2>
+      
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="写入心动个人信件" data-site="Freelancer" href="https://www.freelancer.com/projects/writing/Write-Heartfelt-Personal-Message-40891755" target="_blank" rel="noreferrer">
+      <h3>写入心动个人信件</h3>
+      <p class="orig">原文标题：Write a Heartfelt Personal Message</p>
+      <p class="meta">国外　Freelancer　写入心动个人信件　发布 2027-01-01　预算 $2.0-8.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要帮助 写或编辑个人信息给某人。 信息应该以自然、真诚和深思熟虑的方式明确表达我的感受或赞赏。 请保持语气的温和和个性化,同时确保措辞清晰清晰,清晰.</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="网站开发服务" data-site="Freelancer" href="https://www.freelancer.com/projects/web-development/Repair-Service-Website-With-Booking" target="_blank" rel="noreferrer">
+      <h3>维修服务网站</h3>
+      <p class="orig">原文标题：Repair Service Website With Booking</p>
+      <p class="meta">国外　Freelancer　网站开发服务　发布 2027-01-01　预算 $15.0-25.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要用我已有的源代码建立我的网站 我的标志和电话号码必须是前面和中间的,这样顾客可以迅速联系我,特别是紧急服务. 网站应让客户要求修理,选择服务,查看价格,报价,捆绑多种工作的选项,并阅读修理细节. 客户在提交修理申请时,必须能够在网上选择可用的日期和时间。 请明确显示我的标准费率:第一小时为100美元,第二小时至第八小时为每小时75美元,下班后紧急服务为每小时175美元. 我正常的工作时间是周一至周五,9:00至5:00. 修理申请表应询问客户:“修理的时间表是什么?” 完成的网站应具有响应性,易于浏览,并可供客户在线预订修理服务。</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="建立社区婚姻平台" data-site="Freelancer" href="https://www.freelancer.com/projects/web-development/Build-Community-Matrimony-Platform" target="_blank" rel="noreferrer">
+      <h3>建立社区婚姻平台</h3>
+      <p class="orig">原文标题：Build Community Matrimony Platform</p>
+      <p class="meta">国外　Freelancer　建立社区婚姻平台　发布 2027-01-01　预算 $3000.0-5000.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要一个以社区为中心的婚姻平台, 最初设计为一个特定的文化或宗教社区, 其经验集中于信任、有意义的联系以及严肃的婚姻匹配, 第一版应当包括成员注册,配置创建,搜索,以及基本匹配. 概况必须通过平台检查的政府身份证加以核实,以帮助保持真实性和成员信心。 社区特征应当是核心产品的一部分,而不是附加产品。 成员需要能够: - 加入社区团体和讨论 - 私下实时聊天 请建立一个清洁,安全,反应灵敏的平台,支持这些核心工作流程,并为未来的扩展留有空间,例如额外的社区特色和活动.</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="一页网站" data-site="Freelancer" href="https://www.freelancer.com/projects/web-design/Recreate-Carrd-One-Page-Website" target="_blank" rel="noreferrer">
+      <h3>重建 Card 一页网站模板</h3>
+      <p class="orig">原文标题：Recreate Carrd One-Page Website Template</p>
+      <p class="meta">国外　Freelancer　一页网站　发布 2027-01-01　预算 $10.0-30.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要一个在Carrd. 请匹配原设计的所有内容,包括布局,区域,颜色,字体,链接,以及表格. 要让事情变得非常简单,可以使用占位符文本和图像,同时保留原始的页面结构和视觉风格. 如果您觉得应该改变或添加任何内容,以使网站更加有用或信息化,可以随意添加. 我会通过电子邮件分享卡尔德计划,</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="视频剪辑" data-site="Freelancer" href="https://www.freelancer.com/projects/social-media-marketing/Creative-Social-Video-Editing" target="_blank" rel="noreferrer">
+      <h3>创意社会视频编辑</h3>
+      <p class="orig">原文标题：Creative Social Video Editing</p>
+      <p class="meta">国外　Freelancer　视频剪辑　发布 2027-01-01　预算 $15.0-25.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要为社交媒体文章设计的短片进行创造性编辑。 最终的影片应该优化: - TikTok和Instagram Reels - YouTube Shorts I&#x27;m looking for interest, 光线化的编辑, 请发送平台准备的视频文件 。</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="新闻稿撰写和分发" data-site="Freelancer" href="https://www.freelancer.com/projects/public-relations/Press-Release-Writing-Distribution" target="_blank" rel="noreferrer">
+      <h3>新闻稿撰写和分发</h3>
+      <p class="orig">原文标题：Press Release Writing and Distribution</p>
+      <p class="meta">国外　Freelancer　新闻稿撰写和分发　发布 2027-01-01　预算 $30.0-250.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要为新网站或服务发布撰写专业新闻稿,然后提交给国家新闻网站和媒体。 请让我知道,有多少话和多少地方将同我的链接一起提交。 还有你所有东西的总价 我厌倦了人们低价竞价 当他们的实际工作要多得多 发布会应当以有新闻价值的方式清晰地发布公告,能够引起记者和大媒体的注意. 请同时处理编写和提交过程,并提供提交文件的渠道的确认。</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="法律文书" data-site="Freelancer" href="https://www.freelancer.com/projects/paralegal-services/Federal-Civil-Rights-Paralegal-Support" target="_blank" rel="noreferrer">
+      <h3>联邦公民权利法律助理支助</h3>
+      <p class="orig">原文标题：Federal Civil Rights Paralegal Support</p>
+      <p class="meta">国外　Freelancer　法律文书　发布 2027-01-01　预算 $30.0-250.0</p>
+      <p class="label">工作内容</p>
+      <p>寻求联邦诉讼律师-公民权利 案件一正在寻找一位有经验的联邦诉讼律师助理,协助为美国俄勒冈地区地区法院可能审理的联邦公民权利案件整理和准备材料. 该事项涉及侵犯公民权利、正当程序和平等保护的指控,以及欺诈、威胁、执法不当行为的指控,以及夺取或扣留不动产和个人财产、车辆、火器和其他财物的指控。 这些记录涉及个人、政府官员和执法机构。 我还要整理证据,以便另行提交联邦当局,要求进行调查和追究刑事责任。 * 支持联邦民权诉讼的经验,最好是涉及《美国法典》第42编第1983条的案件和涉及政府官员或执法人员的索赔。 * 熟悉美国俄勒冈州地方法院的《联邦民事诉讼规则》和地方档案要求。 * 组织法院档案、笔录、信件、照片、报告、录音和其他证据的经验。 * 有能力根据我提供的资料编制编年表、文件索引、证人名单和展品清单。 * 以联邦表格、传票、民事封面单和申请方式编制法律文件并开展工作的经验,无需预付费用。 * 安全处理机密和敏感信息的能力。 * 酌情在律师监督下工作的经验。 我手上有俄勒冈州上诉案 巡回法庭证据听证请求 和与此事有关的其他记录 我想先回顾和讨论一下工作</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="Android" data-site="Freelancer" href="https://www.freelancer.com/projects/mobile-app-testing/Cricket-Lovers-Needed-Test-Android" target="_blank" rel="noreferrer">
+      <h3>板球爱好者需要测试 Android Cricket App(14天)</h3>
+      <p class="orig">原文标题：Cricket Lovers Needed to Test an Android Cricket App (14 Days)</p>
+      <p class="meta">国外　Freelancer　Android　发布 2027-01-01　预算 ₹600.0-1500.0</p>
+      <p class="label">工作内容</p>
+      <p>你喜欢板球吗? 帮助我们测试 ScoreBol, 一个Android的应用程序, 说活板球评论。 你们必须是一个真正的板球迷, • 每周至少3次现场比赛, 并尝试主要功能 —— 发送简短、诚实的反馈和任何问题的截图 —— 固定付款:每日或每小时1000印度男子联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛 我们想要诚实的反馈 不管好坏 应用,告诉我们1。 你的电话模型和Android版本2 你最喜欢的团队和球员, 为什么3。 你最后看的比赛 和你最喜欢的一刻 从它开始 开始你的建议与ScoreBol 这样我知道你已经读过描述。</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="Android" data-site="Freelancer" href="https://www.freelancer.com/projects/mobile-app-testing/Android-Testers-for-Wirdi" target="_blank" rel="noreferrer">
+      <h3>Wirdi 的15个Android测试器</h3>
+      <p class="orig">原文标题：15 Android Testers for Wirdi</p>
+      <p class="meta">国外　Freelancer　Android　发布 2027-01-01　预算 $10.0-30.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要15个人用Android手机测试“Wirdi”, 请发送您在 Google Play 上使用的 Gmail 地址 。 我会给你发送测试链接 这样你就可以加入测试并安装应用程序。 您需要继续安装应用程序, 并连续14天选择 。 在此期间,请打开并使用该应用程序每天几分钟,然后发送一两个反馈说明. 您的反馈应当包括: - App崩溃,错误或功能无效 - 祈祷时间或通知的准确性 - 阿拉伯语文本,设计和使用方便</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="诉讼文档打字" data-site="Freelancer" href="https://www.freelancer.com/projects/microsoft-word/Lawsuit-Document-Typing" target="_blank" rel="noreferrer">
+      <h3>诉讼文档打字</h3>
+      <p class="orig">原文标题：Lawsuit Document Typing</p>
+      <p class="meta">国外　Freelancer　诉讼文档打字　发布 2027-01-01　预算 $15.0-25.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要一个诉讼文件打印出来。 这些文件目前已经输入,我需要用一个干净、格式化的微软Word文档。 要求: - 逐字打印副本 - 干净,格式化的文件,有标题和页码 - 主要主张和活动摘要 理想技能和经验: - 精通微软 Word - 面向细节 - 法律文件的经验</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="专业照片面部替换" data-site="Freelancer" href="https://www.freelancer.com/projects/image-processing/Professional-Photo-Face-Replacement" target="_blank" rel="noreferrer">
+      <h3>专业照片面部替换</h3>
+      <p class="orig">原文标题：Professional Photo Face Replacement</p>
+      <p class="meta">国外　Freelancer　专业照片面部替换　发布 2027-01-01　预算 ₹600.0-1500.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要在照片中完成面部替换,将一个面部替换为另一个面部,同时保持最终图像的清洁和可信. 请确保皮肤色调,照明,面部比例,边缘,整体混合自然匹配原照片. 最后交付品应当是经过编辑的高质量图像,没有明显的操纵面孔的迹象。</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    <a class="card entry" data-region="国外" data-kind="项目需求" data-tags="准备离婚令" data-site="Freelancer" href="https://www.freelancer.com/projects/family-law/Divorce-Decree-Preparation" target="_blank" rel="noreferrer">
+      <h3>准备离婚令</h3>
+      <p class="orig">原文标题：Divorce Decree Preparation</p>
+      <p class="meta">国外　Freelancer　准备离婚令　发布 2027-01-01　预算 $15.0-25.0</p>
+      <p class="label">工作内容</p>
+      <p>我需要帮助 准备新的离婚令。 一些术语仍在讨论之中,特别是关于儿童(监护、探访、支助)。 理想技能和经验:家庭法专门知识 -- -- 起草离婚法令的经验 -- -- 调解未决条款的技能 -- -- 儿童监护安排的知识</p>
+      <span class="go">打开原帖</span>
+    </a>
+    
+    </section>
+    <section data-list data-count-list>
+      <h2>今日全部条目</h2>
+      <table><tr><th>标题与工作内容</th><th>来源</th><th>标签</th><th>预算</th></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="写入心动个人信件" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/writing/Write-Heartfelt-Personal-Message-40891755" target="_blank" rel="noreferrer">写入心动个人信件</a><p class="work">我需要帮助 写或编辑个人信息给某人。 信息应该以自然、真诚和深思熟虑的方式明确表达我的感受或赞赏。 请保持语气的温和和个性化,同时确保措辞清晰清晰,清晰.</p></td><td>国外 Freelancer</td><td>写入心动个人信件</td><td>$2.0-8.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="网站开发服务" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/web-development/Repair-Service-Website-With-Booking" target="_blank" rel="noreferrer">维修服务网站</a><p class="work">我需要用我已有的源代码建立我的网站 我的标志和电话号码必须是前面和中间的,这样顾客可以迅速联系我,特别是紧急服务. 网站应让客户要求修理,选择服务,查看价格,报价,捆绑多种工作的选项,并阅读修理细节. 客户在提交修理申请时,必须能够在网上选择可用的日期和时间。 请明确显示我的标准费率:第一小时为100美元,第二小时至第八小时为每小时75美元,下班后紧急服务为每小时175美元. 我正常的工作时间是周一至周五,9:00至5:00. 修理申请表应询问客户:“修理的时间表是什么?” 完成的网站应具有响应性,易于浏览,并可供客户在线预订修理服务。</p></td><td>国外 Freelancer</td><td>网站开发服务</td><td>$15.0-25.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="建立社区婚姻平台" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/web-development/Build-Community-Matrimony-Platform" target="_blank" rel="noreferrer">建立社区婚姻平台</a><p class="work">我需要一个以社区为中心的婚姻平台, 最初设计为一个特定的文化或宗教社区, 其经验集中于信任、有意义的联系以及严肃的婚姻匹配, 第一版应当包括成员注册,配置创建,搜索,以及基本匹配. 概况必须通过平台检查的政府身份证加以核实,以帮助保持真实性和成员信心。 社区特征应当是核心产品的一部分,而不是附加产品。 成员需要能够: - 加入社区团体和讨论 - 私下实时聊天 请建立一个清洁,安全,反应灵敏的平台,支持这些核心工作流程,并为未来的扩展留有空间,例如额外的社区特色和活动.</p></td><td>国外 Freelancer</td><td>建立社区婚姻平台</td><td>$3000.0-5000.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="一页网站" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/web-design/Recreate-Carrd-One-Page-Website" target="_blank" rel="noreferrer">重建 Card 一页网站模板</a><p class="work">我需要一个在Carrd. 请匹配原设计的所有内容,包括布局,区域,颜色,字体,链接,以及表格. 要让事情变得非常简单,可以使用占位符文本和图像,同时保留原始的页面结构和视觉风格. 如果您觉得应该改变或添加任何内容,以使网站更加有用或信息化,可以随意添加. 我会通过电子邮件分享卡尔德计划,</p></td><td>国外 Freelancer</td><td>一页网站</td><td>$10.0-30.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="视频剪辑" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/social-media-marketing/Creative-Social-Video-Editing" target="_blank" rel="noreferrer">创意社会视频编辑</a><p class="work">我需要为社交媒体文章设计的短片进行创造性编辑。 最终的影片应该优化: - TikTok和Instagram Reels - YouTube Shorts I&#x27;m looking for interest, 光线化的编辑, 请发送平台准备的视频文件 。</p></td><td>国外 Freelancer</td><td>视频剪辑</td><td>$15.0-25.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="新闻稿撰写和分发" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/public-relations/Press-Release-Writing-Distribution" target="_blank" rel="noreferrer">新闻稿撰写和分发</a><p class="work">我需要为新网站或服务发布撰写专业新闻稿,然后提交给国家新闻网站和媒体。 请让我知道,有多少话和多少地方将同我的链接一起提交。 还有你所有东西的总价 我厌倦了人们低价竞价 当他们的实际工作要多得多 发布会应当以有新闻价值的方式清晰地发布公告,能够引起记者和大媒体的注意. 请同时处理编写和提交过程,并提供提交文件的渠道的确认。</p></td><td>国外 Freelancer</td><td>新闻稿撰写和分发</td><td>$30.0-250.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="法律文书" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/paralegal-services/Federal-Civil-Rights-Paralegal-Support" target="_blank" rel="noreferrer">联邦公民权利法律助理支助</a><p class="work">寻求联邦诉讼律师-公民权利 案件一正在寻找一位有经验的联邦诉讼律师助理,协助为美国俄勒冈地区地区法院可能审理的联邦公民权利案件整理和准备材料. 该事项涉及侵犯公民权利、正当程序和平等保护的指控,以及欺诈、威胁、执法不当行为的指控,以及夺取或扣留不动产和个人财产、车辆、火器和其他财物的指控。 这些记录涉及个人、政府官员和执法机构。 我还要整理证据,以便另行提交联邦当局,要求进行调查和追究刑事责任。 * 支持联邦民权诉讼的经验,最好是涉及《美国法典》第42编第1983条的案件和涉及政府官员或执法人员的索赔。 * 熟悉美国俄勒冈州地方法院的《联邦民事诉讼规则》和地方档案要求。 * 组织法院档案、笔录、信件、照片、报告、录音和其他证据的经验。 * 有能力根据我提供的资料编制编年表、文件索引、证人名单和展品清单。 * 以联邦表格、传票、民事封面单和申请方式编制法律文件并开展工作的经验,无需预付费用。 * 安全处理机密和敏感信息的能力。 * 酌情在律师监督下工作的经验。 我手上有俄勒冈州上诉案 巡回法庭证据听证请求 和与此事有关的其他记录 我想先回顾和讨论一下工作</p></td><td>国外 Freelancer</td><td>法律文书</td><td>$30.0-250.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="Android" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/mobile-app-testing/Cricket-Lovers-Needed-Test-Android" target="_blank" rel="noreferrer">板球爱好者需要测试 Android Cricket App(14天)</a><p class="work">你喜欢板球吗? 帮助我们测试 ScoreBol, 一个Android的应用程序, 说活板球评论。 你们必须是一个真正的板球迷, • 每周至少3次现场比赛, 并尝试主要功能 —— 发送简短、诚实的反馈和任何问题的截图 —— 固定付款:每日或每小时1000印度男子联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛联赛 我们想要诚实的反馈 不管好坏 应用,告诉我们1。 你的电话模型和Android版本2 你最喜欢的团队和球员, 为什么3。 你最后看的比赛 和你最喜欢的一刻 从它开始 开始你的建议与ScoreBol 这样我知道你已经读过描述。</p></td><td>国外 Freelancer</td><td>Android</td><td>₹600.0-1500.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="Android" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/mobile-app-testing/Android-Testers-for-Wirdi" target="_blank" rel="noreferrer">Wirdi 的15个Android测试器</a><p class="work">我需要15个人用Android手机测试“Wirdi”, 请发送您在 Google Play 上使用的 Gmail 地址 。 我会给你发送测试链接 这样你就可以加入测试并安装应用程序。 您需要继续安装应用程序, 并连续14天选择 。 在此期间,请打开并使用该应用程序每天几分钟,然后发送一两个反馈说明. 您的反馈应当包括: - App崩溃,错误或功能无效 - 祈祷时间或通知的准确性 - 阿拉伯语文本,设计和使用方便</p></td><td>国外 Freelancer</td><td>Android</td><td>$10.0-30.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="诉讼文档打字" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/microsoft-word/Lawsuit-Document-Typing" target="_blank" rel="noreferrer">诉讼文档打字</a><p class="work">我需要一个诉讼文件打印出来。 这些文件目前已经输入,我需要用一个干净、格式化的微软Word文档。 要求: - 逐字打印副本 - 干净,格式化的文件,有标题和页码 - 主要主张和活动摘要 理想技能和经验: - 精通微软 Word - 面向细节 - 法律文件的经验</p></td><td>国外 Freelancer</td><td>诉讼文档打字</td><td>$15.0-25.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="专业照片面部替换" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/image-processing/Professional-Photo-Face-Replacement" target="_blank" rel="noreferrer">专业照片面部替换</a><p class="work">我需要在照片中完成面部替换,将一个面部替换为另一个面部,同时保持最终图像的清洁和可信. 请确保皮肤色调,照明,面部比例,边缘,整体混合自然匹配原照片. 最后交付品应当是经过编辑的高质量图像,没有明显的操纵面孔的迹象。</p></td><td>国外 Freelancer</td><td>专业照片面部替换</td><td>₹600.0-1500.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="准备离婚令" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/family-law/Divorce-Decree-Preparation" target="_blank" rel="noreferrer">准备离婚令</a><p class="work">我需要帮助 准备新的离婚令。 一些术语仍在讨论之中,特别是关于儿童(监护、探访、支助)。 理想技能和经验:家庭法专门知识 -- -- 起草离婚法令的经验 -- -- 调解未决条款的技能 -- -- 儿童监护安排的知识</p></td><td>国外 Freelancer</td><td>准备离婚令</td><td>$15.0-25.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="校对" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/content-writing/Polish-Academic-Creative-Writing" target="_blank" rel="noreferrer">波兰学术和创造性写作</a><p class="work">我需要现有的学术、个人或创造性的写作经过仔细编辑和校对。 请改进拼写,语法,和标点,同时加强对预定受众的清晰度,流畅度,可读性,语气和风格. 最后文件应保留我原有的含义和声音,同时要精细、准确和易于阅读。</p></td><td>国外 Freelancer</td><td>校对</td><td>$15.0-25.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="门贡通康" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/content-creation/Konten-Promosi-Instagram-Menguntungkan" target="_blank" rel="noreferrer">门贡通康</a><p class="work">我想创造Instagram的促销内容,以帮助销售产品或服务并赚钱. 我需要有趣、有说服力和适当的受众目标的概念和内容。 我希望Instagram内容可以被使用,</p></td><td>国外 Freelancer</td><td>门贡通康</td><td>$15.0-25.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="在线伴唱聊天平台" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/chatbot/Online-Companion-Chat-Platform" target="_blank" rel="noreferrer">在线伴唱聊天平台</a><p class="work">我需要一个在线租赁男朋友服务 专注于友好聊天和伴侣关系。 该平台应提供一种欢迎、易于使用的经验,使用户能够与虚拟同伴进行连接,进行临时交谈和社会互动。 请创建有清晰用户流,接触界面,以及适合在线伴侣服务隐私和账户功能的抛光解决方案.</p></td><td>国外 Freelancer</td><td>在线伴唱聊天平台</td><td>₹750.0-1250.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="Instagram Reels|社交媒体运营|AI视频" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/ai-video-editing/Viral-Luxury-Car-Jet-Reel" target="_blank" rel="noreferrer">维拉尔豪华汽车喷气里尔</a><p class="work">我需要一个短短的,病毒准备的AI视频给里尔斯/Shorts, 主角是一辆运动车在沙漠中驾车,而战斗机则低空飞行。 主要焦点应该是喷气机的强大、令人兴奋的通过汽车, 使用Midjourney进行电影视觉开发,Kling或Runway进行动画/视频生成. 最终的编辑应感受到溢价,动态,并优化,用于垂直社交媒体的观看,并有强劲的节奏和对汽车和低飞喷气机的撞击性曝光. 请提供最后的垂直视频准备供 Reels/Shorts 使用,以及生成的源资产和使用的提示.</p></td><td>国外 Freelancer</td><td>Instagram Reels、社交媒体运营、AI视频</td><td>$30.0-250.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="摄影|大模型微调|AI视频|LoRA微调" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/ai-content-creation/Adult-Influencer-Content-Creator" target="_blank" rel="noreferrer">AI 成人影响内容创建者</a><p class="work">项目细节 QQ600.00 – 1500.00 INR 我寻找一位经验丰富的AI Interactiver Creator / AI Content Creator Experient, 专门制作高度现实化的AI生成的成人虚拟影响人物图像和视频. 生成光现实化AI影响器图像所需的技能与专业知识. 专攻面向成人(18+)和NSFW AI图像生成. 创造艺术裸体和明确的成人内容的经验,以虚构的成人人物为主角。 高级AI视频生成和图像到视频工作流程. 有能力在多个图像和视频中保持一致的面部特征,身体比例,以及人物外观. 精通AI工具,如稳定扩散,ComfyUI,Flux,LORA,Midjourney,Kling,Runway,以及其他有关平台. 了解现实的皮肤纹理,照明,姿势,表情,摄影风格. 能够创建定制的AI影响字符并保持一致的视觉质量. 我所期待的,我需要一个人,能够帮助开发和管理现实的虚拟成人影响人物,并制作高质量的AI生成的视觉内容. 理想的候选者应该有一个强势的组合,展示他们在摄影现实主义AI字符,成人内容工作流程,AI视频制作方面的经验. 重要要求必须具有AI影响器创建的以往经验. 必须理解字符一致性和参考图像工作流程. 和虚构的成人角色(18+)一起工作一定很舒服. 必须尊重同意、版权和平台内容政策。 请分享相关的组合样本并注明您使用的 AI 工具 。 在申请时,请包括您先前AI  influ的例子</p></td><td>国外 Freelancer</td><td>摄影、大模型微调、AI视频、LoRA微调</td><td>₹1500.0-12500.0</td></tr><tr class="entry" data-region="国外" data-kind="项目需求" data-tags="3D十进制肖像艺术" data-site="Freelancer"><td><a href="https://www.freelancer.com/projects/3d-art/Decoupage-Portrait-Art" target="_blank" rel="noreferrer">3D 十进制肖像艺术</a><p class="work">我要找一个有才华的3D脱衣舞艺人来创作一个框框画或墙壁艺术. 艺术作品应该有个人现实的肖像。 理想技能和经验: - 3D解码技术的熟练程度 - 创造现实肖像的经验 - 注意细节和创造力 - 使用各种材料的能力 请提供以前作品的样本.</p></td><td>国外 Freelancer</td><td>3D十进制肖像艺术</td><td>$250.0-750.0</td></tr></table>
+    </section>
+    </main>
+  <script>
+    (function () {
+      var full = document.querySelector("[data-fullscreen]");
+      if (full) {
+        full.addEventListener("click", function () {
+          var node = document.documentElement;
+          if (!document.fullscreenElement) {
+            if (node.requestFullscreen) node.requestFullscreen();
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        });
+      }
+      var root = document.querySelector("[data-filters]");
+      if (!root) return;
+      var selected = { region: "all", tag: "all", site: "all" };
+      function hasTag(el, tag) {
+        return ("|" + (el.dataset.tags || "") + "|").indexOf("|" + tag + "|") >= 0;
+      }
+      function match(el) {
+        if (selected.region !== "all" && el.dataset.region !== selected.region) return false;
+        if (selected.tag !== "all" && !hasTag(el, selected.tag)) return false;
+        if (selected.site !== "all" && el.dataset.site !== selected.site) return false;
+        return true;
+      }
+      function paint() {
+        root.querySelectorAll("button.pick, button.tag").forEach(function (node) {
+          var group = node.dataset.group || "region";
+          var value = node.dataset.value || "all";
+          node.classList.toggle("on", selected[group] === value);
+        });
+      }
+      function entries() {
+        var list = document.querySelector("[data-count-list]") || document;
+        return Array.prototype.slice.call(list.querySelectorAll(".entry"));
+      }
+      function recount() {
+        var rows = entries();
+        root.querySelectorAll("button.tag").forEach(function (node) {
+          var group = node.dataset.group;
+          var value = node.dataset.value;
+          var count = 0;
+          rows.forEach(function (el) {
+            if (selected.region !== "all" && el.dataset.region !== selected.region) return;
+            if (group === "tag" && selected.site !== "all" && el.dataset.site !== selected.site) return;
+            if (group === "site" && selected.tag !== "all" && !hasTag(el, selected.tag)) return;
+            if (group === "tag" && hasTag(el, value)) count += 1;
+            if (group === "site" && el.dataset.site === value) count += 1;
+          });
+          var num = node.querySelector("b");
+          if (num) num.textContent = String(count);
+          node.hidden = count === 0;
+          if (count === 0 && selected[group] === value) selected[group] = "all";
+        });
+      }
+      function apply() {
+        recount();
+        document.querySelectorAll(".entry").forEach(function (el) {
+          el.hidden = !match(el);
+        });
+        document.querySelectorAll("[data-list]").forEach(function (box) {
+          var shown = box.querySelector(".entry:not([hidden])");
+          var note = box.querySelector(".empty-filter");
+          if (!shown && box.querySelector(".entry")) {
+            if (!note) {
+              note = document.createElement("p");
+              note.className = "note empty-filter";
+              note.textContent = "这个条件下没有条目。";
+              box.appendChild(note);
+            }
+            note.hidden = false;
+          } else if (note) {
+            note.hidden = true;
+          }
+        });
+        paint();
+      }
+      root.addEventListener("click", function (event) {
+        var button = event.target.closest("button.pick, button.tag");
+        if (!button) return;
+        var group = button.dataset.group || "region";
+        var value = button.dataset.value || "all";
+        if (group === "region" && value === "all") {
+          selected = { region: "all", tag: "all", site: "all" };
+        } else if (group !== "region" && selected[group] === value) {
+          selected[group] = "all";
+        } else {
+          selected[group] = value;
+        }
+        apply();
+      });
+      apply();
+    })();
+  </script>
+</body>
+</html>
