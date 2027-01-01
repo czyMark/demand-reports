@@ -45,10 +45,17 @@
     .weeks a:hover { border-color: var(--teal); }
     .weeks b { display: block; font-size: 28px; margin: 8px 0; }
     .region-tags { display: grid; gap: 12px; }
-    .region-tags .all-tag { display: grid; }
-    .region-tags .sub-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .region-tags .main-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .data-tags { display: grid; gap: 10px; }
+    .data-tags h3 { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .data-tags .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
     button.pick { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; cursor: pointer; color: inherit; font: inherit; font-size: 24px; }
     button.pick b { font-size: 32px; line-height: 1; }
+    button.tag { appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+    button.tag b { font-size: 14px; }
+    button.tag:hover { border-color: var(--teal-2); }
+    button.tag.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .week-title { margin: 0 0 14px; font-size: 28px; font-weight: 700; letter-spacing: .02em; }
     button.pick:hover { border-color: var(--teal-2); }
     button.pick.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .entry[hidden] { display: none; }
@@ -81,7 +88,7 @@
       .bar-row { grid-template-columns: 7em 1fr 5.5em; }
     }
     @media (max-width: 560px) {
-      .kpis, .board-grid, .rank { grid-template-columns: 1fr; }
+      .kpis, .board-grid, .rank, .region-tags .main-tags { grid-template-columns: 1fr; }
     }
     </style>
 </head>
@@ -89,7 +96,7 @@
   <header>
     <div>
       <h1>互联网热门需求</h1>
-      <p>星期二　本周 2026-12-28 至 2027-01-03　扫描时间 2026-12-31 18:21:18　只统计当天发布的公开需求。预算是帖上写的数字，不是成交价。</p>
+      <p>星期二　本周 2026-12-28 至 2027-01-03　扫描时间 2026-12-31 18:21:18</p>
     </div>
     <nav>
       <a href="https://czymark.github.io/demand-nav/">导航</a>
@@ -102,10 +109,16 @@
       <p class="kicker">2026年第53周 · 12月29日</p>
       
     <div class="region-tags" data-filters>
-      <div class="all-tag"><button type="button" class="pick on" data-value="all"><b>12</b><span>全部</span></button></div>
-      <div class="sub-tags">
-        <button type="button" class="pick" data-value="国内"><b>4</b><span>国内</span></button>
-        <button type="button" class="pick" data-value="国外"><b>8</b><span>国外</span></button>
+      <div class="main-tags">
+        <button type="button" class="pick on" data-group="region" data-value="all"><b>12</b><span>全部</span></button>
+        <button type="button" class="pick" data-group="region" data-value="国内"><b>4</b><span>国内</span></button>
+        <button type="button" class="pick" data-group="region" data-value="国外"><b>8</b><span>国外</span></button>
+      </div>
+      <div class="data-tags">
+        <h3>按分类</h3>
+        <div class="tag-row"><button type="button" class="tag" data-group="category" data-value="软件开发"><b>4</b><span>软件开发</span></button><button type="button" class="tag" data-group="category" data-value="短视频与剪辑"><b>3</b><span>短视频与剪辑</span></button><button type="button" class="tag" data-group="category" data-value="建站与电商"><b>2</b><span>建站与电商</span></button><button type="button" class="tag" data-group="category" data-value="社媒与运营"><b>2</b><span>社媒与运营</span></button><button type="button" class="tag" data-group="category" data-value="其他"><b>1</b><span>其他</span></button></div>
+        <h3>按来源</h3>
+        <div class="tag-row"><button type="button" class="tag" data-group="site" data-value="PeoplePerHour"><b>7</b><span>PeoplePerHour</span></button><button type="button" class="tag" data-group="site" data-value="YesPMP"><b>2</b><span>YesPMP</span></button><button type="button" class="tag" data-group="site" data-value="电鸭社区"><b>2</b><span>电鸭社区</span></button><button type="button" class="tag" data-group="site" data-value="Freelancer"><b>1</b><span>Freelancer</span></button></div>
       </div>
     </div>
     
@@ -242,14 +255,18 @@
       }
       var root = document.querySelector("[data-filters]");
       if (!root) return;
-      var selected = "all";
+      var selected = { region: "all", category: "all", site: "all" };
       function match(el) {
-        if (selected === "all") return true;
-        return el.dataset.region === selected;
+        if (selected.region !== "all" && el.dataset.region !== selected.region) return false;
+        if (selected.category !== "all" && el.dataset.category !== selected.category) return false;
+        if (selected.site !== "all" && el.dataset.site !== selected.site) return false;
+        return true;
       }
       function paint() {
-        root.querySelectorAll("button.pick").forEach(function (node) {
-          node.classList.toggle("on", node.dataset.value === selected);
+        root.querySelectorAll("button.pick, button.tag").forEach(function (node) {
+          var group = node.dataset.group || "region";
+          var value = node.dataset.value || "all";
+          node.classList.toggle("on", selected[group] === value);
         });
       }
       function apply() {
@@ -274,9 +291,17 @@
         paint();
       }
       root.addEventListener("click", function (event) {
-        var button = event.target.closest("button.pick");
+        var button = event.target.closest("button.pick, button.tag");
         if (!button) return;
-        selected = button.dataset.value || "all";
+        var group = button.dataset.group || "region";
+        var value = button.dataset.value || "all";
+        if (group === "region" && value === "all") {
+          selected = { region: "all", category: "all", site: "all" };
+        } else if (group !== "region" && selected[group] === value) {
+          selected[group] = "all";
+        } else {
+          selected[group] = value;
+        }
         apply();
       });
       apply();
