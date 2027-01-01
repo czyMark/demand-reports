@@ -29,9 +29,8 @@
     .kpis span, .rank span { color: var(--muted); font-size: 13px; }
     .board-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
     .board-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 16px; }
-    .cloud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; min-height: 280px; padding: 8px 4px 4px; }
-    .cloud-word { display: inline-flex; align-items: baseline; line-height: 1.1; font-weight: 700; letter-spacing: .01em; }
-    .cloud-word small { margin-left: 4px; font-size: .42em; font-weight: 600; opacity: .72; }
+    .cloud { position: relative; min-height: 520px; overflow: hidden; }
+    .cloud-word { position: absolute; left: 0; top: 0; line-height: 1; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
     .rank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .rank span { display: block; margin-top: 6px; line-height: 1.45; }
     .rank div:first-child { background: #143f4c; color: #fff; }
@@ -90,7 +89,7 @@
       header { flex-direction: column; align-items: flex-start; padding: 18px 16px; }
       body.board main, main { padding: 16px; }
       .kpis, .board-grid, .rank { grid-template-columns: 1fr 1fr; }
-      .cloud { min-height: 220px; gap: 8px 12px; }
+      .cloud { min-height: 420px; }
     }
     @media (max-width: 560px) {
       .kpis, .board-grid, .rank { grid-template-columns: 1fr; }
@@ -128,7 +127,7 @@
     </section>
     <section>
       <h2>数据云图</h2>
-      <div class="cloud"><span class="cloud-word" style="font-size:44px;color:#143f4c" title="6">社交媒体运营<small>6</small></span><span class="cloud-word" style="font-size:38px;color:#143f4c" title="4">B2B销售<small>4</small></span><span class="cloud-word" style="font-size:34px;color:#143f4c" title="3">全栈开发<small>3</small></span><span class="cloud-word" style="font-size:34px;color:#1f6a78" title="3">海外社媒运营<small>3</small></span><span class="cloud-word" style="font-size:34px;color:#1f6a78" title="3">公司注册<small>3</small></span><span class="cloud-word" style="font-size:34px;color:#1f6a78" title="3">YouTube剪辑<small>3</small></span><span class="cloud-word" style="font-size:34px;color:#1f6a78" title="3">TikTok<small>3</small></span><span class="cloud-word" style="font-size:34px;color:#1f6a78" title="3">TikTok视频<small>3</small></span><span class="cloud-word" style="font-size:34px;color:#1f6a78" title="3">视频剪辑<small>3</small></span><span class="cloud-word" style="font-size:30px;color:#1f6a78" title="2">轨迹数据采集<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#1f6a78" title="2">数据录入<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#1f6a78" title="2">RAG<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">网站开发<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">SEO<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">合伙人招募<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">医学写作<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">项目管理<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">虚拟助理<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">SaaS<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">短视频剪辑师<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">WordPress<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">WordPress原型<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">电话销售<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">达人招募<small>2</small></span><span class="cloud-word" style="font-size:30px;color:#3e5d66" title="2">TikTok星探<small>2</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">全栈开发者<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">AI全栈<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">增长运营<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">作品美化<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">交互界面<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">创意编导<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">ESP32<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">ESP32开发<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">上位机<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">EtherCAT<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">工业自动化<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">品牌视觉<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">视频数据采集<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">材质贴图<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">ZB雕刻<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">数据导入<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">视频录制<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">电商网站<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">全栈电商<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">Android<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">应用测试<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">税务申报<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">数据录入支持<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">销售合伙人<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">Excel<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">校对<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">演示文稿<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">标准源调试<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">插画<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">折纸插画<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">直播平台<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">美颜功能<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">直播美颜<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">直播平台开发<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">聊天应用<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">聊天APP<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">翻译<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">德语翻译<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">教师审课<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">浏览器视频应用<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">Python<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">Python日志<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">机器人工程<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">慈善网站<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">电子书排版<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">Canva排版<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">CRM<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">HubSpot<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">会计账目<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">内容主创<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">识别模型<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">语法分析器<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">网站设计<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">网站迁移<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">漫画<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">AI视频<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">音频剪辑<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">聊天机器人<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">采购寻源<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">采购专员<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">人力资源系统<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">轨迹数据采购<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">WordPress开发<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">亚马逊上架<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">供应商研究<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">用户运营<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">短视频剪辑<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">小红书运营<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">小红书图文<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">服务器租赁<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">GPU租赁<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">支付代理申请<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">系统工程<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">英语访谈<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">内容删除<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">影响营销<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">落地页<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">落地页制作<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">Logo设计<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">图标设计<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">摄影<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">技术图纸<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">公司注册英国<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">慈善账户<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">Dify<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">AI陪练<small>1</small></span><span class="cloud-word" style="font-size:25px;color:#3e5d66" title="1">私有化部署<small>1</small></span></div>
+      <div class="cloud"><span class="cloud-word" data-size="56" style="font-size:56px;color:#123a46" title="6">社交媒体运营</span><span class="cloud-word" data-size="46" style="font-size:46px;color:#2b525c" title="4">B2B销售</span><span class="cloud-word" data-size="41" style="font-size:41px;color:#3a5f69" title="3">全栈开发</span><span class="cloud-word" data-size="41" style="font-size:41px;color:#3a5f69" title="3">海外社媒运营</span><span class="cloud-word" data-size="41" style="font-size:41px;color:#3a5f69" title="3">公司注册</span><span class="cloud-word" data-size="41" style="font-size:41px;color:#3a5f69" title="3">YouTube剪辑</span><span class="cloud-word" data-size="41" style="font-size:41px;color:#3a5f69" title="3">TikTok</span><span class="cloud-word" data-size="41" style="font-size:41px;color:#3a5f69" title="3">TikTok视频</span><span class="cloud-word" data-size="41" style="font-size:41px;color:#3a5f69" title="3">视频剪辑</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">轨迹数据采集</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">数据录入</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">RAG</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">网站开发</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">SEO</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">合伙人招募</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">医学写作</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">项目管理</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">虚拟助理</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">SaaS</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">短视频剪辑师</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">WordPress</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">WordPress原型</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">电话销售</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">达人招募</span><span class="cloud-word" data-size="35" style="font-size:35px;color:#4a6e77" title="2">TikTok星探</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">全栈开发者</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">AI全栈</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">增长运营</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">作品美化</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">交互界面</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">创意编导</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">ESP32</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">ESP32开发</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">上位机</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">EtherCAT</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">工业自动化</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">品牌视觉</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">视频数据采集</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">材质贴图</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">ZB雕刻</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">数据导入</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">视频录制</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">电商网站</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">全栈电商</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">Android</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">应用测试</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">税务申报</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">数据录入支持</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">销售合伙人</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">Excel</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">校对</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">演示文稿</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">标准源调试</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">插画</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">折纸插画</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">直播平台</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">美颜功能</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">直播美颜</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">直播平台开发</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">聊天应用</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">聊天APP</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">翻译</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">德语翻译</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">教师审课</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">浏览器视频应用</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">Python</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">Python日志</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">机器人工程</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">慈善网站</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">电子书排版</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">Canva排版</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">CRM</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">HubSpot</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">会计账目</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">内容主创</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">识别模型</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">语法分析器</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">网站设计</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">网站迁移</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">漫画</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">AI视频</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">音频剪辑</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">聊天机器人</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">采购寻源</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">采购专员</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">人力资源系统</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">轨迹数据采购</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">WordPress开发</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">亚马逊上架</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">供应商研究</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">用户运营</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">短视频剪辑</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">小红书运营</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">小红书图文</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">服务器租赁</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">GPU租赁</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">支付代理申请</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">系统工程</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">英语访谈</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">内容删除</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">影响营销</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">落地页</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">落地页制作</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">Logo设计</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">图标设计</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">摄影</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">技术图纸</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">公司注册英国</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">慈善账户</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">Dify</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">AI陪练</span><span class="cloud-word" data-size="27" style="font-size:27px;color:#5e8189" title="1">私有化部署</span></div>
     </section>
     <section>
       <h2>标签对照</h2>
@@ -228,6 +227,133 @@
         apply();
       });
       apply();
+    })();
+  </script>
+  <script>
+    (function () {
+      function overlaps(box, placed, pad) {
+        for (var i = 0; i < placed.length; i++) {
+          var other = placed[i];
+          if (!(box.r + pad < other.l || box.l - pad > other.r || box.b + pad < other.t || box.t - pad > other.b)) return true;
+        }
+        return false;
+      }
+      function findSpot(w, h, width, height, placed) {
+        var cx = width / 2;
+        var cy = height / 2;
+        var pad = 8;
+        if (w > width - 16 || h > height - 16) return null;
+        for (var step = 0; step < 7000; step++) {
+          var angle = step * 0.41;
+          var radius = step === 0 ? 0 : 5 + step * 0.68;
+          var x = cx + Math.cos(angle) * radius * 1.42 - w / 2;
+          var y = cy + Math.sin(angle) * radius * 0.9 - h / 2;
+          if (x < 8 || y < 8 || x + w > width - 8 || y + h > height - 8) continue;
+          var box = { l: x, t: y, r: x + w, b: y + h };
+          if (!overlaps(box, placed, pad)) return box;
+        }
+        return null;
+      }
+      function layoutCloud(root) {
+        var words = Array.prototype.slice.call(root.querySelectorAll(".cloud-word"));
+        if (!words.length) return;
+        var width = Math.max(280, root.clientWidth);
+        var height = Math.max(480, Math.round(width * 0.7));
+        root.style.position = "relative";
+        root.style.display = "block";
+        root.style.visibility = "hidden";
+        var scale = width < 760 ? Math.max(0.55, width / 900) : 1;
+        words.forEach(function (word) {
+          var base = parseFloat(word.getAttribute("data-size") || word.style.fontSize || "16");
+          word.style.fontSize = Math.max(12, Math.round(base * scale)) + "px";
+        });
+        words.sort(function (a, b) {
+          return parseFloat(b.style.fontSize || "0") - parseFloat(a.style.fontSize || "0");
+        });
+        var placed = [];
+        var attempt = 0;
+        while (attempt < 12) {
+          root.style.height = height + "px";
+          placed = [];
+          var failed = false;
+          for (var i = 0; i < words.length; i++) {
+            var word = words[i];
+            var size = parseFloat(word.style.fontSize || "16");
+            word.style.position = "absolute";
+            word.style.whiteSpace = "nowrap";
+            word.style.lineHeight = "1";
+            word.style.left = "0px";
+            word.style.top = "0px";
+            while (word.offsetWidth > width - 20 && size > 12) {
+              size -= 1;
+              word.style.fontSize = size + "px";
+            }
+            var spot = findSpot(word.offsetWidth, word.offsetHeight, width, height, placed);
+            if (!spot) {
+              failed = true;
+              break;
+            }
+            word.style.left = Math.round(spot.l) + "px";
+            word.style.top = Math.round(spot.t) + "px";
+            placed.push(spot);
+          }
+          if (!failed) break;
+          height += 80;
+          attempt += 1;
+        }
+        var bottom = 0;
+        placed.forEach(function (box) {
+          if (box.b > bottom) bottom = box.b;
+        });
+        if (placed.length < words.length) {
+          var cursorX = 8;
+          var cursorY = bottom + 16;
+          var rowH = 0;
+          for (var j = placed.length; j < words.length; j++) {
+            var rest = words[j];
+            var restW = rest.offsetWidth;
+            var restH = rest.offsetHeight;
+            if (cursorX > 8 && cursorX + restW > width - 8) {
+              cursorX = 8;
+              cursorY += rowH + 10;
+              rowH = 0;
+            }
+            rest.style.left = Math.round(cursorX) + "px";
+            rest.style.top = Math.round(cursorY) + "px";
+            cursorX += restW + 12;
+            if (restH > rowH) rowH = restH;
+            bottom = cursorY + restH;
+          }
+        }
+        var minTop = Infinity;
+        var maxBottom = 0;
+        words.forEach(function (word) {
+          var top = parseFloat(word.style.top) || 0;
+          var wordBottom = top + word.offsetHeight;
+          if (top < minTop) minTop = top;
+          if (wordBottom > maxBottom) maxBottom = wordBottom;
+        });
+        if (!isFinite(minTop)) minTop = 0;
+        var shiftY = 26 - minTop;
+        words.forEach(function (word) {
+          word.style.top = Math.round((parseFloat(word.style.top) || 0) + shiftY) + "px";
+        });
+        root.style.height = Math.ceil(maxBottom + shiftY + 26) + "px";
+        root.style.visibility = "visible";
+      }
+      function layoutClouds() {
+        document.querySelectorAll(".cloud").forEach(layoutCloud);
+      }
+      layoutClouds();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutClouds);
+      var timer = 0;
+      window.addEventListener("resize", function () {
+        clearTimeout(timer);
+        timer = setTimeout(layoutClouds, 120);
+      });
+      document.addEventListener("fullscreenchange", function () {
+        setTimeout(layoutClouds, 60);
+      });
     })();
   </script>
 </body>
