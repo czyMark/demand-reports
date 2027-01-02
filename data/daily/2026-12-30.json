@@ -2,10 +2,10 @@
   "date": "2026-12-30",
   "year": 2026,
   "week": 53,
-  "scanned_at": "2027-01-01 09:59:22",
-  "total": 28,
+  "scanned_at": "2027-01-02 15:35:32",
+  "total": 26,
   "domestic": 5,
-  "overseas": 23,
+  "overseas": 21,
   "tags": {
     "机械设计": 1,
     "包装机械设计": 1,
@@ -41,9 +41,6 @@
     "AutoCAD": 1,
     "CAD图纸": 1,
     "法律文书": 1,
-    "语音录音": 1,
-    "配音": 1,
-    "现场核查": 1,
     "AI Agent": 1,
     "AI Agent开发": 1,
     "新媒体发布": 1
@@ -51,7 +48,7 @@
   "sites": {
     "YesPMP": 3,
     "PeoplePerHour": 20,
-    "Freelancer": 3,
+    "Freelancer": 1,
     "电鸭社区": 2
   }
 }
